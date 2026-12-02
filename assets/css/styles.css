@@ -227,18 +227,40 @@
   }
 
   .btn-ragu {
-    background-color: #fef9c3;
-    border-color: #eab308;
-    color: #713f12;
+    background-color: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
   }
   .btn-ragu:hover:not(:disabled) {
-    background-color: #fef08a;
+    background-color: #fde68a;
   }
   .btn-ragu[aria-pressed="true"] {
     background-color: var(--color-yellow-box);
     border-color: #ca8a04;
     color: #422006;
     box-shadow: inset 0 0 0 1px rgba(66, 32, 6, 0.25);
+  }
+
+  .btn-secondary-slate {
+    background-color: var(--color-surface-alt);
+    border-color: var(--color-border-strong);
+    color: #334155;
+  }
+  .btn-secondary-slate:hover:not(:disabled) {
+    background-color: #e2e8f0;
+    border-color: #94a3b8;
+    color: var(--color-ink);
+  }
+
+  .btn-soft-danger {
+    background-color: var(--color-danger-soft);
+    border-color: var(--color-danger-border);
+    color: #b91c1c;
+  }
+  .btn-soft-danger:hover:not(:disabled) {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
   }
 
   button:disabled {
@@ -987,6 +1009,8 @@
 
   .cat-preview-panel {
     position: relative;
+    max-inline-size: 380px;
+    margin-inline: auto;
     background-color: #ffffff;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -1039,16 +1063,16 @@
 
   .cat-preview-grid {
     display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 0.32rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.45rem;
   }
 
   .pbox {
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    border-radius: 6px;
-    font-size: 0.72rem;
+    border-radius: 7px;
+    font-size: 0.8rem;
     font-weight: 700;
     border: 1px solid var(--color-border-strong);
   }
@@ -2988,12 +3012,12 @@
   }
 
   .cat-preview-grid {
-    gap: 0.22rem;
+    gap: 0.35rem;
   }
 
   .pbox {
-    font-size: 0.65rem;
-    border-radius: 5px;
+    font-size: 0.74rem;
+    border-radius: 6px;
   }
 }
 

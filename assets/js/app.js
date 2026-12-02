@@ -865,10 +865,10 @@ function renderCurrentQuestion() {
 
   optionsListEl.replaceChildren(frag);
 
-  // Ragu-ragu button state
+  // Ragu button state
   const isRagu = state.raguSet.has(num);
   btnToggleRagu.setAttribute('aria-pressed', String(isRagu));
-  btnToggleRagu.textContent = isRagu ? 'Batalkan Ragu-ragu' : 'Tandai Ragu-ragu';
+  btnToggleRagu.textContent = isRagu ? 'Batal Ragu' : 'Ragu';
 
   btnPrevQ.disabled = state.currentIndex === 0;
   btnNextQ.textContent = state.currentIndex === total - 1 ? 'Tinjau & Selesai' : 'Simpan & Lanjutkan';
