@@ -35,16 +35,21 @@
           <ul>
             <li class="is-active"><a href="#top" aria-current="location">Beranda</a></li>
             <li><a href="#materi">Materi Ujian</a></li>
-            <li><a href="#bedah-soal">Bedah Soal</a></li>
+            <li><a href="#bedah-soal" class="js-open-bedah">Bedah Soal</a></li>
             <li><a href="#sistem-cat">Aturan CAT</a></li>
             <li><a href="#ketentuan">Penilaian</a></li>
             <li><a href="#passing-grade">Passing Grade</a></li>
           </ul>
+          <div class="nav-mobile-extras">
+            <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan"></button>
+            <button type="button" class="btn btn-primary nav-mobile-cta js-open-start">Mulai Try Out</button>
+          </div>
         </nav>
 
         <div class="header-actions">
-          <button type="button" id="btn-mobile-nav" class="btn btn-outline btn-sm mobile-nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-          <button type="button" class="btn btn-primary js-open-start">Mulai Try Out</button>
+          <button type="button" id="btn-theme-toggle" class="btn btn-outline btn-icon header-desktop-action js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan" title="Ubah tema tampilan"></button>
+          <button type="button" class="btn btn-primary header-desktop-action js-open-start">Mulai Try Out</button>
+          <button type="button" id="btn-mobile-nav" class="btn btn-outline btn-icon mobile-nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu navigasi"></button>
         </div>
       </div>
     </header>
@@ -57,8 +62,9 @@
             <p class="hero-kicker">Simulasi CAT SKD CPNS 2026</p>
             <h1>Latihan Soal SKD CPNS dengan Sistem CAT dan Evaluasi Skor.</h1>
             <div class="hero-cta-row">
-              <button type="button" class="btn btn-primary btn-lg js-open-start">Mulai Simulasi</button>
-              <a href="#ketentuan" class="btn btn-outline btn-lg">Lihat Ketentuan</a>
+              <button type="button" class="btn btn-primary btn-lg js-open-start">Mulai Try Out</button>
+              <button type="button" class="btn btn-outline btn-lg js-open-practice">Latihan</button>
+              <button type="button" class="btn btn-outline btn-lg js-open-bedah">Bedah Soal</button>
             </div>
           </div>
 
@@ -177,28 +183,54 @@
               <p>Tidak ada jawaban salah pada TKP dengan bobot 1–5. Pilih sikap melayani, kolaboratif, profesional, dan menolak kekerasan.</p>
             </article>
           </div>
+
+          <div class="materi-expand-wrap" id="materi-expand-wrap">
+            <button type="button" id="btn-materi-expand" class="materi-expand-btn" aria-expanded="false">
+              <span class="materi-expand-label">Selengkapnya</span>
+              <svg class="materi-expand-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
 
-      <!-- Menu Tambahan: Bedah Soal SKD -->
-      <section id="bedah-soal" class="section-padded bedah-section">
+      <!-- Teaser / Pengenalan Menu Bedah Soal -->
+      <section id="bedah-promo" class="section-padded-sm">
         <div class="container">
-          <div class="section-heading-center">
-            <span class="section-kicker">BEDAH SOAL</span>
-            <h2>Bongkar Soal SKD</h2>
-            <p>Pilih salah satu materi untuk menjabarkan maksud soal, pola pengecoh, dan trik pengerjaan efisien.</p>
+          <div class="bedah-promo-card">
+            <div class="bedah-promo-copy">
+              <span class="section-kicker">FITUR BEDAH SOAL</span>
+              <h2>Bongkar Pola Soal TWK, TIU &amp; TKP Secara Interaktif</h2>
+              <p>Pelajari cara menemukan kata kunci, mengenali pengecoh, dan memilih jawaban paling tepat lewat panduan sorotan langkah demi langkah serta pembahasan lengkap.</p>
+              <button type="button" class="btn btn-primary js-open-bedah">Buka Bedah Soal</button>
+            </div>
+            <div id="bedah-promo-preview" class="bedah-promo-preview" aria-hidden="true">
+              <div class="promo-preview-badge">12 Materi Kisi-Kisi SKD</div>
+              <p class="promo-preview-snippet">"...usulan warga agar memakai <mark id="promo-preview-mark" class="bedah-hl">satu bahasa daerah dominan</mark>..."</p>
+              <svg id="promo-arrow-svg" class="promo-arrow-svg" aria-hidden="true">
+                <path id="promo-arrow-shadow" d="" fill="rgba(15, 23, 42, 0.22)"></path>
+                <path id="promo-arrow-body" d="" fill="#facc15" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"></path>
+                <path id="promo-arrow-shine" d="" fill="none" stroke="rgba(255, 255, 255, 0.78)" stroke-width="2" stroke-linecap="round"></path>
+                <path id="promo-arrow-motion" d="" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <div id="promo-preview-callout" class="promo-preview-callout">
+                <span class="promo-mini-megaphone">
+                  <svg viewBox="0 0 64 64" width="32" height="32">
+                    <circle cx="30" cy="34" r="22" fill="#fde047" stroke="#0f172a" stroke-width="3"/>
+                    <path d="M21 41 L25 53 L31 51 L27 39 Z" fill="#f97316" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                    <path d="M16 28 L43 15 L49 41 L19 39 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"/>
+                    <ellipse cx="46" cy="28" rx="5" ry="13" transform="rotate(-14 46 28)" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.6"/>
+                    <path d="M54 16 L60 11 M56 27 L62 26" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Langkah 1: Tangkap Kata Kunci</strong>
+                  <span>Fokus pada konflik asas keadilan &amp; persatuan.</span>
+                </div>
+              </div>
+            </div>
           </div>
-
-          <div class="filter-tabs" role="tablist" aria-label="Filter kategori bedah soal">
-            <button type="button" class="filter-pill is-active" data-bedah-filter="all" role="tab" aria-selected="true">Semua Materi</button>
-            <button type="button" class="filter-pill" data-bedah-filter="TWK" role="tab" aria-selected="false">TWK</button>
-            <button type="button" class="filter-pill" data-bedah-filter="TIU" role="tab" aria-selected="false">TIU</button>
-            <button type="button" class="filter-pill" data-bedah-filter="TKP" role="tab" aria-selected="false">TKP</button>
-          </div>
-
-          <div id="bedah-topic-grid" class="bedah-topic-grid" role="tablist" aria-label="Daftar materi bedah soal"></div>
-
-          <article id="bedah-detail-card" class="bedah-detail-card" aria-live="polite"></article>
         </div>
       </section>
 
@@ -329,6 +361,34 @@
         </div>
       </section>
 
+      <!-- Riwayat Skor Ringkas (muncul jika ada riwayat di localStorage) -->
+      <section id="riwayat-section" class="section-padded-sm" hidden>
+        <div class="container">
+          <div class="riwayat-card">
+            <div class="riwayat-head">
+              <h2>Riwayat Try Out</h2>
+              <button type="button" id="btn-clear-history" class="btn btn-ghost btn-sm">Hapus</button>
+            </div>
+            <div class="riwayat-table-wrap">
+              <table class="riwayat-table">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Formasi</th>
+                    <th>TWK</th>
+                    <th>TIU</th>
+                    <th>TKP</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="riwayat-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Bottom CTA Card -->
       <section class="section-padded-sm">
         <div class="container">
@@ -356,7 +416,7 @@
           <h3>Menu</h3>
           <ul class="footer-links">
             <li><a href="#materi">Materi Ujian</a></li>
-            <li><a href="#bedah-soal">Bedah Soal</a></li>
+            <li><a href="#bedah-soal" class="js-open-bedah">Bedah Soal</a></li>
             <li><a href="#sistem-cat">Aturan CAT</a></li>
             <li><a href="#ketentuan">Penilaian</a></li>
             <li><a href="#passing-grade">Passing Grade</a></li>
@@ -380,9 +440,19 @@
       </div>
 
       <div class="exam-status-group">
+        <button type="button" class="btn btn-outline btn-icon header-desktop-action js-toggle-font" aria-label="Ubah ukuran teks" title="Ukuran Teks: Sedang"></button>
+        <button type="button" class="btn btn-outline btn-icon header-desktop-action js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan" title="Ubah tema tampilan"></button>
         <div id="exam-timer-box" class="timer-box" aria-live="off">
           <span class="timer-label">Sisa Waktu</span>
           <time id="exam-timer" class="timer-digits">01:40:00</time>
+        </div>
+        <button type="button" id="btn-exam-mobile-nav" class="btn btn-outline btn-icon mobile-nav-toggle" aria-expanded="false" aria-controls="exam-mobile-menu" aria-label="Buka pengaturan tampilan"></button>
+      </div>
+
+      <div id="exam-mobile-menu" class="main-nav exam-mobile-menu" aria-label="Pengaturan tampilan ujian">
+        <div class="nav-mobile-extras">
+          <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-font" aria-label="Ubah ukuran teks"></button>
+          <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan"></button>
         </div>
       </div>
     </header>
@@ -422,20 +492,23 @@
               </fieldset>
             </form>
           </div>
-
-          <div class="question-actions">
-            <div class="actions-left">
-              <button type="button" id="btn-prev-q" class="btn btn-secondary-slate">Sebelumnya</button>
-              <button type="button" id="btn-toggle-ragu" class="btn btn-ragu" aria-pressed="false">Ragu</button>
-              <button type="button" id="btn-clear-answer" class="btn btn-soft-danger">Hapus Pilihan</button>
-            </div>
-            <div class="actions-right">
-              <button type="button" id="btn-next-q" class="btn btn-primary">Simpan &amp; Lanjutkan</button>
-            </div>
-          </div>
         </div>
       </section>
     </main>
+
+    <footer class="fixed-bottom-bar exam-bottom-bar" aria-label="Navigasi pengerjaan soal">
+      <div class="exam-bottom-inner">
+        <div class="actions-left">
+          <button type="button" id="btn-prev-q" class="btn btn-secondary-slate">Sebelumnya</button>
+          <button type="button" id="btn-toggle-ragu" class="btn btn-ragu" aria-pressed="false">Ragu</button>
+          <button type="button" id="btn-clear-answer" class="btn btn-soft-danger">Hapus Pilihan</button>
+        </div>
+        <p class="shortcut-hint shortcut-inline" aria-hidden="true">Pintasan: A-E / 1-5 Pilih - Panah Kiri/Kanan Pindah - R Ragu</p>
+        <div class="actions-right">
+          <button type="button" id="btn-next-q" class="btn btn-primary">Simpan &amp; Lanjutkan</button>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <!-- =====================================================================
@@ -445,12 +518,6 @@
     <header class="site-header no-print">
       <div class="container header-inner">
         <span class="brand-wordmark">Belajar <span class="brand-accent">Dulu</span></span>
-        <div class="result-header-actions">
-          <button type="button" id="btn-download-png" class="btn btn-outline">Unduh Hasil (PNG)</button>
-          <button type="button" id="btn-print-pdf" class="btn btn-primary">Unduh / Cetak PDF</button>
-          <button type="button" id="btn-retry-test" class="btn btn-dark">Ulangi Try Out</button>
-          <button type="button" id="btn-back-home" class="btn btn-ghost">Beranda</button>
-        </div>
       </div>
     </header>
 
@@ -462,7 +529,7 @@
             <h1 id="res-status-title">Hasil Simulasi Try Out SKD</h1>
             <p id="res-status-desc" class="res-status-desc"></p>
           </div>
-          <div class="total-score-box">
+          <div id="res-total-score-box" class="total-score-box">
             <span>Total Skor</span>
             <strong id="res-total-score">0</strong>
             <small>dari 550 poin</small>
@@ -539,13 +606,13 @@
             <p>Pemetaan topik yang paling banyak mengurangi skor beserta fokus latihan berikutnya.</p>
           </div>
           <div class="weakness-filters no-print" role="group" aria-label="Filter topik analisis">
-            <button type="button" class="chip-btn is-active" data-weakness-filter="weak">Fokus Perbaikan</button>
-            <button type="button" class="chip-btn" data-weakness-filter="all">Semua Topik</button>
+            <button type="button" class="filter-pill is-active" data-weakness-filter="weak">Fokus Perbaikan</button>
+            <button type="button" class="filter-pill" data-weakness-filter="all">Semua Topik</button>
           </div>
         </div>
 
         <div id="res-weakness-summary" class="weakness-summary-list"></div>
-        <div id="res-weakness-cards" class="weakness-grid"></div>
+        <div id="res-weakness-cards" class="weakness-groups"></div>
       </section>
 
       <section class="review-section no-print">
@@ -564,6 +631,244 @@
         </div>
         <div id="review-list" class="review-list">
           <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <section class="result-bottom-actions no-print" aria-label="Aksi hasil try out">
+        <button type="button" id="btn-download-png" class="btn btn-outline">Unduh Hasil (PNG)</button>
+        <button type="button" id="btn-print-pdf" class="btn btn-primary">Unduh / Cetak PDF</button>
+        <button type="button" id="btn-retry-test" class="btn btn-dark">Ulangi Try Out</button>
+        <button type="button" id="btn-back-home" class="btn btn-ghost">Beranda</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 4: HALAMAN BEDAH SOAL INTERAKTIF (1 SOAL PER HALAMAN + SPOTLIGHT)
+       ===================================================================== -->
+  <div id="view-bedah" class="view-section" hidden>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark js-landing-jump" data-jump="#top">Belajar <span class="brand-accent">Dulu</span></a>
+
+        <nav id="bedah-main-nav" class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="#top" class="js-landing-jump" data-jump="#top">Beranda</a></li>
+            <li><a href="#materi" class="js-landing-jump" data-jump="#materi">Materi Ujian</a></li>
+            <li class="is-active"><a href="#bedah-soal" aria-current="page">Bedah Soal</a></li>
+            <li><a href="#sistem-cat" class="js-landing-jump" data-jump="#sistem-cat">Aturan CAT</a></li>
+            <li><a href="#ketentuan" class="js-landing-jump" data-jump="#ketentuan">Penilaian</a></li>
+            <li><a href="#passing-grade" class="js-landing-jump" data-jump="#passing-grade">Passing Grade</a></li>
+          </ul>
+          <div class="nav-mobile-extras">
+            <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-font" aria-label="Ubah ukuran teks"></button>
+            <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan"></button>
+            <button type="button" class="btn btn-primary nav-mobile-cta js-open-start">Mulai Try Out</button>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-outline btn-icon header-desktop-action js-toggle-font" aria-label="Ubah ukuran teks" title="Ukuran Teks: Sedang"></button>
+          <button type="button" class="btn btn-outline btn-icon header-desktop-action js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan" title="Ubah tema tampilan"></button>
+          <button type="button" class="btn btn-primary header-desktop-action js-open-start">Mulai Try Out</button>
+          <button type="button" id="btn-bedah-mobile-nav" class="btn btn-outline btn-icon mobile-nav-toggle" aria-expanded="false" aria-controls="bedah-main-nav" aria-label="Buka menu navigasi"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container bedah-page-main">
+      <div class="bedah-page-topbar">
+        <div>
+          <span class="section-kicker">BEDAH SOAL SKD</span>
+          <h1>Bongkar Soal Interaktif</h1>
+        </div>
+      </div>
+
+      <div class="bedah-selector-bar">
+        <div class="filter-tabs bedah-filter-tabs" role="tablist" aria-label="Filter kategori bedah soal">
+          <button type="button" class="filter-pill is-active" data-bedah-filter="all" role="tab" aria-selected="true">Semua Materi</button>
+          <button type="button" class="filter-pill" data-bedah-filter="TWK" role="tab" aria-selected="false">TWK</button>
+          <button type="button" class="filter-pill" data-bedah-filter="TIU" role="tab" aria-selected="false">TIU</button>
+          <button type="button" class="filter-pill" data-bedah-filter="TKP" role="tab" aria-selected="false">TKP</button>
+        </div>
+        <div class="bedah-select-wrap">
+          <label for="bedah-topic-select" class="visually-hidden">Pilih topik soal</label>
+          <select id="bedah-topic-select" class="bedah-topic-select"></select>
+        </div>
+      </div>
+
+      <div id="bedah-spotlight-backdrop" class="bedah-spotlight-backdrop" aria-hidden="true" hidden></div>
+
+      <div id="bedah-stage" class="bedah-stage">
+        <article id="bedah-question-card" class="bedah-question-stage-card" aria-live="polite"></article>
+
+        <!-- SVG Overlay untuk panah komik melengkung dari pop-up ke elemen yang disorot -->
+        <svg id="bedah-arrow-svg" class="bedah-arrow-svg" aria-hidden="true">
+          <path id="bedah-arrow-shadow" d="" fill="rgba(15, 23, 42, 0.22)"></path>
+          <path id="bedah-arrow-body" d="" fill="#facc15" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"></path>
+          <path id="bedah-arrow-shine" d="" fill="none" stroke="rgba(255, 255, 255, 0.75)" stroke-width="2.4" stroke-linecap="round"></path>
+          <path id="bedah-arrow-motion" d="" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+
+        <!-- Pop-up Callout Sorotan Bergaya Komik + Pengeras Suara Kecil -->
+        <div id="bedah-callout-popup" class="bedah-callout-popup" data-comic-variant="yellow" role="dialog" aria-label="Panduan sorotan soal" hidden>
+          <div class="bedah-megaphone-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="46" height="46">
+              <circle cx="30" cy="34" r="23" fill="#fde047" stroke="#0f172a" stroke-width="3"/>
+              <path d="M21 41 L25 53 C25.6 54.8 28 55.2 29.5 54 L32 51.5 L27.5 39 Z" fill="#f97316" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="12" y="29" width="8" height="12" rx="3" transform="rotate(-14 16 35)" fill="#facc15" stroke="#0f172a" stroke-width="2.6"/>
+              <path d="M18 28 L43 15 L49 41 L21 39 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M21 29.5 L40 20" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M23.5 26.2 L26.5 38.6" stroke="#facc15" stroke-width="3.2"/>
+              <ellipse cx="46" cy="28" rx="5.5" ry="13.5" transform="rotate(-14 46 28)" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.8"/>
+              <ellipse cx="44.5" cy="28.4" rx="2.8" ry="6.2" transform="rotate(-14 44.5 28.4)" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
+              <path d="M54 15 L61 10 M56 26 L63 25 M54 37 L61 41" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <svg class="bedah-comic-rays" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+            <path d="M6 26 L18 6 M15 29 L30 14 M22 33 L34 26" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <div class="bedah-callout-head">
+            <span id="bedah-callout-step" class="bedah-callout-step">Langkah 1 / 3</span>
+            <button type="button" id="btn-bedah-popup-close" class="bedah-callout-close" aria-label="Tutup panduan sorotan">&times;</button>
+          </div>
+          <h3 id="bedah-callout-title" class="bedah-callout-title"></h3>
+          <p id="bedah-callout-text" class="bedah-callout-text"></p>
+          <div class="bedah-callout-actions">
+            <button type="button" id="btn-bedah-step-prev" class="btn btn-comic-prev btn-sm">Sebelumnya</button>
+            <button type="button" id="btn-bedah-step-next" class="btn btn-comic-next btn-sm">Berikutnya</button>
+          </div>
+        </div>
+      </div>
+
+      <article id="bedah-detail-explanation" class="bedah-detail-card" aria-live="polite"></article>
+    </main>
+
+    <footer class="fixed-bottom-bar bedah-fixed-footer">
+      <nav class="container fixed-bottom-inner bedah-bottom-nav" aria-label="Navigasi soal bedah soal">
+        <button type="button" id="btn-bedah-prev" class="btn btn-outline btn-sm bedah-nav-prev">
+          <span class="nav-label-full">&larr; Soal Sebelumnya</span>
+          <span class="nav-label-short" aria-hidden="true">&lt;</span>
+        </button>
+        <button type="button" id="btn-bedah-replay" class="btn btn-primary btn-sm bedah-nav-replay">
+          <span class="nav-label-full">Ulangi Panduan</span>
+          <span class="nav-label-short" aria-hidden="true">Ulangi</span>
+        </button>
+        <button type="button" id="btn-bedah-next" class="btn btn-outline btn-sm bedah-nav-next">
+          <span class="nav-label-full">Soal Selanjutnya &rarr;</span>
+          <span class="nav-label-short" aria-hidden="true">&gt;</span>
+        </button>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 5: HALAMAN LATIHAN FOKUS (MINI TRY OUT)
+       ===================================================================== -->
+  <div id="view-practice" class="view-section" hidden>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark js-back-home">Belajar <span class="brand-accent">Dulu</span></a>
+        <nav id="practice-main-nav" class="main-nav practice-mobile-nav" aria-label="Menu latihan">
+          <div class="nav-mobile-extras">
+            <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-font" aria-label="Ubah ukuran teks"></button>
+            <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan"></button>
+            <button type="button" class="btn btn-outline nav-mobile-cta js-back-home">Kembali ke Beranda</button>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="btn btn-outline btn-icon header-desktop-action js-toggle-font" aria-label="Ubah ukuran teks" title="Ukuran Teks: Sedang"></button>
+          <button type="button" class="btn btn-outline btn-icon header-desktop-action js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan" title="Ubah tema tampilan"></button>
+          <button type="button" class="btn btn-outline header-desktop-action js-back-home">Beranda</button>
+          <button type="button" id="btn-practice-mobile-nav" class="btn btn-outline btn-icon mobile-nav-toggle" aria-expanded="false" aria-controls="practice-main-nav" aria-label="Buka menu latihan"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container practice-main">
+      <!-- Setup Latihan -->
+      <section id="practice-setup" class="practice-setup-card">
+        <span class="section-kicker">MODE LATIHAN FOKUS</span>
+        <h1>Latihan Soal Singkat</h1>
+        <p class="practice-setup-desc">Pilih kategori dan jumlah soal. Mode santai tanpa batas waktu ketat dan tanpa diskualifikasi tab.</p>
+
+        <div class="practice-form-grid">
+          <div class="form-group">
+            <label>Kategori Materi</label>
+            <div class="practice-chip-group" role="group" aria-label="Pilih kategori latihan">
+              <button type="button" class="filter-pill is-active" data-practice-cat="all">Campuran</button>
+              <button type="button" class="filter-pill" data-practice-cat="TWK">TWK</button>
+              <button type="button" class="filter-pill" data-practice-cat="TIU">TIU</button>
+              <button type="button" class="filter-pill" data-practice-cat="TKP">TKP</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Jumlah Soal</label>
+            <div class="practice-chip-group" role="group" aria-label="Pilih jumlah soal">
+              <button type="button" class="filter-pill is-active" data-practice-count="10">10 Soal</button>
+              <button type="button" class="filter-pill" data-practice-count="15">15 Soal</button>
+              <button type="button" class="filter-pill" data-practice-count="25">25 Soal</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="practice-toggle-label">
+              <input type="checkbox" id="practice-instant-feedback" checked>
+              <span>Tampilkan kunci jawaban setelah menjawab</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="practice-start-row">
+          <button type="button" id="btn-start-practice" class="btn btn-primary btn-lg">Mulai Latihan</button>
+        </div>
+      </section>
+
+      <!-- Workspace Latihan Aktif -->
+      <section id="practice-workspace" class="practice-workspace" hidden>
+        <div class="practice-progress-bar-row">
+          <span id="practice-progress-text" class="practice-progress-text">Soal 1 / 10</span>
+          <div class="progress-track practice-track"><div id="practice-progress-fill" class="progress-fill fill-tiu"></div></div>
+          <button type="button" id="btn-finish-practice" class="btn btn-dark btn-sm">Selesai Latihan</button>
+        </div>
+
+        <div class="question-card practice-question-card">
+          <div class="question-body">
+            <div class="practice-q-meta">
+              <span id="practice-q-tag" class="tag tag-twk">TWK</span>
+              <span id="practice-q-subtopic" class="practice-q-subtopic"></span>
+            </div>
+            <p id="practice-q-prompt" class="q-prompt"></p>
+            <div id="practice-q-stimulus" class="q-stimulus" hidden></div>
+
+            <div id="practice-options-list" class="options-list"></div>
+
+            <div id="practice-feedback" class="practice-feedback" hidden></div>
+          </div>
+        </div>
+
+        <footer class="fixed-bottom-bar practice-bottom-bar" aria-label="Navigasi soal latihan">
+          <div class="container fixed-bottom-inner practice-bottom-inner">
+            <div class="actions-left">
+              <button type="button" id="btn-practice-prev" class="btn btn-secondary-slate">Sebelumnya</button>
+            </div>
+            <p class="shortcut-hint shortcut-inline" aria-hidden="true">Pintasan: A-E / 1-5 Pilih - Panah Kiri/Kanan Pindah</p>
+            <div class="actions-right">
+              <button type="button" id="btn-practice-next" class="btn btn-primary">Selanjutnya</button>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Ringkasan Selesai Latihan -->
+      <section id="practice-summary" class="practice-summary-card" hidden>
+        <span class="section-kicker">HASIL LATIHAN</span>
+        <h2>Latihan Selesai</h2>
+        <div id="practice-summary-stats" class="practice-summary-stats"></div>
+        <div class="practice-summary-actions">
+          <button type="button" id="btn-practice-again" class="btn btn-primary">Latihan Lagi</button>
+          <button type="button" class="btn btn-outline js-back-home">Kembali ke Beranda</button>
         </div>
       </section>
     </main>
@@ -596,25 +901,25 @@
               <option value="umum" selected>
                 <span class="opt-content">
                   <span class="opt-title">Kebutuhan Umum<span class="visually-hidden"> — </span></span>
-                  <span class="opt-meta">100 Menit - TWK ≥ 65, TIU ≥ 80, TKP ≥ 166</span>
+                  <span class="opt-meta">100 Menit</span>
                 </span>
               </option>
               <option value="cumlaude">
                 <span class="opt-content">
                   <span class="opt-title">Cum Laude &amp; Diaspora<span class="visually-hidden"> — </span></span>
-                  <span class="opt-meta">100 Menit - Kumulatif ≥ 311, TIU ≥ 85</span>
+                  <span class="opt-meta">100 Menit</span>
                 </span>
               </option>
               <option value="disabilitas_umum">
                 <span class="opt-content">
                   <span class="opt-title">Disabilitas &amp; Putra/Putri Papua<span class="visually-hidden"> — </span></span>
-                  <span class="opt-meta">100 Menit - Kumulatif ≥ 286, TIU ≥ 60</span>
+                  <span class="opt-meta">100 Menit</span>
                 </span>
               </option>
               <option value="disabilitas_netra">
                 <span class="opt-content">
                   <span class="opt-title">Disabilitas Sensorik Netra<span class="visually-hidden"> — </span></span>
-                  <span class="opt-meta">130 Menit - Kumulatif ≥ 286, TIU ≥ 60</span>
+                  <span class="opt-meta">130 Menit</span>
                 </span>
               </option>
             </select>

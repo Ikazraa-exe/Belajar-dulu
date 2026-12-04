@@ -285,6 +285,37 @@ export function generateExamPacket() {
 }
 
 /**
+ * Menghasilkan paket latihan fokus (10/15/25 soal) per kategori atau campuran.
+ */
+export function generatePracticePacket(category = 'all', count = 10) {
+  const recentIds = loadRecentIds();
+  const safeCount = Math.max(5, Math.min(45, Number(count) || 10));
+  let pool = [];
+
+  if (category === 'TWK') {
+    pool = secureShuffle(TWK_BANK).slice(0, safeCount);
+  } else if (category === 'TIU') {
+    pool = secureShuffle(buildTiuSessionQuestions(recentIds)).slice(0, safeCount);
+  } else if (category === 'TKP') {
+    pool = secureShuffle(TKP_BANK).slice(0, safeCount);
+  } else {
+    const twkCount = Math.round(safeCount * 0.3);
+    const tiuCount = Math.round(safeCount * 0.3);
+    const tkpCount = Math.max(1, safeCount - twkCount - tiuCount);
+    pool = [
+      ...secureShuffle(TWK_BANK).slice(0, twkCount),
+      ...secureShuffle(buildTiuSessionQuestions(recentIds)).slice(0, tiuCount),
+      ...secureShuffle(TKP_BANK).slice(0, tkpCount)
+    ];
+  }
+
+  return pool.map((q, index) => ({
+    ...shuffleQuestionOptions(q),
+    number: index + 1
+  }));
+}
+
+/**
  * Menghitung skor SKD dan status ambang batas KepmenPANRB Nomor 674 Tahun 2026.
  */
 export function evaluateExamResults(questions, answersMap, trackId) {

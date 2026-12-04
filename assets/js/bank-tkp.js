@@ -18,13 +18,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Saat Anda bertugas di loket pelayanan terpadu, seorang warga lanjut usia tampak kebingungan mengisi formulir digital yang baru diterapkan minggu ini, sementara antrean di belakangnya cukup panjang. Tindakan yang paling tepat Anda lakukan adalah...',
     options: [
-      { text: 'Menyapa dengan ramah, membantu mengarahkan pengisian langkah demi langkah secara cepat, dan tetap menjaga kelancaran antrean', score: 5 },
-      { text: 'Meminta petugas keamanan atau rekan di meja informasi untuk mendampingi warga tersebut sementara Anda melayani antrean berikutnya', score: 4 },
-      { text: 'Menjelaskan petunjuk singkat secara lisan lalu meminta warga tersebut membaca papan panduan di ruang tunggu', score: 3 },
-      { text: 'Menyarankan warga tersebut pulang dahulu untuk meminta bantuan anggota keluarganya di rumah', score: 2 },
-      { text: 'Meminta warga tersebut keluar dari barisan antrean karena memperlambat layanan pemohon lain', score: 1 }
+      { text: 'Menyapa ramah dan memandu pengisian langkah demi langkah secara ringkas tanpa menghambat laju antrean', score: 5 },
+      { text: 'Meminta petugas meja informasi mendampingi pengisian formulirnya agar antrean loket tetap berjalan lancar', score: 4 },
+      { text: 'Memberikan panduan lisan singkat dan mengarahkannya membaca petunjuk bergambar di ruang tunggu', score: 3 },
+      { text: 'Menawarkan formulir cetak sementara sambil mencatat poin utamanya untuk diinput setelah antrean lengang', score: 2 },
+      { text: 'Mempersilakan warga tersebut duduk sejenak di ruang tunggu agar dapat dibantu setelah jam sibuk mereda', score: 1 }
     ],
-    explanation: 'Pelayanan publik menuntut sikap ramah, responsif, inklusif terhadap kelompok rentan/lansia, sekaligus tetap menjaga ketertiban antrean.'
+    explanation: 'Membantu langsung secara sigap di loket (skor 5) menyelesaikan kebutuhan lansia tanpa menunda hak layanannya, lebih tuntas dibanding mendelegasikan (skor 4) atau menunda (skor 1–2).'
   },
   {
     id: 'tkp-pp-02',
@@ -32,13 +32,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Seorang pemohon layanan datang dengan nada suara tinggi dan marah karena berkasnya dikembalikan akibat kurang lengkap, padahal syarat tersebut sudah tercantum di papan pengumuman. Sikap Anda sebagai petugas pelayanan adalah...',
     options: [
-      { text: 'Tetap tenang, mendengarkan keluhannya dengan empati, meminta maaf atas ketidaknyamanannya, lalu menjelaskan kekurangan berkas dan cara melengkapinya dengan jelas', score: 5 },
-      { text: 'Menenangkan pemohon tersebut dan langsung menunjukkan daftar persyaratan resmi di papan pengumuman', score: 4 },
-      { text: 'Mendengarkan keluhannya hingga selesai tanpa menyela kemudian meminta petugas senior menanganinya', score: 3 },
-      { text: 'Memintanya menurunkan nada bicara terlebih dahulu sebelum berkasnya dapat diperiksa ulang', score: 2 },
-      { text: 'Membalas dengan nada tegas agar pemohon menyadari bahwa kelalaian berasal dari dirinya sendiri', score: 1 }
+      { text: 'Tetap tenang, mendengarkan keluhannya dengan empati, lalu menjelaskan kekurangan berkas serta solusi melengkapinya', score: 5 },
+      { text: 'Menenangkan pemohon secara sopan dan memandunya memeriksa ulang daftar syarat resmi di meja informasi', score: 4 },
+      { text: 'Mendengarkan keluhannya sampai selesai lalu mengajak petugas senior ikut memberi penjelasan prosedur', score: 3 },
+      { text: 'Mempersilakannya duduk di ruang konsultasi agar emosinya mereda sebelum pemeriksaan berkas dilanjutkan', score: 2 },
+      { text: 'Menjelaskan dengan tenang bahwa pengembalian berkas sudah sesuai ketentuan tertulis pada papan pengumuman', score: 1 }
     ],
-    explanation: 'Mengendalikan emosi, bersikap empatik, dan memberikan solusi konkret untuk melengkapi berkas adalah standar prima pelayanan publik.'
+    explanation: 'Empati disertai solusi konkret melengkapi berkas (skor 5) lebih efektif meredakan ketegangan dibanding sekadar merujuk aturan atau mengalihkan ke pihak lain.'
   },
   {
     id: 'tkp-pp-03',
@@ -46,13 +46,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Lima menit sebelum jam istirahat siang berakhir, datang seorang warga dari desa terpencil yang membutuhkan legalisasi dokumen mendesak pada hari itu juga. Apa yang akan Anda lakukan?',
     options: [
-      { text: 'Segera melayani dan memproses dokumennya sesuai prosedur karena warga tersebut menempuh perjalanan jauh', score: 5 },
-      { text: 'Menerima berkasnya terlebih dahulu dan memprosesnya tepat setelah jam pelayanan siang dibuka kembali', score: 4 },
-      { text: 'Memeriksa kelengkapan berkas secara singkat lalu menjanjikan penyelesaian pada keesokan paginya', score: 3 },
-      { text: 'Menyarankan warga tersebut menunggu di luar hingga bel jam istirahat berakhir', score: 2 },
-      { text: 'Menolak pengajuan berkas karena saat itu masih merupakan hak waktu istirahat pegawai', score: 1 }
+      { text: 'Segera memproses legalisasi dokumennya sesuai prosedur dengan mempertimbangkan jarak tempuh dan urgensinya', score: 5 },
+      { text: 'Menerima dan memeriksa kelengkapan berkasnya sekarang, lalu menuntaskannya tepat saat loket dibuka kembali', score: 4 },
+      { text: 'Berkoordinasi dengan rekan yang bertugas piket siang agar berkas warga tersebut bisa segera diproses', score: 3 },
+      { text: 'Menjelaskan jadwal buka loket sesi siang secara ramah dan mempersilakannya menunggu di ruang tunggu ber-AC', score: 2 },
+      { text: 'Mencatat nomor kontaknya dan menjanjikan berkas akan diprioritaskan paling awal pada sesi pelayanan berikutnya', score: 1 }
     ],
-    explanation: 'Orientasi pelayanan prima mengutamakan kepentingan dan urgensi masyarakat secara tulus tanpa mengabaikan prosedur.'
+    explanation: 'Pelayanan prima mendahulukan penyelesaian langsung bagi warga dengan urgensi dan jarak tempuh jauh (skor 5) selama masih memungkinkan secara prosedur.'
   },
   {
     id: 'tkp-pp-04',
@@ -60,13 +60,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Seorang kenalan lama menghubungi Anda dan meminta berkas izin usahanya didahulukan dari antrean pemohon lain dengan imbalan ucapan terima kasih khusus. Sikap Anda adalah...',
     options: [
-      { text: 'Menolak secara santun dan menjelaskan bahwa seluruh pemohon berhak mendapatkan urutan layanan yang adil sesuai nomor antrean', score: 5 },
-      { text: 'Memintanya tetap mengambil nomor antrean reguler sambil membantunya mengecek kelengkapan syarat terlebih dahulu', score: 4 },
-      { text: 'Mengalihkan pengurusan berkas kenalan tersebut kepada petugas loket lain agar tetap objektif', score: 3 },
-      { text: 'Mendahulukan berkasnya hanya jika antrean sedang sepi agar tidak terlihat oleh pemohon lain', score: 2 },
-      { text: 'Memproses permintaannya segera demi menjaga hubungan baik dengan kenalan lama', score: 1 }
+      { text: 'Menolak halus dan menjelaskan bahwa seluruh pemohon berhak memperoleh urutan layanan yang setara', score: 5 },
+      { text: 'Memintanya mengambil nomor antrean reguler sambil membantu mengecek kelengkapan syarat agar tidak bolak-balik', score: 4 },
+      { text: 'Mengarahkannya mendaftar melalui kanal antrean daring resmi supaya mendapat estimasi waktu yang pasti', score: 3 },
+      { text: 'Menyerahkan penanganan berkas kenalan tersebut kepada rekan loket lain untuk menjaga objektivitas', score: 2 },
+      { text: 'Menyampaikan bahwa permintaannya baru dapat diproses setelah seluruh antrean reguler selesai dilayani', score: 1 }
     ],
-    explanation: 'Keadilan dan non-diskriminasi adalah prinsip dasar pelayanan publik ASN; tidak boleh ada jalur istimewa yang melanggar antrean.'
+    explanation: 'Menegaskan prinsip keadilan antrean secara santun dan langsung (skor 5) menjaga integritas layanan lebih tegas daripada sekadar mengalihkan petugas.'
   },
   {
     id: 'tkp-pp-05',
@@ -74,13 +74,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Anda ditempatkan di unit pelayanan masyarakat yang masih sering menerima keluhan serupa terkait alur pengajuan layanan yang membingungkan warga. Inisiatif terbaik Anda adalah...',
     options: [
-      { text: 'Mengusulkan pembuatan infografis alur layanan yang ringkas di loket dan laman FAQ daring agar mudah dipahami masyarakat', score: 5 },
-      { text: 'Mengumpulkan seluruh catatan keluhan warga untuk dilaporkan dalam rapat evaluasi bulanan pimpinan', score: 4 },
-      { text: 'Menjelaskan ulang alur pengajuan secara lisan kepada setiap warga yang bertanya di loket', score: 3 },
-      { text: 'Meminta bagian humas menangani seluruh pertanyaan teknis warga agar loket tidak terhambat', score: 2 },
-      { text: 'Tetap menjalankan tugas sesuai alur yang ada karena perubahan prosedur bukan wewenang staf', score: 1 }
+      { text: 'Merancang usulan infografis alur layanan di loket dan laman FAQ daring agar warga mudah memahami tahapan', score: 5 },
+      { text: 'Merekap seluruh pertanyaan yang paling sering muncul untuk dibahas dalam rapat evaluasi perbaikan SOP', score: 4 },
+      { text: 'Membuat catatan ringkas langkah pengajuan untuk dibagikan kepada warga di meja informasi', score: 3 },
+      { text: 'Berkoordinasi dengan tim humas agar menyosialisasikan ulang prosedur layanan melalui media sosial resmi', score: 2 },
+      { text: 'Memastikan setiap petugas loket menyampaikan penjelasan alur dengan kalimat yang seragam kepada pemohon', score: 1 }
     ],
-    explanation: 'ASN yang berorientasi pelayanan selalu proaktif mencari solusi kreatif untuk menghilangkan hambatan informasi bagi masyarakat.'
+    explanation: 'Menyediakan panduan visual dan FAQ (skor 5) menyelesaikan akar masalah kebingungan informasi secara permanen dan mandiri bagi warga.'
   },
   {
     id: 'tkp-pp-06',
@@ -88,13 +88,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Saat bertugas di daerah terpencil dengan sebagian warga belum lancar membaca, Anda diminta mensosialisasikan sistem antrean layanan kesehatan yang baru. Langkah paling efektif adalah...',
     options: [
-      { text: 'Memberikan penjelasan lisan secara langsung dengan bahasa sederhana disertai peragaan visual dan melibatkan tokoh warga untuk menyebarkan informasi', score: 5 },
-      { text: 'Menjelaskan tata cara antrean secara lisan di ruang tunggu setiap pagi sebelum pelayanan dimulai', score: 4 },
-      { text: 'Memasang poster bergambar besar di dekat loket pendaftaran agar warga dapat menirunya', score: 3 },
-      { text: 'Membagikan selebaran tertulis kepada keluarga pasien yang mengantar ke klinik', score: 2 },
-      { text: 'Menjalankan sistem baru apa adanya sambil membiarkan warga belajar sendiri seiring waktu', score: 1 }
+      { text: 'Menjelaskan langsung dengan bahasa sederhana disertai peragaan serta melibatkan tokoh warga setempat', score: 5 },
+      { text: 'Mengadakan simulasi singkat cara mengambil antrean di ruang tunggu setiap pagi sebelum layanan dibuka', score: 4 },
+      { text: 'Menempelkan poster alur bergambar besar tanpa banyak teks di dekat pintu masuk klinik', score: 3 },
+      { text: 'Menyampaikan tata cara antrean kepada keluarga pendamping pasien agar ikut membimbing warga lain', score: 2 },
+      { text: 'Menugaskan satu petugas khusus di pintu masuk untuk membagikan nomor antrean secara lisan tiap hari', score: 1 }
     ],
-    explanation: 'Pelayanan publik harus menyesuaikan karakteristik penerima layanan; kombinasi komunikasi lisan, visual, dan pelibatan warga sangat efektif.'
+    explanation: 'Kombinasi komunikasi lisan sederhana, peragaan langsung, dan pelibatan tokoh lokal (skor 5) paling efektif menjangkau warga dengan literasi terbatas.'
   },
   {
     id: 'tkp-pp-07',
@@ -102,13 +102,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Dalam situasi antrean yang padat, seorang ibu hamil datang mengurus dokumen kependudukan yang memerlukan verifikasi tatap muka. Sikap Anda sebagai petugas adalah...',
     options: [
-      { text: 'Mengarahkan ibu hamil tersebut ke jalur/kursi prioritas layanan sesuai standar pelayanan ramah kelompok rentan sambil menjelaskan kepada pengantre lain', score: 5 },
-      { text: 'Menyediakan tempat duduk yang nyaman dan membantunya menyiapkan dokumen sambil menunggu giliran cepat', score: 4 },
-      { text: 'Meminta rekan kerja memeriksa kelengkapan berkasnya terlebih dahulu sebelum dipanggil', score: 3 },
-      { text: 'Memintanya menunggu sesuai nomor urut seperti pemohon lain agar tidak memicu protes', score: 2 },
-      { text: 'Menyarankannya datang kembali esok hari saat jumlah pengantre lebih sedikit', score: 1 }
+      { text: 'Mengarahkannya ke jalur prioritas kelompok rentan sambil memberi penjelasan singkat kepada pengantre lain', score: 5 },
+      { text: 'Menyediakan kursi tunggu yang nyaman dan membantunya memverifikasi kelengkapan dokumen terlebih dahulu', score: 4 },
+      { text: 'Meminta rekan petugas memeriksa berkasnya lebih awal sebelum nomor panggilannya tiba', score: 3 },
+      { text: 'Memastikan ruang tunggu memiliki ventilasi baik dan menawarkannya air minum selama menunggu giliran', score: 2 },
+      { text: 'Meminta izin secara terbuka kepada pengantre di depan apakah bersedia mendahulukan ibu hamil tersebut', score: 1 }
     ],
-    explanation: 'Sesuai UU Pelayanan Publik, kelompok rentan (ibu hamil, lansia, disabilitas) berhak memperoleh fasilitas dan jalur layanan prioritas secara transparan.'
+    explanation: 'Menjalankan jalur prioritas resmi secara transparan (skor 5) adalah hak kelompok rentan sesuai UU Pelayanan Publik tanpa bergantung pada persetujuan antrean.'
   },
   {
     id: 'tkp-pp-08',
@@ -116,13 +116,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Sistem antrean daring di instansi Anda mengalami gangguan teknis mendadak selama 20 menit sehingga sejumlah warga mulai gelisah. Apa tindakan Anda?',
     options: [
-      { text: 'Segera menginformasikan kendala secara terbuka kepada warga, beralih ke pencatatan antrean manual sementara, dan berkoordinasi dengan tim IT', score: 5 },
-      { text: 'Meminta maaf atas gangguan jaringan dan menghubungi tim IT agar segera memperbaikinya', score: 4 },
-      { text: 'Tetap menenangkan warga di ruang tunggu sambil menunggu sistem kembali normal', score: 3 },
-      { text: 'Menyarankan warga yang terburu-buru untuk kembali lagi pada hari berikutnya', score: 2 },
-      { text: 'Menutup loket sementara sampai jaringan internet pulih sepenuhnya tanpa penjelasan', score: 1 }
+      { text: 'Menginformasikan kendala secara terbuka, beralih ke pencatatan antrean manual, dan menghubungi tim IT', score: 5 },
+      { text: 'Meminta maaf kepada warga dan segera berkoordinasi dengan tim IT sambil mendata berkas yang sudah masuk', score: 4 },
+      { text: 'Menenangkan warga di ruang tunggu dan menyampaikan estimasi waktu pemulihan sistem dari tim IT', score: 3 },
+      { text: 'Membuka meja verifikasi syarat awal secara manual agar proses tidak menumpuk saat sistem pulih', score: 2 },
+      { text: 'Mengimbau pemohon yang belum mendesak untuk menggunakan layanan terjadwal pada sesi berikutnya', score: 1 }
     ],
-    explanation: 'Transparansi informasi dan penyediaan solusi alternatif (manual fallback) mencegah kepanikan serta menjaga kontinuitas pelayanan.'
+    explanation: 'Transparansi, pengalihan cepat ke antrean manual, dan koordinasi teknis (skor 5) menjaga layanan tetap berjalan tanpa menghentikan antrean.'
   },
   {
     id: 'tkp-pp-09',
@@ -130,13 +130,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Anda melihat seorang rekan petugas loket bersikap ketus kepada warga yang kurang paham prosedur administrasi. Tindakan Anda setelah warga tersebut selesai dilayani adalah...',
     options: [
-      { text: 'Mengajak rekan tersebut berdiskusi secara pribadi dengan sopan dan mengingatkannya tentang standar keramahan pelayanan publik', score: 5 },
-      { text: 'Membantu menjelaskan kembali prosedur kepada warga tersebut dengan ramah agar citra instansi terjaga', score: 4 },
-      { text: 'Mencatat kejadian tersebut sebagai bahan evaluasi budaya kerja dalam rapat internal tim', score: 3 },
-      { text: 'Langsung melaporkannya kepada kepala bagian tanpa berbicara terlebih dahulu dengan rekan bersangkutan', score: 2 },
-      { text: 'Membiarkan saja karena setiap petugas memiliki gaya komunikasi yang berbeda-beda', score: 1 }
+      { text: 'Mengajak rekan berdiskusi pribadi secara santun mengenai standar keramahan pelayanan publik', score: 5 },
+      { text: 'Menyapa warga tersebut sebelum pulang untuk memastikan seluruh informasi prosedurnya sudah dipahami', score: 4 },
+      { text: 'Menawarkan diri bergantian tugas loket sementara bila rekan terlihat lelah menghadapi antrean padat', score: 3 },
+      { text: 'Mencatat kejadian tersebut sebagai bahan diskusi peningkatan mutu layanan pada rapat evaluasi tim', score: 2 },
+      { text: 'Menyampaikan masukan secara umum melalui koordinator pelayanan agar etika komunikasi lebih dijaga', score: 1 }
     ],
-    explanation: 'Menegur rekan secara personal dan konstruktif menjaga etika kerja sekaligus meningkatkan kualitas pelayanan publik instansi.'
+    explanation: 'Teguran personal yang santun dan konstruktif (skor 5) langsung memperbaiki perilaku rekan tanpa mempermalukannya di depan umum.'
   },
   {
     id: 'tkp-pp-10',
@@ -144,13 +144,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Instansi Anda meluncurkan survei kepuasan masyarakat secara digital, namun banyak pemohon melewatkannya karena terburu-buru pulang. Bagaimana sikap Anda?',
     options: [
-      { text: 'Mempermudah akses survei melalui kode QR di meja layanan dan mengajak pemohon secara sopan memberikan penilaian jujur demi perbaikan layanan', score: 5 },
-      { text: 'Mengingatkan setiap pemohon setelah dokumen selesai diserahkan agar mengisi survei kepuasan', score: 4 },
-      { text: 'Menempatkan petugas khusus di pintu keluar untuk membantu pemohon mengisi kuesioner singkat', score: 3 },
-      { text: 'Mengisi sebagian kuesioner atas nama pemohon yang tampak puas agar target responden tercapai', score: 2 },
-      { text: 'Membiarkan pemohon memilih mengisi atau tidak tanpa perlu mengarahkan sama sekali', score: 1 }
+      { text: 'Menempatkan kode QR di meja loket dan mengajak pemohon memberi penilaian jujur sebelum meninggalkan meja', score: 5 },
+      { text: 'Mengingatkan setiap pemohon dengan ramah setelah dokumen diserahkan agar sempat mengisi survei singkat', score: 4 },
+      { text: 'Menyiapkan tablet khusus di dekat pintu keluar agar pemohon cukup menekan satu tombol penilaian', score: 3 },
+      { text: 'Mengirimkan tautan survei melalui pesan resmi instansi kepada pemohon yang mencantumkan nomor kontak', score: 2 },
+      { text: 'Mengevaluasi panjang pertanyaan survei bersama tim agar lebih ringkas dan cepat diisi warga', score: 1 }
     ],
-    explanation: 'Memudahkan akses umpan balik secara jujur dan sukarela membantu perbaikan mutu layanan berkelanjutan tanpa memanipulasi data.'
+    explanation: 'Mempermudah akses langsung di loket dengan ajakan jujur (skor 5) mendorong partisipasi tinggi secara alami.'
   },
   {
     id: 'tkp-pp-11',
@@ -158,13 +158,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Seorang penyandang disabilitas tunarungu datang mengurus surat keterangan di kantor Anda tanpa pendamping. Cara berkomunikasi yang paling tepat adalah...',
     options: [
-      { text: 'Menghadap ke arahnya dengan ekspresi ramah, berkomunikasi melalui tulisan jelas atau media visual pendukung, dan memastikan ia memahami setiap tahapan', score: 5 },
-      { text: 'Menuliskan seluruh syarat layanan pada selembar kertas lalu menyerahkannya dengan sopan', score: 4 },
-      { text: 'Memanggil rekan kerja yang sedikit memahami bahasa isyarat untuk membantu menerjemahkan', score: 3 },
-      { text: 'Berbicara sangat keras dan perlahan sambil menunjuk papan pengumuman instansi', score: 2 },
-      { text: 'Memintanya datang kembali di lain hari bersama anggota keluarga yang dapat berbicara', score: 1 }
+      { text: 'Menghadap ke arahnya dengan ramah, berkomunikasi lewat tulisan jelas atau visual, dan memastikan tiap tahap dipahami', score: 5 },
+      { text: 'Menuliskan daftar persyaratan dan langkah pengurusan secara ringkas di kertas lalu menyerahkannya dengan sopan', score: 4 },
+      { text: 'Meminta bantuan rekan yang memahami dasar bahasa isyarat untuk mendampingi proses verifikasi', score: 3 },
+      { text: 'Menggunakan aplikasi pengubah suara ke teks di gawai agar pemohon dapat membaca penjelasan Anda secara langsung', score: 2 },
+      { text: 'Mengarahkannya ke meja informasi khusus disabilitas untuk mendapatkan pendampingan formulir terpadu', score: 1 }
     ],
-    explanation: 'Pelayanan inklusif menuntut penyesuaian media komunikasi (tulisan/visual/bahasa isyarat) dengan penuh hormat agar penyandang disabilitas terlayani mandiri.'
+    explanation: 'Komunikasi langsung yang inklusif, tatap muka ramah, dan konfirmasi pemahaman (skor 5) membuat penyandang disabilitas terlayani secara mandiri.'
   },
 
   // ===================== 2. SOSIAL BUDAYA (11 Soal) =====================
@@ -174,13 +174,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Anda baru saja dimutasi ke unit kerja di daerah yang memiliki adat istiadat dan bahasa pergaulan yang sangat berbeda dari daerah asal Anda. Sikap Anda dalam beradaptasi adalah...',
     options: [
-      { text: 'Mempelajari adat istiadat setempat secara terbuka, menghormatinya dalam interaksi sehari-hari, serta tetap menjalin komunikasi hangat dengan semua rekan', score: 5 },
-      { text: 'Menghormati kebiasaan warga sekitar dan mengikuti kegiatan kantor seperti biasa dengan sopan', score: 4 },
-      { text: 'Menjalin keakraban terlebih dahulu dengan rekan kerja yang mudah diajak berkomunikasi', score: 3 },
-      { text: 'Menjaga jarak seperlunya agar tidak melakukan kesalahan etika terhadap adat setempat', score: 2 },
-      { text: 'Mempertahankan sepenuhnya kebiasaan daerah asal dan meminta rekan baru memahaminya', score: 1 }
+      { text: 'Mempelajari adat setempat secara terbuka dan menghormatinya dalam interaksi sehari-hari bersama seluruh rekan', score: 5 },
+      { text: 'Mengamati kebiasaan rekan kerja dan warga sekitar agar dapat menyesuaikan tata krama secara bertahap', score: 4 },
+      { text: 'Mengikuti kegiatan kantor secara santun sambil menjaga komunikasi formal menggunakan bahasa Indonesia', score: 3 },
+      { text: 'Berfokus membangun kerja sama terlebih dahulu dengan rekan satu divisi yang mudah diajak berdiskusi', score: 2 },
+      { text: 'Meminta masukan rekan senior mengenai batas etika adat agar terhindar dari kekeliruan saat berinteraksi', score: 1 }
     ],
-    explanation: 'ASN yang adaptif secara sosial budaya mampu menghormati kearifan lokal tanpa kehilangan jati diri profesional.'
+    explanation: 'Keterbukaan mempelajari dan mempraktikkan adat setempat (skor 5) mempercepat adaptasi dibanding sekadar bersikap formal atau pasif mengamati.'
   },
   {
     id: 'tkp-sb-02',
@@ -188,13 +188,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Di lingkungan tempat tinggal Anda, warga sedang bergotong royong mempersiapkan perayaan hari besar keagamaan yang bukan merupakan agama Anda. Sebagai bagian dari warga setempat, sikap Anda adalah...',
     options: [
-      { text: 'Turut berpartisipasi dalam kerja bakti kebersihan dan persiapan teknis lingkungan sesuai batas toleransi demi kerukunan warga', score: 5 },
-      { text: 'Memberikan dukungan berupa bantuan konsumsi atau logistik bagi warga yang sedang bergotong royong', score: 4 },
-      { text: 'Menyampaikan ucapan selamat dan izin tidak hadir jika sedang memiliki kesibukan mendesak', score: 3 },
-      { text: 'Berada di dalam rumah sepanjang kegiatan berlangsung agar tidak mengganggu acara warga', score: 2 },
-      { text: 'Menolak segala bentuk keterlibatan lingkungan karena berbeda keyakinan', score: 1 }
+      { text: 'Turut berpartisipasi dalam kerja bakti kebersihan dan persiapan teknis lingkungan demi kerukunan warga', score: 5 },
+      { text: 'Membantu menyediakan konsumsi atau perlengkapan logistik bagi warga yang sedang bergotong royong', score: 4 },
+      { text: 'Menyapa warga yang bekerja bakti dan menyampaikan ucapan selamat merayakan hari besar secara hangat', score: 3 },
+      { text: 'Menitipkan dukungan dana operasional kebersihan melalui pengurus RT sebagai bentuk kepedulian lingkungan', score: 2 },
+      { text: 'Memastikan area depan rumah tetap rapi dan tenang agar tidak mengganggu kelancaran acara warga', score: 1 }
     ],
-    explanation: 'Gotong royong sosial kemasyarakatan adalah wujud nyata toleransi dan harmoni sosial dalam keberagaman Indonesia.'
+    explanation: 'Hadir langsung dalam gotong royong teknis lingkungan (skor 5) membangun kedekatan sosial lebih kuat daripada dukungan jarak jauh.'
   },
   {
     id: 'tkp-sb-03',
@@ -202,13 +202,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Dalam satu kelompok kerja proyek lintas daerah, terjadi kesalahpahaman akibat gaya bicara salah seorang anggota yang terdengar keras menurut budaya anggota lainnya. Sebagai anggota tim, sikap Anda adalah...',
     options: [
-      { text: 'Menengahi dengan bijaksana, menjelaskan perbedaan latar budaya komunikasi masing-masing pihak, dan mengarahkan tim kembali fokus pada solusi kerja', score: 5 },
-      { text: 'Mengajak kedua rekan tersebut berbicara secara santai di luar rapat agar saling memahami karakter masing-masing', score: 4 },
-      { text: 'Menasihati rekan yang berbicara keras agar melembutkan intonasinya di dalam forum tim', score: 3 },
-      { text: 'Memilih diam agar tidak memperkeruh suasana diskusi kelompok', score: 2 },
-      { text: 'Mengusulkan pemisahan kelompok kerja berdasarkan kesamaan latar belakang daerah', score: 1 }
+      { text: 'Menengahi secara bijak, menjelaskan perbedaan gaya komunikasi budaya, dan mengarahkan tim kembali ke solusi', score: 5 },
+      { text: 'Mengajak kedua rekan berdiskusi santai setelah rapat agar saling memahami karakter komunikasi masing-masing', score: 4 },
+      { text: 'Mengusulkan penyusunan kesepakatan tata cara diskusi rapat yang nyaman bagi seluruh anggota tim', score: 3 },
+      { text: 'Menenangkan suasana rapat dengan merangkum poin substansi pembicaraan agar fokus tidak bergeser', score: 2 },
+      { text: 'Meminta ketua kelompok memimpin jalannya diskusi secara bergilir agar komunikasi lebih terstruktur', score: 1 }
     ],
-    explanation: 'Kemampuan mengelola keberagaman budaya (cultural intelligence) mencegah konflik dan memperkuat soliditas tim.'
+    explanation: 'Menengahi dengan empati lintas budaya dan mengembalikan fokus ke tujuan bersama (skor 5) menyelesaikan akar salah paham secara konstruktif.'
   },
   {
     id: 'tkp-sb-04',
@@ -216,13 +216,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Sebagian rekan kerja di kantor mengeluhkan kurang nyamannya jadwal rapat yang berbenturan dengan waktu ibadah kelompok agama tertentu. Jika Anda adalah koordinator rapat, tindakan Anda adalah...',
     options: [
-      { text: 'Menyesuaikan jadwal rapat atau memberi jeda waktu istirahat ibadah agar seluruh pegawai dapat menjalankan kewajiban agama dengan tenang', score: 5 },
-      { text: 'Berdiskusi dengan tim untuk menyepakati jam rapat yang paling tidak mengganggu waktu ibadah siapa pun', score: 4 },
-      { text: 'Mempersilakan pegawai yang berkepentingan izin keluar sebentar saat rapat berlangsung', score: 3 },
-      { text: 'Mengikuti jadwal yang sudah ditetapkan atasan dan mencatat masukan untuk rapat berikutnya', score: 2 },
-      { text: 'Tetap melanjutkan rapat tanpa jeda demi mengejar efisiensi waktu kerja', score: 1 }
+      { text: 'Menyesuaikan jadwal rapat atau memberi jeda waktu ibadah agar seluruh pegawai dapat beribadah dengan tenang', score: 5 },
+      { text: 'Berdiskusi dengan seluruh peserta untuk menyepakati jam rapat yang paling nyaman bagi semua pihak', score: 4 },
+      { text: 'Mempersilakan pegawai yang berkepentingan izin keluar sejenak saat waktu ibadah tiba tanpa sanksi', score: 3 },
+      { text: 'Mengirimkan ringkasan hasil pembahasan secara tertulis bagi rekan yang sedang menunaikan ibadah', score: 2 },
+      { text: 'Menjadwalkan ulang agenda lanjutan pada sesi lain khusus untuk menampung masukan rekan yang beribadah', score: 1 }
     ],
-    explanation: 'Menghormati hak beribadah setiap warga/pegawai menciptakan iklim kerja yang harmonis dan berkeadilan.'
+    explanation: 'Mengatur jadwal atau memberi jeda ibadah secara proaktif (skor 5) menjamin hak beribadah sekaligus partisipasi penuh seluruh peserta.'
   },
   {
     id: 'tkp-sb-05',
@@ -230,13 +230,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Sebagai kepala lingkungan/RT di kawasan yang kini banyak dihuni warga pendatang dari berbagai suku dan latar profesi yang sibuk, langkah terbaik agar warga tetap guyub adalah...',
     options: [
-      { text: 'Menyapa langsung secara personal maupun melalui grup komunikasi warga untuk mengajak berpartisipasi dalam kegiatan sosial yang fleksibel waktunya', score: 5 },
-      { text: 'Membuat surat edaran jadwal pertemuan warga setiap bulan pada akhir pekan', score: 4 },
-      { text: 'Mengajak warga yang sudah aktif terlebih dahulu untuk menjadi contoh bagi warga pendatang', score: 3 },
-      { text: 'Memaklumi kesibukan pendatang sehingga tidak perlu mengundang mereka dalam agenda lingkungan', score: 2 },
-      { text: 'Memberlakukan denda wajib bagi warga yang tidak pernah menghadiri kerja bakti', score: 1 }
+      { text: 'Menyapa langsung secara personal dan mengajak warga berpartisipasi dalam kegiatan sosial yang fleksibel waktunya', score: 5 },
+      { text: 'Mengadakan pertemuan silaturahmi warga secara berkala pada akhir pekan dengan agenda yang ringan', score: 4 },
+      { text: 'Membentuk grup komunikasi digital lingkungan untuk berbagi informasi dan saling mengenal antarwarga', score: 3 },
+      { text: 'Mengajak tokoh warga lama menjadi penghubung ramah bagi para pendatang baru di blok masing-masing', score: 2 },
+      { text: 'Menyediakan kotak aspirasi lingkungan agar warga yang sibuk tetap bisa memberi usulan kegiatan', score: 1 }
     ],
-    explanation: 'Pendekatan personal dan persuasif yang menghargai kesibukan warga efektif membangun kohesi sosial tanpa pemaksaan.'
+    explanation: 'Sapaan personal yang hangat dan kegiatan fleksibel (skor 5) paling efektif merangkul warga majemuk yang memiliki kesibukan berbeda.'
   },
   {
     id: 'tkp-sb-06',
@@ -244,13 +244,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Anda melihat seorang teman kantor sering melontarkan candaan yang menyinggung logat daerah rekan kerja baru. Sikap Anda yang paling tepat adalah...',
     options: [
-      { text: 'Mengingatkan teman tersebut secara empat mata dengan sopan bahwa candaan berbasis suku/logat dapat melukai perasaan dan tidak sesuai etika kerja', score: 5 },
-      { text: 'Mengalihkan pembicaraan ke topik pekerjaan agar rekan baru tidak merasa canggung', score: 4 },
-      { text: 'Memberikan dukungan moril kepada rekan baru dan menyarankannya tidak terlalu memasukkan ke hati', score: 3 },
-      { text: 'Ikut tersenyum canggung karena menganggap hal itu hanya bercanda biasa', score: 2 },
-      { text: 'Ikut menimpali candaan agar suasana ruang kerja terasa lebih santai', score: 1 }
+      { text: 'Mengingatkan teman tersebut secara pribadi dan santun bahwa candaan berbasis suku atau logat kurang pantas', score: 5 },
+      { text: 'Mengalihkan topik obrolan ke hal profesional agar rekan kerja baru tidak merasa canggung', score: 4 },
+      { text: 'Mengajak rekan baru berinteraksi hangat dan meyakinkannya bahwa keberagaman dihargai di kantor', score: 3 },
+      { text: 'Menunjukkan sikap tidak menanggapi candaan tersebut supaya suasana bergeser ke pembicaraan lain', score: 2 },
+      { text: 'Mengusulkan penguatan materi etika komunikasi inklusif dalam sesi pembinaan internal tim', score: 1 }
     ],
-    explanation: 'Menolak mikroagresi atau perundungan berbasis identitas daerah secara santun menjaga martabat dan inklusivitas lingkungan kerja.'
+    explanation: 'Menegur teman secara pribadi dan santun (skor 5) langsung menghentikan kebiasaan candaan sensitif tanpa mempermalukan di depan umum.'
   },
   {
     id: 'tkp-sb-07',
@@ -258,13 +258,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Ketika menaiki kereta komuter yang penuh sesak dalam keadaan lelah sepulang kerja, di depan Anda berdiri seorang ibu hamil, seorang lansia, dan seorang anak usia sekolah dasar. Tindakan Anda adalah...',
     options: [
-      { text: 'Segera berdiri memberikan tempat duduk kepada ibu hamil atau lansia yang paling berisiko secara fisik, serta memastikan mereka aman', score: 5 },
-      { text: 'Menawarkan tempat duduk kepada penumpang lanjut usia di depan Anda dengan sopan', score: 4 },
-      { text: 'Mengajak penumpang lain di kursi prioritas sebelah ikut memberi ruang bagi mereka', score: 3 },
-      { text: 'Tetap duduk karena Anda juga sangat kelelahan setelah berjalan jauh seharian', score: 2 },
-      { text: 'Pura-pura tertidur agar tidak merasa sungkan kepada penumpang yang berdiri', score: 1 }
+      { text: 'Segera berdiri memberikan tempat duduk kepada ibu hamil atau lansia yang paling membutuhkan prioritas aman', score: 5 },
+      { text: 'Menawarkan tempat duduk Anda dengan sopan kepada penumpang lansia yang berdiri di dekat Anda', score: 4 },
+      { text: 'Mengajak penumpang lain di kursi prioritas agar ikut memberi ruang bagi ibu hamil dan lansia', score: 3 },
+      { text: 'Membantu menjaga keseimbangan atau memegang barang bawaan mereka jika kursi prioritas sudah terisi', score: 2 },
+      { text: 'Meminta petugas keamanan gerbong membantu mengarahkan mereka ke zona kursi prioritas terdekat', score: 1 }
     ],
-    explanation: 'Kepekaan sosial dan empati terhadap kelompok rentan di ruang publik merupakan karakter dasar pelayan masyarakat.'
+    explanation: 'Kesigapan pribadi memberikan kursi kepada kelompok paling rentan (skor 5) menunjukkan kepekaan sosial dan empati nyata di ruang publik.'
   },
   {
     id: 'tkp-sb-08',
@@ -272,13 +272,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Di kantor Anda tersedia program pertukaran pegawai antardaerah selama tiga bulan. Anda ditugaskan ke wilayah yang mayoritas penduduknya berbusana sopan sesuai adat lokal. Sikap Anda adalah...',
     options: [
-      { text: 'Menyesuaikan cara berpakaian sopan sesuai norma dan adat daerah setempat selama bertugas sebagai wujud penghormatan budaya', score: 5 },
-      { text: 'Tetap mengenakan seragam dinas standar sambil menghormati warga yang mengenakan busana adat', score: 4 },
-      { text: 'Bertanya kepada rekan lokal mengenai batasan etika berpenampilan agar tidak menyinggung warga', score: 3 },
-      { text: 'Berpakaian seperti biasa saat di kota asal karena merasa itu hak pribadi masing-masing', score: 2 },
-      { text: 'Mengajukan keberatan penugasan ke pimpinan karena merasa kurang nyaman dengan adat baru', score: 1 }
+      { text: 'Menyesuaikan cara berpakaian sopan sesuai norma adat setempat selama bertugas sebagai bentuk penghormatan', score: 5 },
+      { text: 'Mengenakan seragam dinas resmi secara rapi serta memadukannya dengan etika berpenampilan lokal', score: 4 },
+      { text: 'Bertanya kepada rekan setempat mengenai norma berpakaian dan tata krama agar tidak keliru', score: 3 },
+      { text: 'Mengikuti aturan berpakaian resmi instansi pusat sambil tetap menghargai busana adat warga sekitar', score: 2 },
+      { text: 'Mempelajari makna di balik busana adat setempat sebagai bagian dari pengenalan budaya daerah tugas', score: 1 }
     ],
-    explanation: 'Kemampuan menyesuaikan diri dengan norma kesopanan dan budaya lokal menunjukkan kedewasaan sosial budaya seorang ASN.'
+    explanation: 'Menyesuaikan penampilan secara aktif sesuai norma kesopanan lokal (skor 5) mencerminkan kecerdasan sosial budaya ASN.'
   },
   {
     id: 'tkp-sb-09',
@@ -286,13 +286,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Tetangga sebelah rumah menumpuk sampah di depan pagarnya hingga menimbulkan bau tidak sedap karena menunggak iuran kebersihan lingkungan. Sikap Anda yang paling bijak adalah...',
     options: [
-      { text: 'Mengomunikasikan kondisi tersebut secara baik-baik bersama pengurus RT agar dicari solusi bersama tanpa mempermalukan tetangga', score: 5 },
-      { text: 'Mendatangi tetangga secara sopan untuk membicarakan dampak bau sampah terhadap kenyamanan bersama', score: 4 },
-      { text: 'Menghubungi petugas kebersihan untuk menanyakan mekanisme penyelesaian tunggakan secara bertahap', score: 3 },
-      { text: 'Membiarkannya saja agar tidak terjadi pertengkaran antar tetangga', score: 2 },
-      { text: 'Menyindir tetangga tersebut di grup pesan warga agar segera sadar', score: 1 }
+      { text: 'Membicarakan kondisi tersebut baik-baik bersama pengurus RT untuk mencari solusi tanpa mempermalukan tetangga', score: 5 },
+      { text: 'Mendatangi tetangga secara pribadi dengan sopan untuk mendiskusikan dampak kenyamanan lingkungan', score: 4 },
+      { text: 'Menanyakan mekanisme keringanan atau cicilan iuran kepada pengurus kebersihan untuk disampaikan', score: 3 },
+      { text: 'Mengusulkan jadwal gotong royong pembersihan saluran dan lingkungan sekitar pada akhir pekan', score: 2 },
+      { text: 'Melaporkan kondisi penumpukan sampah secara santun melalui jalur resmi pengurus lingkungan setempat', score: 1 }
     ],
-    explanation: 'Penyelesaian masalah sosial bertetangga melalui musyawarah bersama pengurus lingkungan menjaga keharmonisan dan menyelesaikan akar masalah.'
+    explanation: 'Musyawarah bersama pengurus RT secara menjaga martabat tetangga (skor 5) menyelesaikan masalah kebersihan sekaligus merawat kerukunan.'
   },
   {
     id: 'tkp-sb-10',
@@ -300,13 +300,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Dalam rapat penyusunan acara Hari Kemerdekaan di kantor, sebagian pegawai menginginkan pertunjukan budaya tradisional, sedangkan pegawai muda menginginkan kompetisi gim digital. Sebagai panitia, Anda akan...',
     options: [
-      { text: 'Mengakomodasi kedua gagasan secara seimbang dalam rangkaian acara agar lintas generasi dan budaya merasa terwakili', score: 5 },
-      { text: 'Mengadakan pemungutan suara terbuka dengan tetap menjaga suasana musyawarah yang saling menghargai', score: 4 },
-      { text: 'Memilih pertunjukan budaya tradisional karena lebih sesuai dengan tema kemerdekaan', score: 3 },
-      { text: 'Mengikuti keinginan kelompok terbanyak tanpa membahas usulan kelompok lainnya', score: 2 },
-      { text: 'Membatalkan kedua usulan dan hanya mengadakan upacara formal singkat', score: 1 }
+      { text: 'Mengakomodasi kedua gagasan secara seimbang dalam rangkaian acara agar lintas generasi merasa terwakili', score: 5 },
+      { text: 'Mengadakan musyawarah terbuka untuk menyusun pembagian sesi acara yang tetap menghargai semua usulan', score: 4 },
+      { text: 'Mengusulkan konsep lomba budaya tradisional yang dikemas secara modern agar menarik minat pegawai muda', score: 3 },
+      { text: 'Melakukan pemungutan suara yang adil untuk menentukan acara utama sesuai kesepakatan bersama', score: 2 },
+      { text: 'Menyusun jadwal dua hari terpisah bila anggaran dan waktu kantor memungkinkan untuk kedua kegiatan', score: 1 }
     ],
-    explanation: 'Sikap inklusif yang merangkul keragaman minat lintas generasi memperkuat persatuan sosial di lingkungan kerja.'
+    explanation: 'Merangkul aspirasi lintas budaya dan generasi dalam satu rangkaian acara (skor 5) memperkuat kebersamaan seluruh pegawai.'
   },
   {
     id: 'tkp-sb-11',
@@ -315,12 +315,12 @@ export const TKP_BANK = [
     prompt: 'Saat makan di warung bersama rekan kerja, seorang anak jalanan datang meminta makanan karena kelaparan. Sikap yang paling mencerminkan kepedulian sosial Anda adalah...',
     options: [
       { text: 'Membelikannya seporsi makanan yang layak dan menyapanya dengan santun', score: 5 },
-      { text: 'Memberikan sebagian makanan baru yang masih bersih atau uang secukupnya dengan ramah', score: 4 },
-      { text: 'Menanyakan keberadaan orang tuanya dan memberi nasihat agar berhati-hati di jalan', score: 3 },
-      { text: 'Memberinya sedikit uang receh sambil memintanya segera pergi agar tidak mengganggu', score: 2 },
-      { text: 'Mengabaikannya karena merasa itu bukan tanggung jawab pribadi Anda', score: 1 }
+      { text: 'Berbagi makanan baru yang bersih atau memberikan uang secukupnya untuk membeli makan', score: 4 },
+      { text: 'Menanyakan kondisinya dengan ramah lalu memberikan minuman hangat dan camilan yang tersedia', score: 3 },
+      { text: 'Memberikan sedikit uang saku sambil menasihatinya dengan lembut agar berhati-hati di jalan', score: 2 },
+      { text: 'Menyarankan pemilik warung menyiapkan paket makan sederhana yang biayanya Anda tanggung', score: 1 }
     ],
-    explanation: 'Memanusiakan sesama dengan memberikan bantuan yang bermartabat (membelikan makanan layak) menunjukkan empati sosial tinggi.'
+    explanation: 'Membelikan makanan layak secara langsung dan santun (skor 5) memanusiakan sesama dengan penuh empati.'
   },
 
   // ===================== 3. PROFESIONALISME (11 Soal) =====================
@@ -330,13 +330,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Anda sudah merencanakan liburan akhir tahun bersama keluarga jauh hari sebelumnya. Tiba-tiba pada malam sebelum keberangkatan, kantor menghadapi audit mendadak dan atasan meminta bantuan data laporan yang hanya Anda kuasai detailnya. Sikap Anda adalah...',
     options: [
-      { text: 'Menuntaskan penyusunan dan pengiriman data laporan penting tersebut sebelum berangkat berlibur dan memastikan tim dapat mengaksesnya', score: 5 },
-      { text: 'Tetap berangkat sesuai rencana namun meluangkan waktu penuh di perjalanan/penginapan untuk mengirim data melalui surat elektronik', score: 4 },
-      { text: 'Menjelaskan kepada keluarga untuk menunda keberangkatan beberapa jam hingga laporan selesai dikerjakan di kantor', score: 3 },
-      { text: 'Menyerahkan mentahan data kepada rekan kerja agar ia menyusunnya sendiri selama Anda berlibur', score: 2 },
-      { text: 'Mematikan ponsel saat berlibur karena waktu cuti adalah hak mutlak pegawai', score: 1 }
+      { text: 'Menuntaskan penyusunan dan pengiriman data laporan penting tersebut sebelum berangkat serta memastikan tim bisa mengaksesnya', score: 5 },
+      { text: 'Menjelaskan kepada keluarga untuk menunda keberangkatan beberapa jam hingga laporan audit selesai disusun', score: 4 },
+      { text: 'Tetap berangkat sesuai rencana namun meluangkan waktu di perjalanan untuk mengirim data lewat surat elektronik', score: 3 },
+      { text: 'Menyusun panduan ringkas akses data bagi rekan piket dan tetap siap dihubungi bila tim audit butuh klarifikasi', score: 2 },
+      { text: 'Berkoordinasi dengan atasan agar pengumpulan data mentah diserahkan kepada rekan satu divisi sambil Anda pantau', score: 1 }
     ],
-    explanation: 'Profesionalisme menuntut tanggung jawab menuntaskan kewajiban kerja krusial secara terukur tanpa harus merusak komitmen jika dapat diselesaikan sebelum berangkat.'
+    explanation: 'Menuntaskan penuh data krusial sebelum berangkat dan memastikan akses tim (skor 5) menjaga komitmen kerja maupun rencana keluarga.'
   },
   {
     id: 'tkp-pro-02',
@@ -344,13 +344,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Saat Anda baru bekerja dan sedang fokus menyelesaikan laporan harian yang harus diserahkan sore ini, beberapa rekan kerja mengajak Anda keluar ngopi selama satu jam karena melihat pekerjaan terlihat santai. Sikap Anda adalah...',
     options: [
-      { text: 'Menolak ajakan secara halus dan menjelaskan bahwa Anda ingin menuntaskan laporan tepat waktu terlebih dahulu', score: 5 },
-      { text: 'Berjanji akan menyusul saat jam istirahat atau setelah seluruh laporan selesai dikirim', score: 4 },
+      { text: 'Menolak halus dan menjelaskan bahwa Anda ingin menuntaskan laporan tepat waktu terlebih dahulu', score: 5 },
+      { text: 'Berjanji menyusul saat jam istirahat atau setelah seluruh laporan selesai diperiksa dan dikirim', score: 4 },
       { text: 'Mengajak mereka sekadar minum kopi di pantri kantor selama 10 menit sambil tetap memantau pekerjaan', score: 3 },
-      { text: 'Ikut sebentar demi menjaga kekompakan lalu mengerjakan laporan dengan lembur di malam hari', score: 2 },
-      { text: 'Langsung ikut keluar ngopi karena laporan bisa dikerjakan besok pagi', score: 1 }
+      { text: 'Membeli kopi pesan antar ke meja kerja bersama mereka agar bisa tetap mengobrol ringan sambil mengetik', score: 2 },
+      { text: 'Ikut keluar selama 20 menit saja demi menjaga keakraban tim lalu mempercepat pengerjaan laporan setelahnya', score: 1 }
     ],
-    explanation: 'Disiplin kerja dan fokus menyelesaikan tanggung jawab sesuai jadwal menunjukkan integritas profesional yang tinggi.'
+    explanation: 'Menolak halus demi menuntaskan laporan sesuai target waktu (skor 5) menunjukkan disiplin kerja tertinggi tanpa merusak hubungan rekan.'
   },
   {
     id: 'tkp-pro-03',
@@ -358,13 +358,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Anda ditugaskan menggantikan pekerjaan seorang rekan yang mendadak dirawat di rumah sakit, padahal tugas Anda sendiri memiliki tenggat waktu yang cukup ketat. Tindakan Anda adalah...',
     options: [
-      { text: 'Mengatur ulang skala prioritas waktu kerja dan berusaha maksimal menyelesaikan kedua tanggung jawab secara tuntas sesuai tenggat', score: 5 },
-      { text: 'Mengerjakan tugas utama terlebih dahulu hingga tuntas lalu segera menyelesaikan tugas rekan tersebut', score: 4 },
-      { text: 'Berdiskusi dengan atasan mengenai pembagian beban agar kedua pekerjaan tetap terjaga kualitasnya', score: 3 },
-      { text: 'Mengerjakan tugas rekan seadanya saja karena hal tersebut bukan tanggung jawab asli Anda', score: 2 },
-      { text: 'Menolak penugasan pengganti secara tegas agar tidak membebani target pribadi', score: 1 }
+      { text: 'Mengatur ulang prioritas waktu kerja dan menyelesaikan kedua tanggung jawab secara tuntas sesuai tenggat', score: 5 },
+      { text: 'Mengerjakan tugas utama hingga tuntas terlebih dahulu lalu segera menuntaskan tugas rekan tersebut', score: 4 },
+      { text: 'Berdiskusi dengan atasan mengenai penyesuaian jadwal atau dukungan tim agar mutu kedua pekerjaan terjaga', score: 3 },
+      { text: 'Menyelesaikan bagian paling mendesak dari tugas rekan lalu melaporkan sisa pekerjaannya ke koordinator', score: 2 },
+      { text: 'Mengajukan permohonan pembagian beban tugas rekan kepada beberapa staf agar selesai lebih cepat', score: 1 }
     ],
-    explanation: 'Profesionalitas terlihat dari kemampuan mengelola prioritas dan kesediaan memikul tanggung jawab organisasi di situasi darurat.'
+    explanation: 'Mengelola prioritas pribadi dan memikul penuh tanggung jawab darurat secara tuntas (skor 5) mencerminkan profesionalitas tinggi.'
   },
   {
     id: 'tkp-pro-04',
@@ -372,13 +372,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Anda menyadari adanya kekeliruan perhitungan pada laporan keuangan yang terlanjur Anda kirimkan kepada atasan satu jam lalu. Sikap Anda yang paling profesional adalah...',
     options: [
-      { text: 'Segera mengakui kekeliruan tersebut kepada atasan, memohon maaf, dan mengirimkan laporan revisi yang telah diperbaiki secepatnya', score: 5 },
-      { text: 'Langsung memperbaiki kesalahan data tersebut dan mengirim ulang berkas revisi disertai catatan perbaikan', score: 4 },
-      { text: 'Berkonsultasi dengan rekan senior untuk memastikan letak kesalahan sebelum melapor kepada atasan', score: 3 },
-      { text: 'Menunggu apakah atasan menyadari kesalahan tersebut sebelum melakukan perbaikan', score: 2 },
-      { text: 'Mencari alasan bahwa kesalahan terjadi akibat data dari divisi lain kurang lengkap', score: 1 }
+      { text: 'Segera mengakui kekeliruan kepada atasan, meminta maaf, dan mengirimkan laporan revisi secepatnya', score: 5 },
+      { text: 'Langsung memperbaiki data yang keliru dan mengirim ulang berkas revisi disertai catatan perubahan', score: 4 },
+      { text: 'Memverifikasi ulang seluruh angka bersama rekan bagian keuangan sebelum melaporkan revisinya ke atasan', score: 3 },
+      { text: 'Menyiapkan versi perbaikan terlebih dahulu dan menyampaikannya saat sesi evaluasi sore dengan atasan', score: 2 },
+      { text: 'Menghubungi sekretaris atasan untuk menarik berkas lama sambil menyiapkan perbaikan data secara teliti', score: 1 }
     ],
-    explanation: 'Akuntabilitas berarti berani mengakui kesalahan sendiri secara cepat dan bertanggung jawab memperbaikinya.'
+    explanation: 'Mengakui kekeliruan secara terbuka dan langsung mengirim revisi (skor 5) adalah wujud akuntabilitas cepat dan transparan.'
   },
   {
     id: 'tkp-pro-05',
@@ -386,13 +386,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Dalam situasi rapat tim, usulan program yang sudah Anda siapkan dengan matang ditolak oleh pimpinan karena dianggap belum sesuai anggaran tahun berjalan. Reaksi Anda adalah...',
     options: [
-      { text: 'Menerima keputusan dengan lapang dada, mencatat masukan pimpinan, dan menyempurnakan kembali usulan agar lebih efisien', score: 5 },
-      { text: 'Menanyakan aspek mana yang perlu disesuaikan agar usulan dapat dipertimbangkan pada periode berikutnya', score: 4 },
-      { text: 'Tetap menghormati keputusan pimpinan dan mendukung usulan rekan lain yang disetujui', score: 3 },
-      { text: 'Merasa kecewa dan memilih tidak lagi mengajukan gagasan baru dalam rapat berikutnya', score: 2 },
-      { text: 'Berdebat keras mempertahankan usulan karena yakin pimpinan kurang memahami kondisi lapangan', score: 1 }
+      { text: 'Menerima keputusan dengan lapang dada, mencatat masukan pimpinan, dan menyempurnakan usulan agar efisien', score: 5 },
+      { text: 'Menanyakan aspek anggaran yang perlu disesuaikan agar usulan layak diajukan pada periode berikutnya', score: 4 },
+      { text: 'Menghormati keputusan pimpinan dan aktif mendukung penyempurnaan program rekan lain yang disetujui', score: 3 },
+      { text: 'Menyimpan dokumen usulan tersebut sebagai bahan referensi rapat evaluasi anggaran pertengahan tahun', score: 2 },
+      { text: 'Meminta izin memaparkan versi ringkas berbiaya lebih hemat di luar forum rapat bila pimpinan berkenan', score: 1 }
     ],
-    explanation: 'Kedewasaan profesional ditunjukkan dengan keterbukaan terhadap kritik dan semangat perbaikan berkelanjutan.'
+    explanation: 'Menerima keputusan dengan lapang dada sekaligus proaktif memperbaiki rancangan (skor 5) menunjukkan kedewasaan profesional.'
   },
   {
     id: 'tkp-pro-06',
@@ -400,13 +400,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Hampir sebagian besar rekan di ruangan Anda memiliki kebiasaan pulang 15 menit lebih awal dari jam kerja resmi apabila atasan sedang dinas luar. Sikap Anda adalah...',
     options: [
-      { text: 'Tetap bekerja dan pulang sesuai ketentuan jam kerja resmi serta menjaga kualitas penyelesaian tugas harian', score: 5 },
-      { text: 'Mengajak rekan terdekat untuk tetap tertib jam kerja sambil memberi teladan disiplin', score: 4 },
-      { text: 'Tetap bertahan hingga jam pulang resmi tanpa ikut terpengaruh kebiasaan rekan lain', score: 3 },
-      { text: 'Segera membereskan meja dan ikut bersiap pulang lebih awal jika semua tugas sudah selesai', score: 2 },
-      { text: 'Ikut pulang 15 menit lebih awal setiap hari agar tidak dianggap sok rajin oleh rekan kerja', score: 1 }
+      { text: 'Tetap bekerja dan pulang sesuai jam kerja resmi sambil menjaga kualitas penyelesaian tugas harian', score: 5 },
+      { text: 'Mengajak rekan terdekat tetap tertib jam pulang resmi sembari memberi contoh disiplin kerja', score: 4 },
+      { text: 'Memanfaatkan 15 menit terakhir untuk merapikan arsip dan menyusun rencana kerja esok hari hingga jam pulang', score: 3 },
+      { text: 'Tetap berada di meja kerja hingga jam resmi selesai tanpa mengomentari kebiasaan rekan lain', score: 2 },
+      { text: 'Mengusulkan pengingat otomatis jadwal presensi pulang di grup internal agar kedisiplinan terjaga', score: 1 }
     ],
-    explanation: 'Kepatuhan terhadap aturan disiplin jam kerja meski tanpa pengawasan atasan merupakan cerminan integritas dan profesionalisme ASN.'
+    explanation: 'Konsisten mematuhi jam kerja resmi dan menjaga produktivitas meski tanpa pengawasan (skor 5) adalah ciri integritas ASN.'
   },
   {
     id: 'tkp-pro-07',
@@ -414,13 +414,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Anda mengalami kegagalan dalam uji kompetensi sertifikasi profesi yang penting bagi peningkatan kinerja unit kerja Anda. Sikap Anda selanjutnya adalah...',
     options: [
-      { text: 'Mengevaluasi bagian materi yang masih lemah, menyusun jadwal belajar terstruktur, dan mempersiapkan diri mengikuti ujian ulang hingga lulus', score: 5 },
-      { text: 'Tetap tenang menerima hasil dan meminta bimbingan rekan yang sudah lulus sertifikasi', score: 4 },
-      { text: 'Menjadikan pengalaman tersebut pelajaran berharga untuk tetap semangat bekerja seperti biasa', score: 3 },
-      { text: 'Merasa kurang percaya diri sehingga menunda pendaftaran ujian ulang hingga tahun depan', score: 2 },
-      { text: 'Menganggap soal ujian tidak adil dan menyalahkan panitia penyelenggara', score: 1 }
+      { text: 'Mengevaluasi materi yang masih lemah, menyusun jadwal belajar terstruktur, dan bersiap mengikuti ujian ulang', score: 5 },
+      { text: 'Menerima hasil dengan tenang dan meminta bimbingan rekan yang sudah lebih dulu lulus sertifikasi', score: 4 },
+      { text: 'Menjadikan pengalaman tersebut evaluasi diri untuk memperdalam praktik kerja sehari-hari di unit', score: 3 },
+      { text: 'Mengumpulkan bank soal latihan tambahan sambil menunggu pembukaan jadwal sertifikasi periode berikutnya', score: 2 },
+      { text: 'Mengikuti pelatihan penyegaran daring sebelum mendaftar kembali pada kesempatan ujian mendatang', score: 1 }
     ],
-    explanation: 'Ketangguhan mental dan kemauan belajar dari kegagalan adalah ciri pribadi profesional yang berorientasi prestasi.'
+    explanation: 'Evaluasi kelemahan secara spesifik, rencana belajar terstruktur, dan tekad ikut ulang (skor 5) paling cepat membangun kompetensi.'
   },
   {
     id: 'tkp-pro-08',
@@ -428,13 +428,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Atasan mempercayakan Anda menyimpan dokumen evaluasi kinerja rahasia seluruh pegawai, termasuk nama kandidat promosi yang salah satunya adalah Anda sendiri, dengan pesan agar berkas tidak dibuka sebelum rapat resmi. Tindakan Anda adalah...',
     options: [
-      { text: 'Menjaga amanah dengan menyimpan dokumen di tempat terkunci dan sama sekali tidak membukanya hingga rapat resmi berlangsung', score: 5 },
-      { text: 'Menyimpan berkas secara aman dan langsung menyerahkannya kembali kepada atasan begitu ia tiba di kantor', score: 4 },
-      { text: 'Menjaga kerahasiaan dokumen tanpa membicarakannya dengan rekan kerja mana pun', score: 3 },
-      { text: 'Mengintip bagian hasil penilaian diri sendiri saja tanpa memberitahu orang lain', score: 2 },
-      { text: 'Membuka seluruh berkas bersama rekan akrab untuk membahas siapa saja yang dipromosikan', score: 1 }
+      { text: 'Menjaga amanah dengan menyimpan dokumen di tempat terkunci dan tidak membukanya hingga rapat resmi', score: 5 },
+      { text: 'Menyimpan berkas secara aman dan langsung menyerahkannya kembali kepada atasan begitu ia tiba', score: 4 },
+      { text: 'Menitipkan amplop tersegel tersebut di brankas khusus bagian kepegawaian dengan tanda terima resmi', score: 3 },
+      { text: 'Memastikan segel amplop tetap utuh di laci pribadi tanpa membicarakan isinya dengan siapa pun', score: 2 },
+      { text: 'Mengonfirmasi kepada atasan lokasi penyimpanan paling aman sambil menjaga dokumen tetap tertutup rapat', score: 1 }
     ],
-    explanation: 'Menjaga kerahasiaan informasi organisasi dan menahan rasa ingin tahu pribadi merupakan standar etika profesional.'
+    explanation: 'Menjaga amanah kerahasiaan secara penuh hingga rapat resmi (skor 5) adalah standar etika jabatan yang tidak boleh ditawar.'
   },
   {
     id: 'tkp-pro-09',
@@ -442,13 +442,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Ketika mendapat tugas baru yang tingkat kesulitannya di atas pengalaman Anda sebelumnya, sikap yang Anda ambil adalah...',
     options: [
-      { text: 'Menganggap tugas tersebut sebagai tantangan untuk berkembang, mempelajari referensinya, dan berdiskusi bila ada hal teknis yang belum dipahami', score: 5 },
-      { text: 'Menerima tugas dengan penuh tanggung jawab dan berusaha mengerjakannya sesuai arahan atasan', score: 4 },
-      { text: 'Meminta pendampingan rekan senior sejak awal agar tidak melakukan kesalahan fatal', score: 3 },
-      { text: 'Mengerjakan bagian yang mudah terlebih dahulu lalu menunda bagian sulit hingga ada bantuan', score: 2 },
-      { text: 'Meminta atasan memindahkan tugas tersebut kepada pegawai lain yang lebih berpengalaman', score: 1 }
+      { text: 'Menjadikannya tantangan berkembang, mempelajari referensi, dan berdiskusi bila ada kendala teknis', score: 5 },
+      { text: 'Menerima tugas dengan penuh tanggung jawab dan berusaha menyelesaikannya sesuai arahan atasan', score: 4 },
+      { text: 'Meminta pendampingan rekan senior sejak awal agar langkah pengerjaan tetap sesuai standar', score: 3 },
+      { text: 'Memecah tugas menjadi bagian kecil dan mengerjakan yang sudah dipahami terlebih dahulu', score: 2 },
+      { text: 'Mengusulkan pembagian peran dalam tim kecil supaya ada rekan yang membantu meninjau hasil kerja', score: 1 }
     ],
-    explanation: 'Pegawai profesional menyambut tantangan dengan kemauan belajar tinggi dan tanggung jawab penuh.'
+    explanation: 'Menyambut tantangan dengan kemauan belajar aktif dan konsultasi terarah (skor 5) mendorong pertumbuhan kompetensi profesional.'
   },
   {
     id: 'tkp-pro-10',
@@ -456,13 +456,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Perusahaan/instansi mengalami efisiensi anggaran sehingga proyek kegiatan tahunan yang Anda pimpin hanya memperoleh 60% dana dari rencana awal. Langkah manajerial Anda adalah...',
     options: [
-      { text: 'Menyusun ulang prioritas program dengan memfokuskan anggaran pada sasaran utama agar tujuan tetap tercapai efektif', score: 5 },
+      { text: 'Menyusun ulang prioritas program dengan memfokuskan dana pada sasaran utama agar tujuan tetap efektif', score: 5 },
       { text: 'Mengajak tim berdiskusi mencari metode pelaksanaan yang lebih hemat biaya namun tetap berkualitas', score: 4 },
-      { text: 'Melaporkan penyesuaian target kegiatan kepada pimpinan sesuai besaran anggaran yang tersedia', score: 3 },
-      { text: 'Mengurangi sebagian besar kegiatan inti tanpa menyusun ulang perencanaan', score: 2 },
-      { text: 'Menunda seluruh pelaksanaan proyek hingga tahun anggaran berikutnya', score: 1 }
+      { text: 'Melaporkan penyesuaian target keluaran kegiatan kepada pimpinan sesuai pagu anggaran yang tersedia', score: 3 },
+      { text: 'Menjajaki kolaborasi sumber daya dengan unit kerja lain yang memiliki agenda kegiatan serupa', score: 2 },
+      { text: 'Mengurangi skala kegiatan pendukung sambil mempertahankan agenda inti sesuai anggaran yang ada', score: 1 }
     ],
-    explanation: 'Kreativitas manajerial dan pengelolaan sumber daya secara efektif di tengah keterbatasan adalah inti profesionalisme.'
+    explanation: 'Menata ulang prioritas sasaran utama agar dampak program tetap terjaga (skor 5) menunjukkan kecakapan manajerial di tengah keterbatasan.'
   },
   {
     id: 'tkp-pro-11',
@@ -470,13 +470,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Saat sedang mengerjakan tugas dengan tenggat 1 jam lagi di ruang kerja, rekan dari divisi sebelah meminta bantuan Anda mencarikan arsip lama di gudang. Sikap Anda yang paling tepat adalah...',
     options: [
-      { text: 'Menjelaskan dengan sopan tenggat mendesak yang sedang Anda kejar dan berjanji membantu segera setelah tugas selesai, atau mengarahkan ke indeks arsip yang tersedia', score: 5 },
-      { text: 'Membantu menunjukkan lokasi rak arsip secara singkat agar tidak mengganggu penyelesaian tugas utama Anda', score: 4 },
-      { text: 'Menyarankannya menghubungi petugas kearsipan resmi yang sedang bertugas hari itu', score: 3 },
-      { text: 'Menghentikan pekerjaan Anda sepenuhnya untuk membantunya mencari di gudang hingga ketemu', score: 2 },
-      { text: 'Menolaknya dengan ketus karena tugas divisi lain bukan urusan Anda', score: 1 }
+      { text: 'Menjelaskan tenggat mendesak dengan sopan dan berjanji membantu setelahnya atau mengarahkan ke indeks arsip', score: 5 },
+      { text: 'Menunjukkan lokasi rak arsip secara singkat di denah gudang agar tidak mengganggu penyelesaian tugas utama', score: 4 },
+      { text: 'Menyarankannya berkoordinasi dengan petugas kearsipan resmi yang sedang bertugas hari itu', score: 3 },
+      { text: 'Mengirimkan salinan daftar arsip digital yang mungkin sudah tersimpan di folder bersama kantor', score: 2 },
+      { text: 'Meminta rekan tersebut meninggalkan catatan nomor arsip di meja Anda untuk dicari setelah tenggat lewat', score: 1 }
     ],
-    explanation: 'Mampu bekerja mandiri dan tuntas sesuai prioritas tenggat sambil tetap menjaga komunikasi santun dan solutif.'
+    explanation: 'Komunikasi santun mengenai prioritas tenggat sambil tetap memberi solusi awal (skor 5) menjaga ketuntasan kerja dan hubungan baik.'
   },
 
   // ===================== 4. JEJARING KERJA (11 Soal) =====================
@@ -486,13 +486,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Anda ditunjuk sebagai ketua tim lintas unit kerja untuk menyelesaikan proyek strategis dalam waktu dua minggu. Pada awal pembentukan tim, langkah paling efektif yang Anda lakukan adalah...',
     options: [
-      { text: 'Menggelar rapat penyamaan visi, memetakan keahlian tiap anggota, serta membagi peran dan target kerja secara jelas dan terbuka', score: 5 },
-      { text: 'Mengumpulkan seluruh anggota untuk saling berkenalan dan mendengarkan masukan mengenai rencana kerja', score: 4 },
-      { text: 'Membagi tugas secara merata berdasarkan daftar hadir anggota yang hadir pertama kali', score: 3 },
-      { text: 'Mengerjakan bagian konsep utama sendiri terlebih dahulu lalu membagikan sisanya kepada anggota', score: 2 },
-      { text: 'Menyerahkan seluruh pembagian tugas kepada anggota yang paling senior saja', score: 1 }
+      { text: 'Menggelar rapat penyamaan visi, memetakan keahlian anggota, dan membagi peran serta target secara terbuka', score: 5 },
+      { text: 'Mengumpulkan seluruh anggota untuk saling berkenalan dan mendengarkan usulan awal mengenai rencana kerja', score: 4 },
+      { text: 'Menyusun jadwal kerja rinci terlebih dahulu lalu mendiskusikan penyesuaian pembagian tugas dengan tiap unit', score: 3 },
+      { text: 'Membagi tugas secara merata berdasarkan urutan daftar anggota agar tiap unit segera mulai bekerja', score: 2 },
+      { text: 'Meminta perwakilan senior tiap unit mengusulkan daftar anggota yang siap menangani bagian teknis', score: 1 }
     ],
-    explanation: 'Kepemimpinan jejaring kerja yang efektif memaksimalkan potensi setiap anggota secara adil dan kolaboratif.'
+    explanation: 'Menyamakan visi, memetakan keahlian, dan membagi peran secara terbuka sejak awal (skor 5) membangun sinergi tim lintas unit.'
   },
   {
     id: 'tkp-jk-02',
@@ -500,13 +500,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Salah satu mitra kerja dalam tim proyek tampak kehilangan semangat dan kinerjanya melambat di tengah proses pengerjaan. Sebagai sesama anggota tim, tindakan Anda adalah...',
     options: [
-      { text: 'Mengajak berdialog secara hangat untuk mengetahui kendala yang dihadapi, memberi motivasi, serta menawarkan dukungan agar target tim tercapai bersama', score: 5 },
-      { text: 'Mengingatkannya secara baik-baik tentang tenggat waktu bersama dan menanyakan bagian mana yang bisa dibantu', score: 4 },
-      { text: 'Melaporkan situasi tersebut kepada ketua tim agar dilakukan penyesuaian beban kerja', score: 3 },
-      { text: 'Mengambil alih seluruh pekerjaannya secara diam-diam tanpa menegurnya', score: 2 },
-      { text: 'Membiarkannya saja karena masing-masing pegawai dinilai berdasarkan kinerja individunya', score: 1 }
+      { text: 'Mengajak berdialog hangat untuk mengetahui kendalanya, memberi dukungan, dan menawarkan bantuan bersama', score: 5 },
+      { text: 'Mengingatkannya secara baik-baik tentang tenggat bersama dan menanyakan bagian mana yang perlu dibantu', score: 4 },
+      { text: 'Mengajak seluruh tim mengadakan sesi evaluasi ringan untuk saling mengecek progres dan kendala masing-masing', score: 3 },
+      { text: 'Melaporkan situasi hambatan tersebut kepada ketua tim agar dilakukan penyesuaian beban kerja yang adil', score: 2 },
+      { text: 'Membantunya menyusun daftar langkah kerja kecil supaya tugasnya terasa lebih ringan untuk dilanjutkan', score: 1 }
     ],
-    explanation: 'Kolaborasi bukan sekadar membagi tugas, melainkan saling mendukung dan memotivasi rekan agar tujuan tim tercapai.'
+    explanation: 'Pendekatan personal yang hangat, empatik, dan solutif (skor 5) memulihkan motivasi rekan tanpa membuatnya merasa diawasi.'
   },
   {
     id: 'tkp-jk-03',
@@ -514,13 +514,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Dalam sebuah forum koordinasi antarinstansi, Anda memiliki gagasan solusi yang berbeda tajam dengan perwakilan instansi mitra. Bagaimana cara Anda menyampaikan pendapat?',
     options: [
-      { text: 'Menyampaikan gagasan secara lugas, berbasis data, santun, serta membuka ruang diskusi untuk mencari titik temu terbaik bagi pelayanan publik', score: 5 },
-      { text: 'Mendengarkan argumen mitra hingga tuntas terlebih dahulu lalu memaparkan alternatif solusi dari sudut pandang instansi Anda', score: 4 },
-      { text: 'Menyampaikan usulan secara tertulis kepada moderator rapat agar dibahas bersama', score: 3 },
-      { text: 'Mempertahankan pendapat Anda dengan suara keras agar mitra memahami urgensi masalahnya', score: 2 },
-      { text: 'Memilih diam sepanjang rapat karena khawatir menimbulkan ketegangan antarinstansi', score: 1 }
+      { text: 'Menyampaikan gagasan lugas berbasis data dengan santun dan membuka ruang diskusi mencari titik temu', score: 5 },
+      { text: 'Mendengarkan argumen mitra hingga tuntas terlebih dahulu lalu memaparkan perspektif dari instansi Anda', score: 4 },
+      { text: 'Mengajukan perbandingan kelebihan kedua opsi secara tertulis kepada moderator agar dibahas objektif', score: 3 },
+      { text: 'Mengusulkan pembentukan tim kecil teknis pascarapat untuk mendalami kedua alternatif gagasan', score: 2 },
+      { text: 'Menyampaikan catatan perbedaan pandangan secara halus agar tetap menjaga suasana rapat yang kondusif', score: 1 }
     ],
-    explanation: 'Komunikasi asertif yang santun dan berbasis data menjaga kemitraan jangka panjang antarinstansi.'
+    explanation: 'Komunikasi asertif berbasis data yang santun dan terbuka pada titik temu (skor 5) menjaga kualitas keputusan sekaligus kemitraan.'
   },
   {
     id: 'tkp-jk-04',
@@ -528,13 +528,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Anda dimutasi ke kantor baru di mana sebagian besar pegawainya sudah lama bekerja bersama dan tampak kurang terbuka terhadap pegawai baru. Sikap Anda untuk membangun jejaring kerja adalah...',
     options: [
-      { text: 'Proaktif memperkenalkan diri, bersikap ramah, cepat memahami budaya kerja tim, serta ringan tangan membantu bila dibutuhkan', score: 5 },
-      { text: 'Menunjukkan kinerja kerja yang rapi sambil menyapa rekan-rekan baru di sela jam istirahat', score: 4 },
-      { text: 'Bertanya kepada atasan langsung mengenai alur koordinasi dengan rekan-rekan di unit baru', score: 3 },
-      { text: 'Menunggu hingga rekan-rekan kerja lama mengajak Anda berbicara terlebih dahulu', score: 2 },
-      { text: 'Hanya fokus bekerja sendiri di meja kerja dan menghindari interaksi di luar tugas wajib', score: 1 }
+      { text: 'Proaktif memperkenalkan diri, bersikap ramah, mempelajari budaya kerja tim, dan ringan tangan membantu', score: 5 },
+      { text: 'Menunjukkan kinerja yang rapi dan konsisten sambil menyapa rekan-rekan baru di sela jam istirahat', score: 4 },
+      { text: 'Bertanya kepada atasan atau mentor unit mengenai alur koordinasi serta kebiasaan kerja rekan-rekan', score: 3 },
+      { text: 'Mengikuti kegiatan informal kantor seperti makan siang bersama agar lebih cepat akrab dengan tim baru', score: 2 },
+      { text: 'Fokus menyelesaikan tugas pembuka dengan baik sebagai pembuktian awal sebelum membangun kedekatan', score: 1 }
     ],
-    explanation: 'Inisiatif membuka komunikasi dan sikap kolaboratif mempercepat terbangunnya kepercayaan dalam lingkungan kerja baru.'
+    explanation: 'Inisiatif ramah, cepat memahami budaya kerja, dan ringan tangan membantu (skor 5) paling cepat membangun kepercayaan.'
   },
   {
     id: 'tkp-jk-05',
@@ -542,13 +542,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Saat melakukan kerja sama lintas divisi, terjadi miskomunikasi yang membuat hasil pekerjaan terlambat satu hari dari jadwal yang disepakati. Tindakan tim yang paling konstruktif adalah...',
     options: [
-      { text: 'Mengadakan rapat evaluasi bersama untuk mengidentifikasi celah komunikasi, memperbaikinya bersama, dan menyepakati langkah percepatan penyelesaian', score: 5 },
-      { text: 'Berkoordinasi langsung dengan perwakilan divisi terkait untuk segera menuntaskan sisa pekerjaan', score: 4 },
-      { text: 'Melaporkan kendala keterlambatan kepada pimpinan sambil menyiapkan jadwal revisi', score: 3 },
-      { text: 'Meminta divisi lain bertanggung jawab penuh karena kesalahan awal berasal dari pihak mereka', score: 2 },
-      { text: 'Mengurangi komunikasi dengan divisi tersebut pada proyek-proyek selanjutnya', score: 1 }
+      { text: 'Menggelar evaluasi bersama untuk menelusuri celah komunikasi, memperbaikinya, dan menyepakati percepatan', score: 5 },
+      { text: 'Berkoordinasi langsung dengan narahubung divisi terkait untuk segera menuntaskan sisa pekerjaan bersama', score: 4 },
+      { text: 'Menyusun jadwal revisi yang disepakati kedua divisi sambil melaporkan penyesuaian kepada pimpinan', score: 3 },
+      { text: 'Membuat saluran komunikasi tertulis tunggal agar instruksi lanjutan antar-divisi tercatat rapi', score: 2 },
+      { text: 'Mencatat penyebab keterlambatan secara objektif sebagai bahan perbaikan kerja sama proyek berikutnya', score: 1 }
     ],
-    explanation: 'Jejaring kerja sehat berfokus pada pemecahan masalah dan perbaikan alur koordinasi, bukan saling menyalahkan.'
+    explanation: 'Evaluasi bersama tanpa saling menyalahkan disertai langkah percepatan (skor 5) memperbaiki alur koordinasi secara tuntas.'
   },
   {
     id: 'tkp-jk-06',
@@ -556,13 +556,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Telepon di meja rekan kerja Anda terus berdering sementara ia sedang keluar ruangan mengikuti rapat singkat. Apa yang sebaiknya Anda lakukan?',
     options: [
-      { text: 'Mengangkat telepon dengan sopan, menyebutkan bahwa rekan Anda sedang rapat, serta mencatat identitas dan pesan penelepon secara lengkap untuk disampaikan', score: 5 },
-      { text: 'Mengangkat telepon dan meminta penelepon menghubungi kembali 30 menit lagi', score: 4 },
-      { text: 'Mengirimkan pesan singkat kepada rekan Anda bahwa ada telepon masuk di mejanya', score: 3 },
-      { text: 'Meminta pegawai magang atau rekan di meja lain yang lebih dekat untuk mengangkatnya', score: 2 },
-      { text: 'Membiarkan telepon berdering hingga mati sendiri karena bukan tanggung jawab Anda', score: 1 }
+      { text: 'Mengangkat telepon sopan, menginfokan rekan sedang rapat, lalu mencatat identitas dan pesan lengkap', score: 5 },
+      { text: 'Mengangkat telepon dengan ramah dan meminta penelepon menghubungi kembali 30 menit lagi', score: 4 },
+      { text: 'Mengangkat telepon sebentar untuk menanyakan urgensinya lalu mengirim pesan singkat kepada rekan Anda', score: 3 },
+      { text: 'Mengirimkan pesan instan kepada rekan Anda bahwa ada telepon masuk berulang di meja kerjanya', score: 2 },
+      { text: 'Menanyakan kepada sekretaris unit apakah panggilan tersebut perlu diteruskan ke saluran lain', score: 1 }
     ],
-    explanation: 'Kepedulian terhadap kelancaran tugas rekan satu tim membantu menjaga kualitas layanan dan komunikasi organisasi.'
+    explanation: 'Mengangkat telepon dengan sopan dan mencatat pesan lengkap (skor 5) menjaga kelancaran komunikasi organisasi dan pelayanan.'
   },
   {
     id: 'tkp-jk-07',
@@ -570,13 +570,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Rekan kerja satu tim Anda mengalami cedera ringan di tangannya sehingga kesulitan mengetik laporan harian yang saling terhubung dengan laporan Anda dan harus dikumpulkan hari ini juga. Sikap Anda adalah...',
     options: [
-      { text: 'Membantunya menyelesaikan pengetikan dan sinkronisasi laporan secara bersama-sama agar seluruh target tim tuntas tepat waktu', score: 5 },
-      { text: 'Menyelesaikan bagian laporan Anda dengan cepat lalu segera membantu mengetikkan laporan rekan tersebut', score: 4 },
-      { text: 'Menghubungi koordinator tim untuk membantu membagi pengerjaan laporan rekan yang cedera', score: 3 },
-      { text: 'Memberikan semangat kepadanya agar tetap berusaha mengetik perlahan dengan satu tangan', score: 2 },
-      { text: 'Menyerahkan laporan bagian Anda sendiri dan melaporkan bahwa rekan Anda belum selesai', score: 1 }
+      { text: 'Membantu pengetikan dan sinkronisasi laporan bersama agar seluruh target tim tuntas tepat waktu', score: 5 },
+      { text: 'Menyelesaikan bagian laporan Anda lebih dulu lalu segera membantu mengetikkan laporan rekan tersebut', score: 4 },
+      { text: 'Mengajak rekan membaca poin-poin laporannya sementara Anda menginputnya memakai fitur dikte atau ketik cepat', score: 3 },
+      { text: 'Menghubungi koordinator tim agar membagi pengetikan laporan rekan yang cedera ke beberapa anggota', score: 2 },
+      { text: 'Menyiapkan format template laporan terlebih dahulu agar rekan tinggal mengisi bagian ringkasnya', score: 1 }
     ],
-    explanation: 'Sinergi dalam tim yang saling terhubung menuntut empati dan kolaborasi nyata agar hasil akhir organisasi terselamatkan.'
+    explanation: 'Kolaborasi langsung membantu mengetik dan menyelaraskan laporan (skor 5) menyelamatkan target tim sekaligus menunjukkan empati.'
   },
   {
     id: 'tkp-jk-08',
@@ -584,13 +584,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Seorang staf baru di tim Anda tampak canggung dan sering keliru menjalankan prosedur kerja sehingga memperlambat alur tim. Sebagai rekan kerja yang lebih berpengalaman, sikap Anda adalah...',
     options: [
-      { text: 'Membimbingnya dengan sabar, membagikan panduan praktis alur kerja, dan membuka ruang bertanya kapan saja', score: 5 },
-      { text: 'Memberikan contoh hasil kerja yang benar agar ia dapat mempelajarinya secara mandiri', score: 4 },
-      { text: 'Mengingatkannya setiap kali melakukan kesalahan agar segera diperbaiki', score: 3 },
-      { text: 'Mengusulkan kepada atasan agar staf baru tersebut dipindahkan ke bagian yang lebih ringan', score: 2 },
-      { text: 'Membiarkannya belajar dari kesalahan sendiri agar lebih cepat mandiri', score: 1 }
+      { text: 'Membimbingnya sabar, membagikan panduan praktis alur kerja, dan membuka ruang bertanya kapan saja', score: 5 },
+      { text: 'Memberikan contoh hasil kerja yang benar beserta catatan langkah agar ia mudah mempelajarinya', score: 4 },
+      { text: 'Mengajaknya duduk berdekatan saat mengerjakan tugas pertama supaya bisa langsung memandu bila keliru', score: 3 },
+      { text: 'Mengingatkannya dengan ramah setiap ada langkah yang kurang tepat agar segera diperbaiki', score: 2 },
+      { text: 'Mengusulkan kepada koordinator agar staf baru tersebut dipasangkan dengan mentor tetap selama orientasi', score: 1 }
     ],
-    explanation: 'Mentoring antarrekan mempercepat transfer pengetahuan dan memperkuat kapasitas kolektif tim.'
+    explanation: 'Pendampingan sabar dengan panduan praktis dan keterbukaan bertanya (skor 5) mempercepat kemandirian staf baru.'
   },
   {
     id: 'tkp-jk-09',
@@ -598,13 +598,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Unit kerja Anda meraih penghargaan kinerja terbaik tahun ini. Saat diminta menjelaskan kunci keberhasilan tim dalam forum instansi, pernyataan yang paling mencerminkan semangat jejaring kerja adalah...',
     options: [
-      { text: 'Keberhasilan diraih berkat soliditas seluruh anggota yang saling mendukung, terbuka berkomunikasi, dan patuh pada tujuan bersama', score: 5 },
-      { text: 'Tim bekerja disiplin sesuai target harian dan arahan pimpinan secara konsisten', score: 4 },
-      { text: 'Kinerja unggul dicapai karena setiap anggota memiliki kecerdasan dan keahlian tinggi', score: 3 },
-      { text: 'Prestasi tersebut merupakan hasil kerja keras saya dalam mengarahkan tim setiap hari', score: 2 },
-      { text: 'Tim beruntung mendapatkan beban kerja yang lebih ringan dibanding unit lain', score: 1 }
+      { text: 'Keberhasilan diraih berkat soliditas seluruh anggota yang saling mendukung dan terbuka berkomunikasi', score: 5 },
+      { text: 'Tim bekerja disiplin sesuai target harian dan arahan pimpinan secara konsisten sepanjang tahun', score: 4 },
+      { text: 'Capaian ini merupakan buah sinergi antarunit yang sigap membantu saat ada kendala di lapangan', score: 3 },
+      { text: 'Setiap anggota menjalankan perannya dengan penuh dedikasi dan keahlian di bidang masing-masing', score: 2 },
+      { text: 'Evaluasi rutin dan keterbukaan terhadap masukan membuat tim terus berbenah hingga meraih hasil terbaik', score: 1 }
     ],
-    explanation: 'Mengakui kontribusi kolektif seluruh anggota menumbuhkan rasa memiliki dan menjaga keharmonisan jejaring kerja.'
+    explanation: 'Menekankan soliditas, saling dukung, dan komunikasi terbuka seluruh anggota (skor 5) memperkuat ikatan jejaring kerja.'
   },
   {
     id: 'tkp-jk-10',
@@ -612,13 +612,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Anda mengetahui ada dua rekan satu tim yang sedang terlibat konflik pribadi sehingga enggan berkoordinasi dalam pekerjaan. Sebagai anggota tim, sikap Anda adalah...',
     options: [
-      { text: 'Berinisiatif menjadi penengah yang netral agar keduanya memisahkan urusan pribadi dari profesionalitas kerja tim', score: 5 },
-      { text: 'Menjadi penghubung komunikasi kerja sementara sambil mendorong keduanya berdamai', score: 4 },
-      { text: 'Mengajak salah satu pihak berdiskusi agar bersedia lebih dulu menurunkan ego demi tim', score: 3 },
-      { text: 'Tidak ikut campur sama sekali karena masalah pribadi adalah urusan masing-masing', score: 2 },
-      { text: 'Memihak rekan yang lebih dekat dengan Anda dan menjauhi rekan satunya', score: 1 }
+      { text: 'Berinisiatif menjadi penengah netral agar keduanya memisahkan urusan pribadi dari profesionalitas kerja', score: 5 },
+      { text: 'Menjadi penghubung koordinasi kerja sementara sembari mendorong keduanya berdamai secara santun', score: 4 },
+      { text: 'Mengajak masing-masing pihak berbicara santai agar bersedia menurunkan ego demi kelancaran target tim', score: 3 },
+      { text: 'Mengusulkan pembagian peran tertulis yang jelas supaya koordinasi kerja tetap berjalan objektif', score: 2 },
+      { text: 'Berkonsultasi secara bijak dengan koordinator tim agar konflik tidak berlarut mengganggu suasana kerja', score: 1 }
     ],
-    explanation: 'Menjaga netralitas dan memfasilitasi rekonsiliasi profesional mencegah terganggunya kinerja tim.'
+    explanation: 'Menjadi penengah netral yang mendorong profesionalitas (skor 5) memulihkan koordinasi tim tanpa memihak.'
   },
   {
     id: 'tkp-jk-11',
@@ -626,13 +626,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Ketika koordinator tim Anda tampak kewalahan mengatur jadwal pembagian tugas hingga mendekati tenggat, tindakan anggota tim yang paling tepat adalah...',
     options: [
-      { text: 'Menyemangati dan menawarkan bantuan penyusunan daftar prioritas tugas agar seluruh tim dapat menuntaskannya tepat waktu', score: 5 },
-      { text: 'Proaktif menanyakan bagian tugas apa lagi yang bisa segera dikerjakan tanpa menunggu perintah', score: 4 },
-      { text: 'Mengajak rekan lain tetap menyelesaikan tugas masing-masing sesuai arahan awal koordinator', score: 3 },
-      { text: 'Mengadakan rapat diam-diam tanpa koordinator untuk mengambil alih kendali tim', score: 2 },
-      { text: 'Meminta atasan segera mengganti koordinator karena dianggap tidak kompeten', score: 1 }
+      { text: 'Menyemangati dan menawarkan bantuan menyusun daftar prioritas tugas agar seluruh tim selesai tepat waktu', score: 5 },
+      { text: 'Proaktif menanyakan bagian pekerjaan mendesak yang bisa segera Anda ambil alih tanpa menunggu perintah', score: 4 },
+      { text: 'Mengajak rekan lain merapikan progres masing-masing supaya koordinator mudah memantau sisa pekerjaan', score: 3 },
+      { text: 'Menawarkan diri menjadi notulis rapat singkat guna memastikan pembagian tenggat tercatat rapi', score: 2 },
+      { text: 'Tetap menyelesaikan tugas bagian Anda lebih awal sehingga koordinator dapat fokus pada bagian lain', score: 1 }
     ],
-    explanation: 'Teamwork sejati adalah saling menopang kelemahan di dalam tim secara elegan agar tujuan bersama tercapai.'
+    explanation: 'Inisiatif menyemangati sekaligus membantu menata daftar prioritas tim (skor 5) meringankan beban koordinator secara elegan.'
   },
 
   // ===================== 5. ADAPTASI TIK (11 Soal) =====================
@@ -642,13 +642,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Instansi tempat Anda bekerja mulai beralih dari sistem persuratan manual ke aplikasi tata naskah dinas elektronik (e-office), namun sebagian pegawai senior kesulitan menggunakannya. Sikap Anda adalah...',
     options: [
-      { text: 'Mempelajari aplikasi tersebut hingga mahir lalu berinisiatif mendampingi dan mengajari pegawai senior secara sabar', score: 5 },
-      { text: 'Mengikuti pelatihan resmi dengan tekun dan segera menerapkannya pada pekerjaan harian Anda', score: 4 },
-      { text: 'Mengusulkan kepada bagian IT agar dibuatkan buku panduan bergambar bagi seluruh pegawai', score: 3 },
-      { text: 'Tetap menggunakan sistem baru untuk berkas pribadi sambil membiarkan pegawai senior memakai cara lama', score: 2 },
-      { text: 'Meminta agar sistem manual tetap dipertahankan karena proses digital terasa lebih rumit', score: 1 }
+      { text: 'Mempelajari aplikasi hingga mahir lalu berinisiatif mendampingi pegawai senior secara sabar', score: 5 },
+      { text: 'Mengikuti pelatihan resmi dengan tekun dan segera menerapkan aplikasi pada seluruh tugas harian Anda', score: 4 },
+      { text: 'Mengusulkan kepada tim IT agar dibuatkan panduan langkah bergambar yang mudah dibaca seluruh pegawai', score: 3 },
+      { text: 'Menggunakan sistem baru secara konsisten pada alur kerja Anda sebagai contoh bagi rekan satu ruangan', score: 2 },
+      { text: 'Menyarankan pembentukan meja bantuan teknis sementara selama masa transisi dari surat manual ke e-office', score: 1 }
     ],
-    explanation: 'Adaptasi TIK menuntut kesiapan belajar teknologi baru sekaligus membantu ekosistem kerja bertransformasi bersama.'
+    explanation: 'Menguasai sistem baru sekaligus proaktif mendampingi pegawai senior (skor 5) mempercepat transformasi digital seluruh unit.'
   },
   {
     id: 'tkp-tik-02',
@@ -656,13 +656,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Salah seorang rekan mengajak Anda menyimpan dan membagikan dokumen data kependudukan warga melalui layanan penyimpanan awan pribadi gratisan agar lebih mudah diakses dari rumah. Sikap Anda adalah...',
     options: [
-      { text: 'Menolak karena berisiko kebocoran data sensitif dan mengusulkan pemanfaatan server internal atau sistem resmi terenkripsi milik instansi', score: 5 },
-      { text: 'Menyarankan rekan berkonsultasi terlebih dahulu dengan tim keamanan IT sebelum mengunggah dokumen kerja apa pun', score: 4 },
-      { text: 'Hanya mengizinkan penyimpanan dokumen pengumuman umum yang tidak mengandung data pribadi warga', score: 3 },
-      { text: 'Mengikuti ajakan rekan dengan syarat tautan penyimpanan hanya dibagikan ke sesama tim', score: 2 },
-      { text: 'Langsung mengunggah seluruh dokumen kerja ke akun pribadi demi kepraktisan akses', score: 1 }
+      { text: 'Menolak santun karena risiko kebocoran data dan mengusulkan pemanfaatan server resmi terenkripsi milik instansi', score: 5 },
+      { text: 'Menyarankan rekan berkonsultasi lebih dulu dengan tim keamanan IT sebelum mengunggah dokumen ke awan pribadi', score: 4 },
+      { text: 'Mengusulkan penggunaan akses jarak jauh resmi (VPN) kantor apabila tim memang perlu bekerja dari rumah', score: 3 },
+      { text: 'Menjelaskan bahwa hanya dokumen non-pribadi yang boleh dibagikan di luar jaringan internal instansi', score: 2 },
+      { text: 'Meminta atasan menetapkan panduan resmi lokasi penyimpanan berkas kerja jarak jauh agar tim seragam', score: 1 }
     ],
-    explanation: 'Adaptasi TIK wajib dibarengi kesadaran keamanan siber dan perlindungan data pribadi warga sesuai regulasi.'
+    explanation: 'Menolak tegas namun santun demi keamanan data pribadi warga serta mengarahkan ke server resmi (skor 5) adalah standar literasi siber ASN.'
   },
   {
     id: 'tkp-tik-03',
@@ -670,13 +670,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Di tengah proses pengiriman laporan mendadak melalui komputer kantor, perangkat komputer tiba-tiba mati total akibat gangguan listrik sementara sebagian laporan belum terkirim. Tindakan cepat Anda adalah...',
     options: [
-      { text: 'Segera memanfaatkan perangkat cadangan (laptop/ponsel kerja yang aman) untuk menyelesaikan pengiriman laporan, sambil melapor ke tim teknis komputer', score: 5 },
-      { text: 'Meminjam komputer rekan kerja di sebelah yang sedang tidak terpakai untuk menuntaskan pengiriman laporan', score: 4 },
-      { text: 'Menghubungi teknisi IT segera agar komputer diperbaiki dan menginformasikan potensi keterlambatan ke atasan', score: 3 },
-      { text: 'Mencetak dokumen secara fisik terlebih dahulu untuk diantarkan langsung ke ruangan divisi terkait', score: 2 },
-      { text: 'Menunggu hingga komputer menyala kembali meski melewati batas waktu pengiriman', score: 1 }
+      { text: 'Memanfaatkan perangkat kerja cadangan yang aman untuk menyelesaikan pengiriman sambil melapor ke tim teknis', score: 5 },
+      { text: 'Meminjam komputer rekan kerja yang sedang tidak terpakai guna menuntaskan pengiriman laporan segera', score: 4 },
+      { text: 'Mengakses salinan cadangan laporan dari penyimpanan awan resmi kantor melalui gawai dinas terotorisasi', score: 3 },
+      { text: 'Menghubungi teknisi listrik/IT segera sambil menginformasikan potensi jeda pengiriman kepada atasan', score: 2 },
+      { text: 'Menyiapkan dokumen cetak sementara untuk dikirim langsung apabila gangguan perangkat berlangsung lama', score: 1 }
     ],
-    explanation: 'Kelincahan memanfaatkan alternatif teknologi saat terjadi kendala teknis menjaga produktivitas tanpa menunda tenggat.'
+    explanation: 'Menggunakan perangkat cadangan aman sambil melapor ke tim teknis (skor 5) menjaga ketepatan tenggat dan keamanan data.'
   },
   {
     id: 'tkp-tik-04',
@@ -684,13 +684,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Saat mengetik laporan penting, Anda menerima pesan surel berisi tautan "Pembaruan Akun Kepegawaian Mendesak" dari alamat pengirim yang mencurigakan. Tindakan Anda yang paling tepat adalah...',
     options: [
-      { text: 'Tidak mengeklik tautan tersebut, memverifikasi keasliannya ke tim IT/kepegawaian resmi, dan melaporkan indikasi phishing agar pegawai lain waspada', score: 5 },
-      { text: 'Mengabaikan dan langsung menghapus surel tersebut karena merasa tidak pernah mengajukan pembaruan akun', score: 4 },
-      { text: 'Bertanya kepada rekan kerja satu ruangan apakah mereka juga menerima pesan serupa', score: 3 },
-      { text: 'Membuka tautannya saja tanpa memasukkan kata sandi untuk melihat isi halamannya', score: 2 },
-      { text: 'Segera mengisi NIP dan kata sandi akun kantor di tautan tersebut agar tidak diblokir', score: 1 }
+      { text: 'Tidak mengeklik tautan, memverifikasi ke tim IT resmi, dan melaporkan indikasi phishing agar pegawai waspada', score: 5 },
+      { text: 'Mengabaikan tautan dan langsung mengecek status akun dengan mengetik alamat portal resmi di peramban', score: 4 },
+      { text: 'Menghapus surel mencurigakan tersebut lalu mengingatkan rekan satu ruangan untuk berhati-hati', score: 3 },
+      { text: 'Mengambil tangkapan layar alamat pengirimnya untuk ditanyakan kepada admin kepegawaian kantor', score: 2 },
+      { text: 'Membiarkan surel di folder spam sambil menunggu pengumuman resmi dari bagian IT bila ada pembaruan', score: 1 }
     ],
-    explanation: 'Kewaspadaan terhadap rekayasa sosial (phishing) dan pelaporan ke tim keamanan siber melindungi sistem instansi.'
+    explanation: 'Tidak mengeklik tautan, memverifikasi, dan melapor ke tim IT (skor 5) melindungi diri sekaligus seluruh jaringan instansi.'
   },
   {
     id: 'tkp-tik-05',
@@ -698,13 +698,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Sebagai upaya pengurangan penggunaan kertas (paperless) sesuai arahan pimpinan, langkah inovasi teknologi yang paling efektif Anda terapkan di unit kerja adalah...',
     options: [
-      { text: 'Memaksimalkan penggunaan formulir digital, tanda tangan elektronik resmi, dan arsip kolaboratif berbasis jaringan kantor', score: 5 },
-      { text: 'Mengirimkan seluruh dokumen undangan dan notulen rapat melalui surel resmi instansi', score: 4 },
-      { text: 'Mengajak rekan kerja mencetak dokumen hanya apabila benar-benar diwajibkan secara hukum', score: 3 },
-      { text: 'Mengurangi ukuran huruf saat mencetak agar pemakaian kertas menjadi lebih hemat', score: 2 },
-      { text: 'Tetap mencetak seluruh dokumen karena khawatir berkas digital mudah hilang', score: 1 }
+      { text: 'Memaksimalkan formulir digital, tanda tangan elektronik resmi, dan arsip kolaboratif jaringan kantor', score: 5 },
+      { text: 'Mengirimkan seluruh undangan, bahan rapat, dan notulen secara penuh melalui surel resmi instansi', score: 4 },
+      { text: 'Membangun folder arsip bersama berbasis server kantor agar pegawai tidak perlu mencetak salinan masing-masing', score: 3 },
+      { text: 'Mengimbau rekan kerja hanya mencetak dokumen yang secara regulasi memang wajib berbentuk fisik', score: 2 },
+      { text: 'Menggunakan fitur pratinjau digital dan pencetakan dua sisi bila dokumen fisik masih benar-benar diperlukan', score: 1 }
     ],
-    explanation: 'Transformasi paperless berbasis digitalisasi menyeluruh meningkatkan efisiensi, akuntabilitas, dan keberlanjutan lingkungan.'
+    explanation: 'Digitalisasi menyeluruh memakai formulir, tanda tangan elektronik, dan arsip jaringan (skor 5) paling efektif mewujudkan kantor paperless.'
   },
   {
     id: 'tkp-tik-06',
@@ -712,13 +712,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Atasan meminta Anda mempelajari perangkat lunak analisis data terbaru yang belum pernah digunakan di kantor dalam waktu singkat untuk kebutuhan penyajian laporan triwulan. Sikap Anda adalah...',
     options: [
-      { text: 'Antusias mempelajari modul resminya secara mandiri melalui tutorial terpercaya dan langsung mempraktikkannya pada sampel data', score: 5 },
-      { text: 'Mencari pelatihan daring singkat atau berdiskusi dengan kenalan yang menguasai perangkat lunak tersebut', score: 4 },
-      { text: 'Mempelajari fitur-fitur dasarnya terlebih dahulu agar laporan dapat tersaji tepat waktu', score: 3 },
-      { text: 'Menggunakan perangkat lunak lama terlebih dahulu sambil menunggu kantor mengadakan bimbingan teknis resmi', score: 2 },
-      { text: 'Menyatakan ketidakmampuan karena perangkat lunak tersebut tidak dipelajari saat kuliah dahulu', score: 1 }
+      { text: 'Antusias mempelajari modul resminya mandiri dan langsung mempraktikkannya pada sampel data kerja', score: 5 },
+      { text: 'Mengikuti pelatihan daring singkat atau berdiskusi dengan kenalan yang sudah menguasai perangkat lunak itu', score: 4 },
+      { text: 'Mempelajari fitur-fitur inti yang paling dibutuhkan lebih dulu agar penyajian laporan tetap tepat waktu', score: 3 },
+      { text: 'Mengajak rekan satu tim belajar bersama membagi eksplorasi fitur guna mempercepat penguasaan aplikasi', score: 2 },
+      { text: 'Menyiapkan data laporan dalam format standar terlebih dahulu sambil menyesuaikan ke perangkat lunak baru', score: 1 }
     ],
-    explanation: 'Kemampuan belajar mandiri (self-directed learning) terhadap teknologi baru mencerminkan ASN yang adaptif.'
+    explanation: 'Belajar mandiri lewat dokumentasi resmi dan langsung praktik pada sampel data (skor 5) paling cepat membangun penguasaan teknis.'
   },
   {
     id: 'tkp-tik-07',
@@ -726,13 +726,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Anda melihat banyak pegawai di kantor masih menggunakan kata sandi yang sama dan mudah ditebak untuk berbagai akun aplikasi layanan publik. Sikap Anda adalah...',
     options: [
-      { text: 'Mengingatkan pentingnya kata sandi unik serta autentikasi dua faktor dan mengusulkan sosialisasi singkat keamanan akun kepada tim IT', score: 5 },
-      { text: 'Mengubah kata sandi akun kerja Anda sendiri menjadi kombinasi kuat dan mengajak rekan terdekat melakukan hal yang sama', score: 4 },
-      { text: 'Melaporkan kebiasaan berisiko tersebut dalam rapat internal bidang teknologi informasi', score: 3 },
-      { text: 'Hanya menjaga keamanan akun pribadi Anda tanpa mencampuri kebiasaan rekan lainnya', score: 2 },
-      { text: 'Ikut memakai kata sandi sederhana agar mudah diingat saat bergantian tugas', score: 1 }
+      { text: 'Mengingatkan pentingnya sandi unik serta 2FA dan mengusulkan sosialisasi keamanan akun ke tim IT', score: 5 },
+      { text: 'Mengubah kata sandi akun kerja Anda menjadi kombinasi kuat dan mengajak rekan terdekat melakukan hal sama', score: 4 },
+      { text: 'Membagikan panduan singkat cara menyusun kata sandi aman yang mudah diingat di grup internal unit', score: 3 },
+      { text: 'Melaporkan temuan kebiasaan berisiko tersebut secara objektif dalam rapat evaluasi bidang IT', score: 2 },
+      { text: 'Menyarankan penggunaan pengelola kata sandi resmi atau tepercaya saat berdiskusi santai dengan rekan', score: 1 }
     ],
-    explanation: 'Keamanan sistem informasi instansi merupakan tanggung jawab kolektif seluruh pengguna aplikasi layanan.'
+    explanation: 'Edukasi langsung disertai usulan sosialisasi resmi bersama tim IT (skor 5) membangun budaya keamanan siber kolektif.'
   },
   {
     id: 'tkp-tik-08',
@@ -740,13 +740,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Saat mengikuti rapat koordinasi daring (video conference) dengan peserta dari berbagai daerah, koneksi internet di ruangan Anda tiba-tiba tidak stabil sehingga suara terputus-putus. Tindakan Anda adalah...',
     options: [
-      { text: 'Mematikan kamera sementara untuk menghemat bandwidth, beralih ke jaringan cadangan jika ada, serta menyampaikan poin penting melalui kolom obrolan resmi', score: 5 },
+      { text: 'Mematikan kamera untuk hemat bandwidth, beralih ke jaringan cadangan, dan gunakan kolom chat resmi', score: 5 },
       { text: 'Segera berpindah ke ruangan dengan sinyal lebih stabil sambil menginformasikan kendala di kolom pesan rapat', score: 4 },
-      { text: 'Meminta izin moderator untuk menyampaikan tanggapan secara tertulis hingga sinyal membaik', score: 3 },
-      { text: 'Keluar dari rapat daring dan menunggu kiriman notulen setelah acara berakhir', score: 2 },
-      { text: 'Tetap berbicara terus meski tahu peserta lain tidak dapat mendengar suara Anda dengan jelas', score: 1 }
+      { text: 'Meminta izin moderator menyampaikan tanggapan secara tertulis melalui chat hingga kualitas sinyal membaik', score: 3 },
+      { text: 'Menghubungkan perangkat ke tethering ponsel pribadi supaya audio rapat tetap terdengar jelas', score: 2 },
+      { text: 'Mengikuti jalannya rapat dengan audio saja lalu mengirimkan masukan lengkap lewat notula setelah rapat', score: 1 }
     ],
-    explanation: 'Penguasaan etika dan solusi teknis rapat daring menjaga efektivitas komunikasi jarak jauh.'
+    explanation: 'Kombinasi mematikan kamera, beralih ke jaringan cadangan, dan memakai chat resmi (skor 5) menjaga partisipasi rapat tetap lancar.'
   },
   {
     id: 'tkp-tik-09',
@@ -754,13 +754,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Perusahaan/instansi mengalami pembaruan sistem absensi dan pelaporan kinerja berbasis aplikasi ponsel pintar, namun ada pegawai yang mengeluhkan ponselnya memiliki memori terbatas. Sebagai bagian dari tim pengelola, usulan Anda adalah...',
     options: [
-      { text: 'Mengusulkan penyediaan versi web ringan atau terminal komputer absensi di kantor sebagai alternatif yang tetap terintegrasi dalam satu sistem', score: 5 },
-      { text: 'Membantu pegawai tersebut membersihkan ruang penyimpanan aplikasi yang tidak perlu atau memandu akses lewat peramban', score: 4 },
-      { text: 'Mencatat keluhan tersebut untuk disampaikan kepada pengembang aplikasi agar ukuran aplikasi diperkecil', score: 3 },
-      { text: 'Meminta pegawai tersebut membeli ponsel baru dengan spesifikasi lebih tinggi', score: 2 },
-      { text: 'Membolehkan pegawai tersebut tidak melakukan absensi daring tanpa pencatatan alternatif', score: 1 }
+      { text: 'Mengusulkan versi web ringan atau terminal komputer absensi di kantor sebagai alternatif terintegrasi', score: 5 },
+      { text: 'Membantu pegawai memandu akses melalui peramban web bila tersedia atau merapikan ruang penyimpanan ponsel', score: 4 },
+      { text: 'Mencatat keluhan kendala perangkat untuk disampaikan ke tim pengembang agar ukuran aplikasi dioptimalkan', score: 3 },
+      { text: 'Menyediakan perangkat tablet khusus di meja lobi sebagai fasilitas presensi bersama bagi yang terkendala', score: 2 },
+      { text: 'Menyiapkan mekanisme verifikasi presensi manual tervalidasi atasan sementara waktu selama masa penyesuaian', score: 1 }
     ],
-    explanation: 'Transformasi digital yang baik selalu memperhatikan aksesibilitas pengguna tanpa mengorbankan integritas sistem.'
+    explanation: 'Menyediakan alternatif versi web ringan atau terminal kantor yang tetap terintegrasi (skor 5) menjaga inklusivitas dan integritas sistem.'
   },
   {
     id: 'tkp-tik-10',
@@ -768,13 +768,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Perkembangan kecerdasan buatan (AI) mulai banyak digunakan untuk membantu penyusunan draf tulisan. Bagaimana sikap bijak seorang ASN dalam memanfaatkannya untuk tugas kantor?',
     options: [
-      { text: 'Memanfaatkannya sebagai alat bantu efisiensi dengan tetap memeriksa akurasi fakta, tidak memasukkan data rahasia instansi, dan bertanggung jawab penuh atas hasil akhir', score: 5 },
-      { text: 'Menggunakannya sebatas mencari referensi kerangka tulisan lalu menyusun naskah akhir secara manual', score: 4 },
-      { text: 'Menunggu pedoman resmi pimpinan mengenai batasan penggunaan teknologi AI di lingkungan instansi', score: 3 },
-      { text: 'Menyalin langsung hasil generasi AI ke dalam naskah dinas tanpa verifikasi ulang agar cepat selesai', score: 2 },
-      { text: 'Menolak sama sekali penggunaan teknologi baru dalam pekerjaan administrasi modern', score: 1 }
+      { text: 'Memanfaatkannya sebagai alat bantu tanpa memasukkan data rahasia, lalu memverifikasi fakta secara penuh', score: 5 },
+      { text: 'Menggunakannya sebatas mencari inspirasi kerangka tulisan lalu menyusun seluruh naskah akhir secara manual', score: 4 },
+      { text: 'Memakainya untuk mengecek ejaan dan kerapian kalimat dari dokumen non-rahasia yang sudah Anda tulis', score: 3 },
+      { text: 'Mengusulkan penyusunan pedoman etika dan batas keamanan penggunaan AI di lingkungan kerja instansi', score: 2 },
+      { text: 'Tetap mengutamakan referensi regulasi resmi dalam menyusun naskah sambil mempelajari pemanfaatan AI aman', score: 1 }
     ],
-    explanation: 'Adaptif terhadap teknologi mutakhir berarti memanfaatkannya secara etis, aman terhadap kerahasiaan data, dan tetap akuntabel.'
+    explanation: 'Memanfaatkan AI secara produktif tanpa membocorkan data rahasia serta tetap memverifikasi fakta (skor 5) adalah sikap adaptif dan akuntabel.'
   },
   {
     id: 'tkp-tik-11',
@@ -782,13 +782,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'File presentasi penting untuk rapat pimpinan besok pagi tiba-tiba rusak (corrupt) karena serangan virus dari flashdisk lama. Langkah pencegahan dan penyelesaian terbaik Anda adalah...',
     options: [
-      { text: 'Memulihkan versi cadangan (backup) di penyimpanan resmi kantor, berkoordinasi dengan tim IT untuk pembersihan perangkat, dan membiasakan cadangan rutin', score: 5 },
-      { text: 'Segera memanggil tim IT untuk melakukan pemulihan data sambil menyiapkan ulang poin inti materi presentasi', score: 4 },
-      { text: 'Melaporkan kejadian kepada pimpinan dan meminta waktu tambahan untuk menyusun ulang materi', score: 3 },
-      { text: 'Mencoba mengunduh aplikasi pemulih gratis dari situs tidak dikenal ke komputer kantor', score: 2 },
-      { text: 'Memindahkan file rusak tersebut ke beberapa komputer rekan lain untuk dicoba buka', score: 1 }
+      { text: 'Memulihkan versi backup dari penyimpanan resmi kantor, berkoordinasi dengan IT, dan rutin mencadangkan', score: 5 },
+      { text: 'Segera menghubungi tim IT untuk pemulihan data dan pembersihan perangkat sambil menyiapkan ulang poin inti', score: 4 },
+      { text: 'Mengecek salinan file yang mungkin pernah dikirim melalui surel dinas sebelumnya sambil melapor ke tim IT', score: 3 },
+      { text: 'Menggunakan komputer bersih berantivirus resmi untuk menyusun ulang bahan presentasi dari data sumber', score: 2 },
+      { text: 'Melaporkan kendala teknis kepada pimpinan sembari berupaya memulihkan berkas bersama tim IT kantor', score: 1 }
     ],
-    explanation: 'Mengutamakan backup aman dan berkoordinasi dengan IT mencegah penyebaran malware ke jaringan kantor.'
+    explanation: 'Memulihkan dari backup resmi, menggandeng IT untuk pembersihan malware, dan membiasakan backup rutin (skor 5) paling aman dan tuntas.'
   },
 
   // ===================== 6. ANTI RADIKALISME (11 Soal) =====================
@@ -798,13 +798,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Anda menemukan seorang rekan kerja sering membagikan artikel di grup obrolan kantor yang mengajak menolak dasar negara Pancasila dan menyudutkan kelompok warga tertentu. Sikap Anda yang paling tepat adalah...',
     options: [
-      { text: 'Menegur dan mengingatkan secara santun namun tegas bahwa ASN terikat sumpah setia kepada Pancasila dan UUD 1945, serta melapor ke atasan/unit pembinaan bila berlanjut', score: 5 },
-      { text: 'Memberikan klarifikasi berbasis fakta dan regulasi ASN di grup agar rekan lain tidak terpengaruh ajakan tersebut', score: 4 },
-      { text: 'Mengajak rekan tersebut berdiskusi secara pribadi untuk memahami pola pikirnya sekaligus meluruskannya', score: 3 },
-      { text: 'Mengabaikan pesan tersebut dan keluar dari grup obrolan agar tidak terlibat masalah', score: 2 },
-      { text: 'Ikut membagikan artikel tersebut ke grup lain untuk menanyakan kebenarannya secara luas', score: 1 }
+      { text: 'Menegur santun bahwa ASN setia pada Pancasila dan UUD 1945, serta melapor ke atasan bila berlanjut', score: 5 },
+      { text: 'Memberikan klarifikasi berbasis regulasi ASN di grup agar rekan lain tidak terpengaruh ajakan tersebut', score: 4 },
+      { text: 'Mengajak rekan tersebut berdiskusi secara pribadi untuk meluruskan pemahamannya dengan tenang', score: 3 },
+      { text: 'Mengingatkan seluruh anggota grup agar menjaga konten obrolan tetap netral dan fokus pada urusan dinas', score: 2 },
+      { text: 'Mengambil tangkapan layar pesan tersebut sebagai arsip laporan ke bagian kepatuhan internal kantor', score: 1 }
     ],
-    explanation: 'ASN wajib menjaga netralitas dan kesetiaan pada Pancasila; sikap tegas namun edukatif serta pelaporan berjenjang mencegah penyebaran paham radikal di birokrasi.'
+    explanation: 'Teguran santun namun tegas disertai jalur pelaporan berjenjang bila berlanjut (skor 5) menjaga ketertiban ideologi ASN.'
   },
   {
     id: 'tkp-ar-02',
@@ -812,13 +812,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Di lingkungan tempat tinggal Anda muncul kelompok tertutup yang kerap menyebarkan kebencian dan membenarkan tindakan kekerasan terhadap pihak yang berbeda pandangan. Sebagai warga yang peduli, tindakan Anda adalah...',
     options: [
-      { text: 'Melaporkan aktivitas mencurigakan tersebut kepada pengurus lingkungan (RT/RW) dan aparat berwenang serta mengajak warga memperkuat kewaspadaan bersama', score: 5 },
-      { text: 'Berdiskusi dengan tokoh masyarakat setempat untuk mengambil langkah pencegahan dan dialog lingkungan', score: 4 },
-      { text: 'Mengingatkan anggota keluarga dan tetangga terdekat agar tidak terpengaruh ajakan kelompok tertutup tersebut', score: 3 },
-      { text: 'Mendiamkannya selama kelompok tersebut belum melakukan kekerasan fisik di depan rumah Anda', score: 2 },
-      { text: 'Menyerang langsung markas kelompok tersebut bersama beberapa pemuda lingkungan secara sepihak', score: 1 }
+      { text: 'Melaporkan aktivitas mencurigakan ke pengurus RT/RW dan aparat berwenang serta mengajak warga waspada', score: 5 },
+      { text: 'Berdiskusi dengan tokoh masyarakat setempat untuk merumuskan langkah pencegahan dan dialog lingkungan', score: 4 },
+      { text: 'Mengingatkan anggota keluarga dan tetangga terdekat agar tidak terpengaruh ajakan kelompok tertutup itu', score: 3 },
+      { text: 'Mengusulkan pengaktifan kembali kegiatan siskamling dan pertemuan rutin warga guna memantau keamanan', score: 2 },
+      { text: 'Mengumpulkan informasi awal secara hati-hati dari pengurus lingkungan sebelum meneruskannya ke pihak berwajib', score: 1 }
     ],
-    explanation: 'Deteksi dini dan pelaporan kepada aparat berwenang tanpa tindakan main hakim sendiri adalah langkah tepat menangkal radikalisme.'
+    explanation: 'Deteksi dini dengan melapor ke pengurus lingkungan dan aparat berwenang (skor 5) paling tepat tanpa main hakim sendiri.'
   },
   {
     id: 'tkp-ar-03',
@@ -826,13 +826,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Seorang teman lama mengajak Anda bergabung dalam komunitas daring yang mengklaim memiliki tujuan sosial, namun materi diskusinya selalu mendorong intoleransi dan penolakan terhadap konstitusi negara. Sikap Anda adalah...',
     options: [
-      { text: 'Menolak ajakan dengan tegas, keluar dari komunitas tersebut, serta menasihati teman agar menjauhi paham yang bertentangan dengan nilai kebangsaan', score: 5 },
-      { text: 'Menolak bergabung secara sopan dengan menjelaskan bahwa Anda berpegang teguh pada nilai Pancasila dan persatuan', score: 4 },
-      { text: 'Mencari alasan kesibukan pekerjaan agar tidak terlibat dalam diskusi komunitas tersebut', score: 3 },
-      { text: 'Tetap berada di dalam komunitas hanya untuk mengamati tanpa pernah berkomentar', score: 2 },
-      { text: 'Ikut menyebarkan materi komunitas tersebut karena menghargai pertemanan lama', score: 1 }
+      { text: 'Menolak tegas, keluar dari komunitas, dan menasihati teman agar menjauhi paham anti-konstitusi', score: 5 },
+      { text: 'Menolak bergabung secara sopan sambil menegaskan komitmen Anda pada nilai Pancasila dan persatuan', score: 4 },
+      { text: 'Menyarankan teman mencari kegiatan sosial melalui lembaga resmi yang jelas rekam jejak dan legalitasnya', score: 3 },
+      { text: 'Menolak halus dengan alasan fokus pada amanah pekerjaan pelayanan publik yang membutuhkan netralitas', score: 2 },
+      { text: 'Mengalihkan ajakan dengan mengajaknya berdiskusi tentang kegiatan sosial kemasyarakatan di lingkungan resmi', score: 1 }
     ],
-    explanation: 'Ketegasan menolak keterlibatan dalam jaringan intoleran dan anti-konstitusi adalah benteng utama integritas diri.'
+    explanation: 'Menolak tegas, memutus keterlibatan, dan menasihati teman secara langsung (skor 5) adalah benteng terkuat integritas diri.'
   },
   {
     id: 'tkp-ar-04',
@@ -840,13 +840,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Dalam suatu diskusi masyarakat terkait pembangunan fasilitas umum, sekelompok orang memaksakan kehendaknya dengan ancaman kekerasan apabila tuntutan mereka tidak disetujui. Sebagai peserta diskusi, sikap Anda adalah...',
     options: [
-      { text: 'Menolak segala bentuk intimidasi dan kekerasan, mengajak forum kembali pada musyawarah damai sesuai hukum, serta melibatkan aparat keamanan bila ancaman berlanjut', score: 5 },
-      { text: 'Menenangkan suasana dan mengingatkan bahwa perbedaan pendapat harus diselesaikan melalui dialog tanpa paksaan', score: 4 },
-      { text: 'Meminta pimpinan rapat menunda diskusi hingga kondisi forum kondusif dan aman', score: 3 },
-      { text: 'Memilih keluar dari ruangan karena takut menghadapi ketegangan', score: 2 },
-      { text: 'Menyetujui tuntutan kelompok tersebut meskipun merugikan warga lain demi menghindari keributan', score: 1 }
+      { text: 'Menolak intimidasi, mengajak musyawarah damai sesuai hukum, dan libatkan aparat bila ancaman berlanjut', score: 5 },
+      { text: 'Menenangkan suasana dan mengingatkan bahwa perbedaan pendapat harus diselesaikan lewat dialog tanpa paksaan', score: 4 },
+      { text: 'Meminta pimpinan rapat menskors diskusi sejenak hingga kondisi forum kembali kondusif dan tertib', score: 3 },
+      { text: 'Mengusulkan mekanisme mediasi terbatas antara perwakilan kelompok tersebut dengan pengurus warga resmi', score: 2 },
+      { text: 'Mencatat poin tuntutan secara objektif agar tetap dibahas melalui jalur administratif sesuai prosedur', score: 1 }
     ],
-    explanation: 'Penolakan terhadap cara-cara kekerasan dan komitmen pada dialog konstitusional mencerminkan sikap anti-radikalisme.'
+    explanation: 'Menolak tegas intimidasi, menjaga musyawarah damai, dan melibatkan aparat keamanan bila perlu (skor 5) menegakkan supremasi hukum.'
   },
   {
     id: 'tkp-ar-05',
@@ -854,13 +854,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Anda menemukan anak remaja di lingkungan sekitar terpapar konten propaganda kekerasan ekstrem melalui gim dan media sosial sehingga mulai bersikap anti-sosial. Langkah konstruktif yang dapat Anda lakukan adalah...',
     options: [
-      { text: 'Mengkomunikasikan temuan tersebut secara bijak kepada orang tuanya serta mendorong pelibatan guru atau konselor untuk pendampingan literasi digital dan kebangsaan', score: 5 },
-      { text: 'Mengajak remaja tersebut berdialog santai dan mengarahkannya pada kegiatan positif seperti olahraga atau karang taruna', score: 4 },
-      { text: 'Memberitahu ketua RT agar diadakan kegiatan penyuluhan bahaya konten ekstrem bagi orang tua dan remaja', score: 3 },
-      { text: 'Membiarkannya karena menganggap hal tersebut hanya fase kenakalan remaja biasa', score: 2 },
-      { text: 'Memarahi dan mengucilkan remaja tersebut dari pergaulan lingkungan sekitar', score: 1 }
+      { text: 'Mengkomunikasikan temuan ke orang tuanya dan mendorong pelibatan guru atau konselor untuk pendampingan', score: 5 },
+      { text: 'Mengajak remaja tersebut berdialog santai dan mengarahkannya pada kegiatan positif seperti karang taruna', score: 4 },
+      { text: 'Memberitahu ketua RT agar diadakan penyuluhan bahaya konten ekstrem bagi orang tua dan remaja sekitar', score: 3 },
+      { text: 'Membagikan panduan literasi digital keluarga di grup warga agar orang tua lebih mengawasi gawai anak', score: 2 },
+      { text: 'Menyarankan remaja tersebut mengikuti kegiatan olahraga rutin di lapangan warga bersama teman sebayanya', score: 1 }
     ],
-    explanation: 'Pendekatan kolaboratif bersama keluarga dan pendidik jauh lebih efektif memulihkan generasi muda dari paparan radikalisme daripada pengucilan.'
+    explanation: 'Kolaborasi bijak dengan orang tua serta pendidik/konselor (skor 5) paling efektif memulihkan remaja dari paparan ekstremisme.'
   },
   {
     id: 'tkp-ar-06',
@@ -868,13 +868,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Jika Anda adalah pemimpin tim di instansi pemerintah dan mendapati adanya penyebaran pamflet berisi ajakan menentang pemerintahan yang sah di papan pengumuman kantor, tindakan Anda adalah...',
     options: [
-      { text: 'Segera mengamankan pamflet sebagai bukti, melaporkannya kepada pimpinan instansi serta unit kepatuhan internal untuk ditelusuri, dan memperkuat pembinaan wawasan kebangsaan', score: 5 },
-      { text: 'Mencopot pamflet tersebut segera lalu mengingatkan seluruh staf agar menjaga netralitas dan ketertiban lingkungan kantor', score: 4 },
-      { text: 'Memanggil petugas keamanan kantor untuk memeriksa rekaman kamera pengawas guna mengetahui pelaku pemasangannya', score: 3 },
-      { text: 'Mencopot pamflet diam-diam dan membuangnya ke tempat sampah tanpa melaporkan kepada siapa pun', score: 2 },
-      { text: 'Membiarkan pamflet tetap terpasang sebagai bentuk kebebasan berpendapat di tempat kerja', score: 1 }
+      { text: 'Mengamankan pamflet sebagai bukti, melapor ke pimpinan dan kepatuhan internal, lalu perkuat pembinaan', score: 5 },
+      { text: 'Mencopot pamflet segera lalu mengingatkan seluruh staf agar menjaga netralitas dan ketertiban kantor', score: 4 },
+      { text: 'Meminta petugas keamanan memeriksa rekaman kamera pengawas untuk menelusuri pelaku pemasangannya', score: 3 },
+      { text: 'Mengadakan rapat internal singkat untuk menegaskan kembali aturan disiplin pegawai terkait materi terlarang', score: 2 },
+      { text: 'Menurunkan pamflet tersebut dan meneruskannya ke bagian kepegawaian untuk dicatat sebagai temuan', score: 1 }
     ],
-    explanation: 'Mengamankan barang bukti dan melapor berjenjang memungkinkan penanganan tegas sesuai disiplin ASN.'
+    explanation: 'Mengamankan barang bukti, melapor berjenjang, dan memperkuat pembinaan wawasan kebangsaan (skor 5) adalah penanganan tuntas.'
   },
   {
     id: 'tkp-ar-07',
@@ -882,13 +882,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Seorang warga baru di kompleks Anda menolak memasang bendera Merah Putih saat perayaan Hari Kemerdekaan dan menganggap penghormatan terhadap simbol negara tidak penting. Sikap warga dan pengurus yang paling bijak adalah...',
     options: [
-      { text: 'Mendatangi dengan pendekatan dialog yang santun untuk menumbuhkan kesadaran cinta tanah air dan menjelaskan makna persatuan di balik simbol negara', score: 5 },
-      { text: 'Mengajak warga tersebut terlibat dalam kegiatan kebersamaan lingkungan agar tumbuh rasa memiliki terhadap komunitas dan bangsa', score: 4 },
-      { text: 'Melaporkan kepada pengurus RT/RW untuk dilakukan pembinaan persuasif bersama tokoh masyarakat', score: 3 },
-      { text: 'Membiarkannya tanpa pernah menyapa agar tidak terjadi perdebatan', score: 2 },
-      { text: 'Mengusir warga tersebut dari kompleks secara sepihak bersama warga lainnya', score: 1 }
+      { text: 'Mendatangi dengan dialog santun untuk menumbuhkan kesadaran cinta tanah air dan makna persatuan', score: 5 },
+      { text: 'Mengajak warga tersebut terlibat dalam kegiatan kebersamaan lingkungan agar tumbuh rasa memiliki bangsa', score: 4 },
+      { text: 'Melaporkan kepada pengurus RT/RW untuk dilakukan pendekatan persuasif bersama tokoh masyarakat setempat', score: 3 },
+      { text: 'Mengirimkan surat edaran imbauan pemasangan bendera secara ramah kepada seluruh penghuni baru', score: 2 },
+      { text: 'Menjelaskan secara ringan aturan pemasangan bendera saat peringatan kemerdekaan ketika bertemu di pos warga', score: 1 }
     ],
-    explanation: 'Pendekatan persuasif dan dialog humanis lebih tepat dalam menumbuhkan kesadaran kebangsaan dibandingkan tindakan anarkis.'
+    explanation: 'Dialog personal yang santun dan edukatif mengenai makna persatuan (skor 5) menumbuhkan kesadaran kebangsaan tanpa konflik.'
   },
   {
     id: 'tkp-ar-08',
@@ -896,13 +896,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Beredar pesan berantai yang memprovokasi masyarakat agar memboikot dan merusak fasilitas layanan publik akibat isu hoaks kebijakan pemerintah. Sebagai ASN, sikap Anda di ruang publik maupun media sosial adalah...',
     options: [
-      { text: 'Tidak ikut menyebarkan hoaks, menyampaikan informasi resmi yang benar dan menenangkan masyarakat, serta melaporkan akun penyebar provokasi kekerasan ke kanal aduan resmi', score: 5 },
-      { text: 'Mengimbau kerabat dan rekan terdekat untuk memeriksa kebenaran berita melalui sumber resmi pemerintah sebelum bereaksi', score: 4 },
-      { text: 'Membagikan tautan klarifikasi resmi instansi terkait di akun media sosial pribadi Anda', score: 3 },
-      { text: 'Diam saja dan menonton perkembangan situasi di media sosial', score: 2 },
-      { text: 'Ikut meneruskan pesan provokasi tersebut sambil menulis komentar "semoga tidak benar"', score: 1 }
+      { text: 'Tidak menyebar hoaks, sampaikan info resmi yang menenangkan, dan laporkan akun provokasi ke kanal aduan', score: 5 },
+      { text: 'Mengimbau kerabat dan rekan terdekat memeriksa kebenaran berita melalui sumber resmi sebelum bereaksi', score: 4 },
+      { text: 'Membagikan tautan klarifikasi resmi dari instansi berwenang di akun media sosial pribadi secara santun', score: 3 },
+      { text: 'Menyampaikan pesan ajakan menjaga ketertiban dan fasilitas umum bersama di grup lingkungan tempat tinggal', score: 2 },
+      { text: 'Memastikan kebenaran isu melalui portal resmi pemerintah lalu melaporkannya ke tim humas bila meresahkan', score: 1 }
     ],
-    explanation: 'ASN berperan sebagai perekat bangsa dengan aktif meluruskan disinformasi dan menolak provokasi perusakan fasilitas publik.'
+    explanation: 'Menolak hoaks, aktif menyebarkan klarifikasi resmi, dan melaporkan akun provokatif (skor 5) menjaga ketertiban publik.'
   },
   {
     id: 'tkp-ar-09',
@@ -910,13 +910,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Dalam pandangan Anda, faktor utama yang paling ampuh membentengi diri sendiri dan lingkungan kerja dari paham radikalisme dan intoleransi adalah...',
     options: [
-      { text: 'Pemahaman moderat yang menghargai keberagaman, literasi informasi yang kritis, serta pengamalan nyata nilai-nilai Pancasila', score: 5 },
-      { text: 'Ketaatan penuh pada kode etik ASN dan aturan disiplin kepegawaian', score: 4 },
-      { text: 'Memperbanyak kegiatan olahraga dan kesenian bersama di lingkungan kantor', score: 3 },
-      { text: 'Membatasi penggunaan internet di kantor hanya untuk situs internal instansi', score: 2 },
-      { text: 'Menghindari semua pembicaraan mengenai topik sosial dan kebangsaan dengan rekan kerja', score: 1 }
+      { text: 'Pemahaman moderat yang menghargai keragaman, literasi kritis, dan pengamalan nyata nilai Pancasila', score: 5 },
+      { text: 'Ketaatan penuh pada kode etik ASN, sumpah jabatan, dan aturan disiplin kepegawaian yang berlaku', score: 4 },
+      { text: 'Lingkungan kerja yang terbuka terhadap dialog sehat sehingga tidak muncul sikap eksklusif antarpegawai', score: 3 },
+      { text: 'Kegiatan pembinaan mental dan wawasan kebangsaan secara berkala dengan narasumber yang kredibel', score: 2 },
+      { text: 'Kebiasaan memeriksa sumber informasi sebelum mempercayai atau membagikan kabar di grup kantor', score: 1 }
     ],
-    explanation: 'Moderasi, literasi kritis, dan internalisasi Pancasila membangun ketahanan ideologis yang kokoh terhadap radikalisme.'
+    explanation: 'Moderasi, literasi informasi kritis, dan pengamalan Pancasila (skor 5) membentuk ketahanan ideologis yang paling kokoh.'
   },
   {
     id: 'tkp-ar-10',
@@ -924,13 +924,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Anda melihat komentar bernada ujaran kebencian terhadap agama tertentu di kolom unggahan resmi instansi tempat Anda bekerja. Tindakan Anda sebagai pengelola atau pegawai instansi adalah...',
     options: [
-      { text: 'Berkoordinasi dengan admin humas untuk menyembunyikan/menghapus komentar ujaran kebencian sesuai pedoman moderasi, memblokir spam provokatif, dan menjaga ruang diskusi tetap sehat', score: 5 },
-      { text: 'Melaporkan komentar tersebut melalui fitur pelaporan platform dan menginformasikan admin resmi instansi', score: 4 },
-      { text: 'Mengingatkan warganet melalui balasan resmi yang santun agar berkomentar secara beradab', score: 3 },
-      { text: 'Membiarkannya agar tampak ramai interaksi di akun media sosial instansi', score: 2 },
-      { text: 'Membalas komentar tersebut dengan kata-kata kasar menggunakan akun pribadi', score: 1 }
+      { text: 'Berkoordinasi dengan humas menghapus ujaran kebencian sesuai pedoman dan menjaga diskusi tetap sehat', score: 5 },
+      { text: 'Melaporkan komentar tersebut melalui fitur moderasi platform dan langsung memberi tahu admin resmi instansi', score: 4 },
+      { text: 'Mengingatkan warganet melalui balasan resmi yang santun agar berkomentar secara beradab dan sesuai topik', score: 3 },
+      { text: 'Mengusulkan penambahan kata kunci penyaring otomatis pada kolom komentar akun media sosial resmi kantor', score: 2 },
+      { text: 'Mengambil tangkapan layar komentar sebagai bukti pelanggaran etika ruang digital untuk arsip humas', score: 1 }
     ],
-    explanation: 'Moderasi ruang digital instansi mencegah eskalasi kebencian dan menjaga ketertiban informasi publik.'
+    explanation: 'Koordinasi cepat menghapus ujaran kebencian sesuai pedoman moderasi (skor 5) mencegah eskalasi kebencian di kanal resmi.'
   },
   {
     id: 'tkp-ar-11',
@@ -938,13 +938,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Ketika mengikuti seminar kebangsaan, seorang pembicara tamu menyisipkan narasi yang merendahkan keberagaman suku dan menyebut kekerasan sebagai jalan perubahan yang sah. Sikap Anda sebagai peserta dari unsur ASN adalah...',
     options: [
-      { text: 'Menggunakan sesi tanya jawab untuk menyampaikan sanggahan secara santun berbasis konstitusi dan melaporkan isi materi tersebut kepada panitia penyelenggara', score: 5 },
-      { text: 'Segera melapor kepada panitia penyelenggara agar menghentikan atau meluruskan materi pembicara tersebut', score: 4 },
-      { text: 'Mencatat pernyataan tersebut dan menyampaikannya dalam laporan keikutsertaan seminar kepada atasan', score: 3 },
-      { text: 'Tetap duduk mendengarkan hingga selesai tanpa memberikan tanggapan apa pun', score: 2 },
-      { text: 'Bertepuk tangan mengikuti peserta lain agar suasana seminar terlihat meriah', score: 1 }
+      { text: 'Menyampaikan sanggahan santun berbasis konstitusi di sesi tanya jawab dan melapor ke panitia acara', score: 5 },
+      { text: 'Segera melapor kepada panitia penyelenggara agar menghentikan atau meluruskan materi pembicara itu', score: 4 },
+      { text: 'Mencatat pernyataan bermasalah tersebut secara rinci untuk disampaikan dalam laporan kegiatan ke atasan', score: 3 },
+      { text: 'Berdiskusi dengan peserta lain setelah sesi agar tidak terpengaruh narasi kekerasan yang disampaikan', score: 2 },
+      { text: 'Mengajukan pertanyaan kritis yang mengarahkan kembali pembahasan pada nilai persatuan dan cara damai', score: 1 }
     ],
-    explanation: 'ASN tidak boleh bersikap permisif terhadap normalisasi kekerasan; sanggahan santun dan pelaporan kepada panitia menjaga marwah forum.'
+    explanation: 'Sanggahan santun berbasis konstitusi di forum dan pelaporan resmi ke panitia (skor 5) mencegah normalisasi narasi kekerasan.'
   },
 
   // ===================== 1B. PELAYANAN PUBLIK TAMBAHAN (11 Soal) =====================
@@ -954,13 +954,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Menjelang waktu istirahat siang, seorang pemohon yang baru menempuh perjalanan jauh dari kecamatan terpencil datang ke loket Anda dengan dokumen pengurusan izin yang sedikit lagi selesai diverifikasi. Sikap Anda adalah...',
     options: [
-      { text: 'Menyelesaikan verifikasi dokumen pemohon tersebut terlebih dahulu dengan ramah sebelum beristirahat agar ia tidak perlu menunggu terlalu lama', score: 5 },
-      { text: 'Menerima berkasnya dan meminta rekan yang belum istirahat untuk segera melanjutkan proses verifikasinya', score: 4 },
-      { text: 'Menjelaskan jam istirahat kantor lalu berjanji memprioritaskan berkasnya tepat pukul 13.00 WIB', score: 3 },
-      { text: 'Memintanya menitipkan berkas di kotak pengaduan dan mengecek hasilnya melalui website besok', score: 2 },
-      { text: 'Menutup loket tepat waktu dan memintanya kembali pada hari kerja berikutnya', score: 1 }
+      { text: 'Menuntaskan verifikasi dokumennya terlebih dahulu dengan ramah agar pemohon tidak menunggu terlalu lama', score: 5 },
+      { text: 'Menerima berkasnya dan berkoordinasi dengan rekan yang belum istirahat untuk melanjutkan verifikasi', score: 4 },
+      { text: 'Menjelaskan jam istirahat kantor secara santun lalu memprioritaskan berkasnya tepat saat loket dibuka', score: 3 },
+      { text: 'Memeriksa kelengkapan syarat awalnya sekarang agar proses cetak bisa langsung dilakukan setelah istirahat', score: 2 },
+      { text: 'Menawarkan layanan pelacakan status berkas daring sehingga pemohon dapat menunggu dengan lebih tenang', score: 1 }
     ],
-    explanation: 'Pelayanan prima mempertimbangkan urgensi dan kondisi pemohon tanpa mengabaikan standar akurasi verifikasi.'
+    explanation: 'Menyelesaikan verifikasi yang tinggal sedikit lagi secara langsung (skor 5) paling mengutamakan efisiensi dan empati bagi warga dari daerah jauh.'
   },
   {
     id: 'tkp-pp-13',
@@ -968,13 +968,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Seorang penyandang disabilitas netra datang ke kantor pelayanan untuk memperbarui data administrasi tanpa didampingi keluarga. Tindakan terbaik Anda sebagai petugas layanan adalah...',
     options: [
-      { text: 'Menyambut dengan sopan, menawarkan bantuan pengisian formulir dengan membacakan setiap poin secara jelas dan transparan sebelum disetujui pemohon', score: 5 },
-      { text: 'Mengarahkan pemohon ke meja layanan khusus prioritas agar dibantu petugas pendamping', score: 4 },
-      { text: 'Memberikan formulir huruf braille bila tersedia dan menunggu pemohon mengisinya sendiri di ruang tunggu', score: 3 },
-      { text: 'Meminta pemohon menelepon anggota keluarganya terlebih dahulu untuk membantunya mengisi berkas', score: 2 },
-      { text: 'Menolak pengajuan hari itu karena pemohon tidak membawa pendamping pribadi', score: 1 }
+      { text: 'Menyambut ramah dan membantu pengisian formulir dengan membacakan tiap poin secara terbuka sebelum disetujui', score: 5 },
+      { text: 'Mengarahkan pemohon ke meja layanan prioritas agar didampingi petugas khusus secara lebih leluasa', score: 4 },
+      { text: 'Menyediakan formulir braille atau pembaca layar yang tersedia di ruang pelayanan inklusif', score: 3 },
+      { text: 'Membantunya menghubungi keluarga melalui telepon bila pemohon menginginkan konfirmasi tambahan', score: 2 },
+      { text: 'Menyiapkan tempat duduk di dekat loket utama agar setiap panggilan petugas terdengar jelas olehnya', score: 1 }
     ],
-    explanation: 'Pelayanan publik inklusif memastikan kelompok disabilitas memperoleh akses setara dengan pendampingan yang menghormati hak persetujuan pemohon.'
+    explanation: 'Pendampingan langsung yang membacakan tiap poin secara transparan (skor 5) menjamin hak persetujuan dan kemandirian pemohon.'
   },
   {
     id: 'tkp-pp-14',
@@ -982,13 +982,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Anda menemukan keluhan berulang di kotak saran dan media sosial instansi mengenai lamanya waktu tunggu pengambilan dokumen cetak. Langkah perbaikan yang paling tepat adalah...',
     options: [
-      { text: 'Mengumpulkan data durasi tunggu aktual, mengevaluasi titik hambatan alur cetak bersama tim, lalu mengusulkan SOP antrean bertahap atau pengambilan terjadwal', score: 5 },
-      { text: 'Memperbanyak informasi estimasi waktu tunggu di papan pengumuman agar pemohon maklum', score: 4 },
-      { text: 'Mencatat seluruh keluhan tersebut untuk dibahas pada rapat evaluasi akhir tahun', score: 3 },
-      { text: 'Membalas komentar warganet dengan alasan keterbatasan jumlah mesin cetak instansi', score: 2 },
-      { text: 'Menonaktifkan kolom komentar media sosial instansi agar citra kantor tetap baik', score: 1 }
+      { text: 'Menganalisis durasi tunggu aktual bersama tim lalu mengusulkan penjadwalan ambil atau antrean bertahap', score: 5 },
+      { text: 'Memperbarui estimasi waktu tunggu secara transparan pada papan informasi dan kanal digital instansi', score: 4 },
+      { text: 'Mengumpulkan seluruh keluhan warga dalam laporan terstruktur untuk rapat evaluasi pimpinan', score: 3 },
+      { text: 'Menambahkan opsi notifikasi pesan singkat saat dokumen sudah siap diambil agar warga tidak menumpuk', score: 2 },
+      { text: 'Menanggapi komentar warganet dengan sopan sembari menjelaskan alur verifikasi berlapis yang berlaku', score: 1 }
     ],
-    explanation: 'Keluhan publik harus dijawab dengan analisis akar masalah dan perbaikan sistem layanan secara terukur.'
+    explanation: 'Mengidentifikasi titik hambatan dan mengusulkan perbaikan alur layanan (skor 5) menyelesaikan akar masalah waktu tunggu secara berkelanjutan.'
   },
   {
     id: 'tkp-pp-15',
@@ -996,13 +996,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Saat sistem antrean elektronik mengalami gangguan teknis mendadak di jam sibuk pagi hari, sikap Anda yang bertanggung jawab terhadap pelayanan masyarakat adalah...',
     options: [
-      { text: 'Segera beralih ke pencatatan antrean manual sementara agar pelayanan tetap berjalan tertib sambil berkoordinasi dengan tim IT memperbaiki mesin antrean', score: 5 },
-      { text: 'Mengumumkan kendala teknis melalui pengeras suara dan meminta warga menunggu tim IT selesai memperbaiki', score: 4 },
-      { text: 'Melayani pemohon yang berdiri paling dekat dengan loket tanpa membuat daftar urutan baru', score: 3 },
-      { text: 'Menutup sementara seluruh loket selama satu jam hingga sistem kembali normal', score: 2 },
-      { text: 'Memulangkan pemohon yang sudah mengantre sejak pagi dan menyarankan datang keesokan harinya', score: 1 }
+      { text: 'Segera beralih ke pencatatan antrean manual agar layanan tetap tertib sembari berkoordinasi dengan tim IT', score: 5 },
+      { text: 'Mengumumkan kendala melalui pengeras suara dan menyiapkan daftar hadir manual sementara di meja informasi', score: 4 },
+      { text: 'Meminta petugas keamanan membantu menertibkan barisan warga sambil menunggu perbaikan dari tim IT', score: 3 },
+      { text: 'Melakukan verifikasi kelengkapan berkas lebih dulu agar proses input cepat saat sistem pulih', score: 2 },
+      { text: 'Memberikan estimasi waktu pemulihan secara berkala di ruang tunggu agar warga tetap tenang', score: 1 }
     ],
-    explanation: 'Kontinuitas pelayanan publik tidak boleh terhenti oleh gangguan alat; solusi darurat manual menjaga ketertiban dan kepuasan warga.'
+    explanation: 'Beralih cepat ke pencatatan manual sambil memperbaiki sistem (skor 5) menjaga ketertiban dan kontinuitas layanan tanpa penundaan.'
   },
   {
     id: 'tkp-pp-16',
@@ -1010,13 +1010,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Seorang kenalan lama yang sedang terburu-buru meminta berkasnya didahulukan dari antrean pemohon lain yang sudah menunggu sejak pagi. Sikap Anda adalah...',
     options: [
-      { text: 'Menolak dengan sopan sambil menjelaskan bahwa seluruh pemohon wajib dilayani adil sesuai urutan antrean yang berlaku', score: 5 },
-      { text: 'Membantunya memeriksa kelengkapan berkas terlebih dahulu agar saat gilirannya tiba prosesnya cepat selesai', score: 4 },
-      { text: 'Memintanya menunggu di luar loket dan berjanji akan mengabari begitu antrean agak lengang', score: 3 },
-      { text: 'Mengambil berkasnya diam-diam lalu menyelipkannya dua nomor di depan antrean saat ini', score: 2 },
-      { text: 'Langsung memproses berkas kenalan tersebut lebih dahulu demi menjaga hubungan baik', score: 1 }
+      { text: 'Menolak santun dan menjelaskan bahwa seluruh pemohon wajib dilayani adil sesuai urutan antrean', score: 5 },
+      { text: 'Membantunya memeriksa kelengkapan syarat terlebih dahulu agar proses di loket berjalan cepat saat gilirannya', score: 4 },
+      { text: 'Mengarahkannya mengambil nomor antrean reguler dan memanfaatkan ruang tunggu yang tersedia', score: 3 },
+      { text: 'Meminta rekan loket lain menangani berkasnya sesuai nomor urut demi menjaga netralitas', score: 2 },
+      { text: 'Menjelaskan bahwa pengajuan berkas juga dapat dilakukan lewat kanal daring untuk sesi berikutnya', score: 1 }
     ],
-    explanation: 'Asas keadilan dan non-diskriminasi dalam pelayanan publik melarang keistimewaan antrean berdasarkan relasi pribadi.'
+    explanation: 'Menegaskan prinsip keadilan antrean secara langsung dan sopan (skor 5) menjaga integritas pelayanan tanpa kompromi.'
   },
   {
     id: 'tkp-pp-17',
@@ -1024,13 +1024,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Pemohon layanan datang membawa berkas yang ternyata menjadi kewenangan dinas lain di gedung berbeda, namun ia tampak bingung karena sudah dua kali bolak-balik. Tindakan Anda adalah...',
     options: [
-      { text: 'Menjelaskan dengan ramah instansi yang berwenang, menuliskan alamat atau kontak layanan resminya, serta memastikan syarat yang perlu ia bawa agar tidak salah lagi', score: 5 },
-      { text: 'Menunjukkan gedung instansi tujuan dengan jelas serta memberi nomor layanan informasi mereka', score: 4 },
-      { text: 'Memberitahukan nama instansi tujuan secara singkat agar pemohon segera menuju lokasi tersebut', score: 3 },
-      { text: 'Meminta petugas keamanan mengarahkan pemohon keluar menuju jalan utama', score: 2 },
-      { text: 'Menyatakan berkas tersebut bukan urusan loket Anda dan langsung memanggil nomor antrean berikutnya', score: 1 }
+      { text: 'Menjelaskan dinas berwenang, menuliskan alamat atau kontak resmi, dan memastikan syaratnya sudah lengkap', score: 5 },
+      { text: 'Menunjukkan lokasi gedung tujuan dengan jelas dan memberikan nomor layanan informasi instansi terkait', score: 4 },
+      { text: 'Menghubungi meja informasi instansi tujuan terlebih dahulu untuk memastikan loket layanan mereka sedang buka', score: 3 },
+      { text: 'Menuliskan nama unit layanan tujuan di secarik kertas agar pemohon mudah bertanya di jalan', score: 2 },
+      { text: 'Mengarahkannya ke petugas informasi lobi untuk mendapatkan penjelasan rute menuju gedung terkait', score: 1 }
     ],
-    explanation: 'Pelayanan berorientasi solusi membantu warga memahami alur lintas instansi secara tuntas agar tidak bolak-balik.'
+    explanation: 'Memberikan informasi tujuan, kontak resmi, sekaligus membantu mengecek kelengkapan syarat (skor 5) mencegah warga bolak-balik lagi.'
   },
   {
     id: 'tkp-pp-18',
@@ -1038,13 +1038,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Dalam survei kepuasan masyarakat, responden banyak mengeluhkan bahasa surat pemberitahuan resmi kantor yang terlalu kaku dan sulit dipahami warga awam. Sebagai penyusun draf layanan informasi, langkah Anda adalah...',
     options: [
-      { text: 'Mengusulkan penyederhanaan format surat resmi agar tetap baku secara hukum namun menggunakan kalimat lugas disertai ringkasan poin tindak lanjut bagi pemohon', score: 5 },
-      { text: 'Menambahkan infografis alur sederhana di papan informasi lobi kantor', score: 4 },
-      { text: 'Menugaskan petugas loket untuk menjelaskan ulang isi surat secara lisan kepada setiap penerima', score: 3 },
-      { text: 'Mempertahankan format surat lama karena sudah dipakai sejak instansi berdiri', score: 2 },
-      { text: 'Menganggap warga sendiri yang harus membiasakan diri membaca dokumen administratif resmi', score: 1 }
+      { text: 'Mengusulkan penyederhanaan kalimat surat agar tetap baku sekaligus memuat ringkasan poin tindak lanjut', score: 5 },
+      { text: 'Menambahkan infografis penjelasan alur surat di papan informasi dan laman resmi instansi', score: 4 },
+      { text: 'Menyusun panduan ringkas bagi petugas loket untuk menjelaskan maksud surat secara lisan kepada pemohon', score: 3 },
+      { text: 'Menyertakan kode QR pada bagian bawah surat yang mengarah ke halaman FAQ berbahasa sederhana', score: 2 },
+      { text: 'Mengumpulkan masukan warga terkait istilah yang membingungkan untuk dibahas bersama bagian hukum', score: 1 }
     ],
-    explanation: 'Komunikasi publik yang baik membuat informasi regulasi mudah dipahami seluruh lapisan masyarakat.'
+    explanation: 'Menyederhanakan langsung bahasa surat resmi tanpa mengurangi kekuatan hukumnya (skor 5) memberi manfaat tercepat dan merata bagi warga.'
   },
   {
     id: 'tkp-pp-19',
@@ -1052,13 +1052,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Anda melihat rekan loket sebelah kewalahan menghadapi antrean panjang sedangkan antrean di loket Anda sudah kosong. Tindakan paling tepat yang Anda lakukan adalah...',
     options: [
-      { text: 'Menawarkan bantuan secara langsung atau membuka loket Anda untuk memecah sebagian antrean agar waktu tunggu warga berkurang', score: 5 },
-      { text: 'Melaporkan kepada koordinator pelayanan agar menambah petugas sementara di loket sebelah', score: 4 },
-      { text: 'Menenangkan pemohon di ruang tunggu bahwa loket sebelah sedang memproses berkas secara berurutan', score: 3 },
-      { text: 'Menggunakan waktu luang di meja untuk merapikan berkas pribadi sambil menunggu antrean baru datang', score: 2 },
-      { text: 'Membiarkannya karena setiap loket sudah memiliki pembagian tugas masing-masing', score: 1 }
+      { text: 'Menawarkan bantuan langsung dan membuka loket Anda untuk memecah antrean agar warga lebih cepat terlayani', score: 5 },
+      { text: 'Membantu memeriksa kelengkapan berkas pengantre di loket sebelah sebelum mereka maju ke meja verifikasi', score: 4 },
+      { text: 'Melaporkan kondisi antrean kepada koordinator layanan agar segera mengatur pembagian beban loket', score: 3 },
+      { text: 'Membantu menjawab pertanyaan pemohon di ruang tunggu supaya rekan Anda bisa fokus memproses berkas', score: 2 },
+      { text: 'Memastikan sistem panggilan antrean berjalan tertib sembari bersiap menerima limpahan berkas bila diminta', score: 1 }
     ],
-    explanation: 'Responsivitas tim di front-office mempercepat layanan publik secara keseluruhan.'
+    explanation: 'Inisiatif langsung membuka loket untuk memecah antrean (skor 5) paling efektif mengurangi waktu tunggu masyarakat.'
   },
   {
     id: 'tkp-pp-20',
@@ -1066,13 +1066,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Saat terjadi kesalahan cetak data nama pada dokumen resmi yang sudah Anda serahkan dan pemohon baru menyadarinya lima menit kemudian, sikap Anda adalah...',
     options: [
-      { text: 'Segera meminta maaf dengan tulus, menarik dokumen keliru tersebut, dan memprioritaskan cetak ulang perbaikan secepatnya tanpa biaya tambahan', score: 5 },
-      { text: 'Meminta maaf dan memproses perbaikan dokumen sesuai jadwal pencetakan sore hari', score: 4 },
-      { text: 'Memeriksa ulang formulir isian awal pemohon terlebih dahulu untuk memastikan siapa yang salah', score: 3 },
-      { text: 'Meminta pemohon mengambil nomor antrean baru untuk mengajukan permohonan perbaikan data', score: 2 },
-      { text: 'Menyarankan pemohon membiarkan kesalahan ketik kecil tersebut asalkan nomor induknya benar', score: 1 }
+      { text: 'Segera meminta maaf, menarik dokumen keliru, dan memprioritaskan cetak ulang perbaikan secepatnya', score: 5 },
+      { text: 'Meminta maaf dan berkoordinasi dengan petugas cetak agar perbaikan diselesaikan pada sesi hari yang sama', score: 4 },
+      { text: 'Mencocokkan ulang data dengan formulir awal pemohon lalu langsung menjadwalkan pencetakan revisi', score: 3 },
+      { text: 'Menjelaskan prosedur revisi dokumen dengan ramah dan membantu mengisikan formulir perbaikannya', score: 2 },
+      { text: 'Memberikan tanda terima khusus agar pemohon dapat mengambil dokumen perbaikan tanpa mengantre ulang', score: 1 }
     ],
-    explanation: 'Akuntabilitas layanan menuntut perbaikan cepat atas kekeliruan petugas tanpa membebani masyarakat.'
+    explanation: 'Mengakui kesalahan dan memprioritaskan cetak ulang secepatnya tanpa membebani warga (skor 5) mencerminkan akuntabilitas layanan prima.'
   },
   {
     id: 'tkp-pp-21',
@@ -1080,13 +1080,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Ketika melayani masyarakat di daerah dengan banyak pekerja harian yang sulit datang pada jam kerja siang, inovasi pelayanan yang dapat Anda usulkan kepada pimpinan adalah...',
     options: [
-      { text: 'Membuka kanal layanan daring atau layanan keliling akhir pekan terjadwal sesuai hasil pemetaan kebutuhan warga', score: 5 },
-      { text: 'Memperpanjang jam buka loket 30 menit lebih awal pada pagi hari tertentu', score: 4 },
-      { text: 'Memperbolehkan pengurusan berkas diwakilkan melalui surat kuasa standar', score: 3 },
-      { text: 'Mengimbau pekerja harian mengambil cuti kerja khusus untuk mengurus administrasi', score: 2 },
-      { text: 'Mempertahankan jam layanan standar kantor tanpa mempertimbangkan kondisi masyarakat', score: 1 }
+      { text: 'Membuka layanan daring terpadu atau layanan keliling akhir pekan terjadwal sesuai kebutuhan warga', score: 5 },
+      { text: 'Mengusulkan perpanjangan jam buka loket pada pagi hari atau sore tertentu bagi pekerja harian', score: 4 },
+      { text: 'Menyediakan layanan pengambilan berkas di luar jam kantor melalui loker terverifikasi', score: 3 },
+      { text: 'Mempermudah mekanisme pengurusan lewat surat kuasa standar bagi anggota keluarga serumah', score: 2 },
+      { text: 'Menyosialisasikan kanal pengajuan daring yang sudah ada secara lebih masif di lingkungan kerja warga', score: 1 }
     ],
-    explanation: 'Inovasi layanan adaptif mendekatkan akses pelayanan negara kepada kelompok masyarakat pekerja.'
+    explanation: 'Menghadirkan layanan daring terpadu atau jemput bola akhir pekan (skor 5) paling adaptif menjawab hambatan waktu pekerja harian.'
   },
   {
     id: 'tkp-pp-22',
@@ -1094,13 +1094,13 @@ export const TKP_BANK = [
     subtopic: 'Pelayanan Publik',
     prompt: 'Seorang pemohon menanyakan informasi tarif resmi layanan yang sebenarnya gratis karena sempat mendengar kabar adanya biaya tambahan dari calo di luar gedung. Jawaban Anda adalah...',
     options: [
-      { text: 'Menegaskan bahwa layanan sepenuhnya gratis sesuai maklumat pelayanan, menunjukkan papan tarif resmi, serta mengimbau pemohon mengurus langsung tanpa perantara', score: 5 },
-      { text: 'Menyatakan bahwa layanan tersebut gratis dan melarang pemohon berurusan dengan calo', score: 4 },
-      { text: 'Meminta pemohon melaporkan identitas calo kepada petugas keamanan di pos depan', score: 3 },
-      { text: 'Menjawab singkat bahwa tidak ada biaya resmi di loket sambil melanjutkan proses berkas', score: 2 },
-      { text: 'Mengatakan Anda tidak tahu urusan transaksi warga di luar pagar kantor', score: 1 }
+      { text: 'Menegaskan layanan gratis sesuai maklumat, menunjukkan papan tarif resmi, dan mengimbau pengurusan langsung', score: 5 },
+      { text: 'Menjelaskan bahwa tidak ada pungutan biaya apa pun dan menyarankan pemohon selalu mengecek informasi di loket', score: 4 },
+      { text: 'Memastikan layanan gratis lalu meminta pemohon melaporkan oknum calo kepada petugas keamanan pos depan', score: 3 },
+      { text: 'Menyerahkan selebaran maklumat pelayanan resmi yang mencantumkan rincian biaya nol rupiah', score: 2 },
+      { text: 'Menjawab bahwa seluruh pengurusan di loket resmi tidak dipungut biaya dan langsung memproses berkasnya', score: 1 }
     ],
-    explanation: 'Keterbukaan tarif dan edukasi anti-percaloan melindungi warga dari pungutan liar.'
+    explanation: 'Keterbukaan tarif resmi disertai edukasi langsung untuk mengurus tanpa perantara (skor 5) melindungi warga dari praktik percaloan.'
   },
 
   // ===================== 2B. SOSIAL BUDAYA TAMBAHAN (11 Soal) =====================
@@ -1110,13 +1110,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Anda dipindahtugaskan ke unit kerja di daerah baru yang mayoritas pegawainya menggunakan logat dan tata krama komunikasi yang sangat berbeda dengan daerah asal Anda. Sikap adaptasi Anda adalah...',
     options: [
-      { text: 'Aktif mempelajari etika komunikasi dan kebiasaan lokal setempat sambil tetap menjaga profesionalitas berbahasa Indonesia di forum kerja resmi', score: 5 },
-      { text: 'Bersikap ramah serta mengamati kebiasaan rekan kerja sebelum menyesuaikan gaya bicara Anda', score: 4 },
-      { text: 'Hanya berkomunikasi menggunakan bahasa formal seperlunya agar terhindar dari salah paham', score: 3 },
-      { text: 'Lebih banyak bergaul dengan sesama perantau yang memiliki kesamaan budaya asal', score: 2 },
-      { text: 'Meminta rekan setempat menyesuaikan gaya bicara mereka dengan kebiasaan daerah Anda', score: 1 }
+      { text: 'Mempelajari etika komunikasi lokal setempat sambil menjaga bahasa Indonesia baku pada forum kerja resmi', score: 5 },
+      { text: 'Bersikap ramah dan mengamati kebiasaan rekan kerja agar cepat menyesuaikan gaya komunikasi yang tepat', score: 4 },
+      { text: 'Mengikuti alur komunikasi santun yang berlaku di kantor sambil membangun kedekatan secara bertahap', score: 3 },
+      { text: 'Menggunakan bahasa formal yang netral agar pesan pekerjaan tersampaikan tanpa risiko salah paham', score: 2 },
+      { text: 'Berdiskusi dengan rekan senior setempat mengenai kata-kata atau gestur yang perlu dihindari di daerah itu', score: 1 }
     ],
-    explanation: 'Kemampuan beradaptasi menghormati budaya lokal mempercepat penerimaan sosial dan efektivitas kerja lintas daerah.'
+    explanation: 'Aktif mempelajari etika lokal sekaligus menjaga profesionalitas berbahasa (skor 5) mempercepat penerimaan sosial lintas daerah.'
   },
   {
     id: 'tkp-sb-13',
@@ -1124,13 +1124,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Dalam acara makan bersama kantor untuk menyambut pegawai baru, tersedia beragam pilihan menu karena sebagian peserta memiliki pantangan makanan berbasis keyakinan maupun kesehatan. Sebagai panitia konsumsi, langkah Anda adalah...',
     options: [
-      { text: 'Menyediakan variasi menu yang aman bagi seluruh keyakinan dan kebutuhan kesehatan serta memberi label keterangan bahan secara jelas', score: 5 },
-      { text: 'Menanyakan terlebih dahulu pantangan makanan pegawai sebelum memesan katering', score: 4 },
-      { text: 'Memilih satu jenis makanan umum yang biasa dipesan kantor pada acara serupa', score: 3 },
-      { text: 'Meminta pegawai yang memiliki pantangan khusus membawa bekal makanan sendiri', score: 2 },
-      { text: 'Menganggap pilihan menu acara tidak perlu memperhatikan perbedaan kebiasaan peserta', score: 1 }
+      { text: 'Menyediakan variasi menu yang aman bagi seluruh keyakinan dan kesehatan disertai label keterangan bahan', score: 5 },
+      { text: 'Mendata terlebih dahulu pantangan makanan para pegawai sebelum menentukan pilihan menu katering', score: 4 },
+      { text: 'Memilih menu netral yang umumnya dapat dinikmati mayoritas peserta serta menyediakan opsi vegetarian', score: 3 },
+      { text: 'Menambahkan buah segar dan hidangan penutup umum agar peserta dengan pantangan tetap merasa nyaman', score: 2 },
+      { text: 'Menanyakan langsung kepada pegawai baru jenis makanan favoritnya supaya panitia dapat menyesuaikan', score: 1 }
     ],
-    explanation: 'Kepekaan inklusif dalam hal sederhana menunjukkan penghargaan nyata terhadap keragaman.'
+    explanation: 'Menyediakan variasi menu aman disertai label bahan yang jelas (skor 5) memastikan seluruh peserta terlayani tanpa rasa khawatir.'
   },
   {
     id: 'tkp-sb-14',
@@ -1138,13 +1138,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Saat rapat penyusunan acara bakti sosial kantor, muncul perbedaan pendapat mengenai jadwal pelaksanaan karena bertepatan dengan hari besar keagamaan sebagian pegawai. Sikap Anda sebagai peserta rapat adalah...',
     options: [
-      { text: 'Mengusulkan penyesuaian tanggal ke hari lain yang memungkinkan seluruh unsur pegawai berpartisipasi tanpa mengganggu kekhusyukan ibadah siapa pun', score: 5 },
-      { text: 'Mengikuti keputusan musyawarah dengan tetap menjamin pegawai yang merayakan hari besar diberi kelonggaran tidak hadir', score: 4 },
-      { text: 'Mendukung jadwal tetap berjalan selama kuorum rapat menyetujuinya', score: 3 },
-      { text: 'Memilih diam dan menyerahkan keputusan jadwal sepenuhnya kepada ketua panitia', score: 2 },
-      { text: 'Bersikeras mempertahankan jadwal awal karena mayoritas pegawai tetap bisa hadir', score: 1 }
+      { text: 'Mengusulkan penyesuaian tanggal ke hari lain agar seluruh pegawai dapat berpartisipasi tanpa mengganggu ibadah', score: 5 },
+      { text: 'Mendukung pelaksanaan di tanggal alternatif atau membagi tim pelaksana agar yang beribadah tidak terbebani', score: 4 },
+      { text: 'Mengikuti keputusan musyawarah dengan syarat rekan yang merayakan hari besar diberi kelonggaran penuh', score: 3 },
+      { text: 'Mengusulkan agar peran persiapan dialihkan ke sebelum hari H bagi rekan yang merayakan hari besar', score: 2 },
+      { text: 'Menyarankan survei singkat ketersediaan waktu seluruh pegawai sebelum panitia menetapkan tanggal final', score: 1 }
     ],
-    explanation: 'Toleransi dan inklusivitas mencari solusi jadwal yang menghormati hak beribadah seluruh rekan kerja.'
+    explanation: 'Mencari tanggal yang menghormati kekhusyukan ibadah semua pegawai (skor 5) mencerminkan toleransi dan inklusivitas tertinggi.'
   },
   {
     id: 'tkp-sb-15',
@@ -1152,13 +1152,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Di lingkungan tempat tinggal Anda yang majemuk, diadakan kerja bakti perbaikan saluran air di akhir pekan. Sebagai ASN yang baru menetap di lingkungan tersebut, tindakan Anda adalah...',
     options: [
-      { text: 'Turut hadir berbaur bekerja bakti bersama warga sekitar sekaligus mengenalkan diri sebagai bentuk partisipasi sosial yang setara', score: 5 },
-      { text: 'Ikut hadir sebentar di pagi hari dan menyumbangkan air minum bagi warga yang bekerja', score: 4 },
-      { text: 'Mengirimkan sumbangan dana konsumsi karena masih ingin beristirahat di akhir pekan', score: 3 },
-      { text: 'Mengamati dari dalam rumah karena belum mengenal pengurus RT setempat', score: 2 },
-      { text: 'Tidak berpartisipasi karena merasa status pegawai dinas tidak wajib ikut kegiatan warga', score: 1 }
+      { text: 'Hadir berbaur bekerja bakti bersama warga sekitar sekaligus mengenalkan diri secara setara', score: 5 },
+      { text: 'Turut hadir membantu di awal kegiatan dan menyiapkan minuman segar bagi warga yang bergotong royong', score: 4 },
+      { text: 'Menyempatkan datang bersilaturahmi dengan pengurus RT dan warga jika ada tugas mendesak di jam kerja bakti', score: 3 },
+      { text: 'Mengirimkan bantuan konsumsi atau perlengkapan kerja bakti disertai pesan izin kepada ketua RT', score: 2 },
+      { text: 'Membantu membersihkan area saluran tepat di depan rumah sambil menyapa warga yang melintas', score: 1 }
     ],
-    explanation: 'ASN menjadi teladan kerukunan sosial dengan aktif membaur dalam gotong royong masyarakat tanpa sikap eksklusif.'
+    explanation: 'Turut bekerja bakti langsung bersama warga tanpa sekat status (skor 5) membangun kerukunan dan keteladanan sosial.'
   },
   {
     id: 'tkp-sb-16',
@@ -1166,13 +1166,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Rekan kerja baru yang berasal dari daerah terpencil tampak sering canggung dan jarang berbicara saat makan siang bersama karena belum terbiasa dengan gaya candaan di kantor kota. Sikap Anda adalah...',
     options: [
-      { text: 'Menyapanya dengan hangat, mengajaknya mengobrol dengan topik netral yang inklusif, serta membantu mengenalkannya kepada rekan tim lain', score: 5 },
-      { text: 'Menawarinya bergabung di meja makan siang agar ia merasa diterima di lingkungan baru', score: 4 },
-      { text: 'Tersenyum ramah setiap berpapasan di koridor kantor', score: 3 },
-      { text: 'Menunggunya berinisiatif menyapa terlebih dahulu karena ia adalah pegawai baru', score: 2 },
-      { text: 'Tetap melontarkan candaan yang menyinggung logat daerahnya agar suasana cair', score: 1 }
+      { text: 'Menyapa hangat, mengajaknya berbincang dengan topik netral, dan mengenalkannya kepada rekan tim lain', score: 5 },
+      { text: 'Mengajaknya duduk semeja saat makan siang agar ia merasa diterima dalam pergaulan kantor', score: 4 },
+      { text: 'Mengajak rekan lain menjaga topik obrolan yang lebih umum dan mudah diikuti oleh pegawai baru', score: 3 },
+      { text: 'Tersenyum ramah dan menanyakan kabar adaptasinya di kota baru setiap kali berpapasan', score: 2 },
+      { text: 'Membantunya memahami kebiasaan kerja di kantor melalui obrolan santai berdua di waktu senggang', score: 1 }
     ],
-    explanation: 'Empati dan sikap merangkul menciptakan lingkungan kerja yang aman, harmonis, dan bebas perundungan berbasis latar belakang.'
+    explanation: 'Merangkul dengan topik inklusif dan mengenalkannya ke tim (skor 5) langsung mengatasi kecanggungan sosial pegawai baru.'
   },
   {
     id: 'tkp-sb-17',
@@ -1180,13 +1180,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Dalam menjalankan program penyuluhan kesehatan di desa adat, masyarakat awalnya enggan menerima petugas karena khawatir program tersebut bertentangan dengan tradisi setempat. Pendekatan terbaik Anda adalah...',
     options: [
-      { text: 'Berdialog santun dengan tokoh adat dan warga untuk menjelaskan manfaat program secara selaras dengan kearifan lokal tanpa merendahkan tradisi mereka', score: 5 },
-      { text: 'Menggandeng kader warga setempat yang dipercaya masyarakat untuk mendampingi penyuluhan', score: 4 },
-      { text: 'Membagikan brosur program terlebih dahulu di balai desa sebelum memulai sosialisasi', score: 3 },
-      { text: 'Menegaskan bahwa program pemerintah wajib diikuti seluruh desa sesuai peraturan resmi', score: 2 },
-      { text: 'Membatalkan penyuluhan di desa tersebut dan mengalihkannya ke wilayah perkotaan', score: 1 }
+      { text: 'Berdialog santun dengan tokoh adat dan warga untuk menjelaskan manfaat program selaras dengan kearifan lokal', score: 5 },
+      { text: 'Menggandeng kader kesehatan atau warga lokal yang dipercaya masyarakat untuk mendampingi penyuluhan', score: 4 },
+      { text: 'Mengadakan pertemuan perkenalan di balai desa agar warga dapat menyampaikan kekhawatirannya secara terbuka', score: 3 },
+      { text: 'Menyiapkan materi penyuluhan visual berbahasa daerah supaya lebih akrab dan tidak terkesan memaksa', score: 2 },
+      { text: 'Menyampaikan jaminan tertulis bahwa pelaksanaan program tetap menghormati tata cara adat setempat', score: 1 }
     ],
-    explanation: 'Komunikasi lintas budaya yang persuasif melalui tokoh masyarakat menjembatani program publik dengan nilai adat setempat.'
+    explanation: 'Dialog santun dengan tokoh adat dan penyelarasan manfaat dengan nilai lokal (skor 5) membangun kepercayaan warga secara tulus.'
   },
   {
     id: 'tkp-sb-18',
@@ -1194,13 +1194,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Seorang rekan kerja sering berbicara menggunakan bahasa daerahnya di tengah diskusi kelompok kerja yang berisi pegawai dari berbagai suku, sehingga sebagian anggota tidak mengerti maksudnya. Sikap Anda adalah...',
     options: [
-      { text: 'Mengingatkan dengan ramah agar menggunakan bahasa Indonesia saat rapat tim berlangsung supaya seluruh anggota memahami pembicaraan secara setara', score: 5 },
-      { text: 'Meminta rekan tersebut menerjemahkan poin pentingnya ke dalam bahasa Indonesia setelah selesai berbicara', score: 4 },
-      { text: 'Berusaha menebak konteks pembicaraan dari ekspresi dan catatan rapat yang ada', score: 3 },
-      { text: 'Memilih diam agar tidak dianggap menyinggung kebiasaan berbahasa rekan tersebut', score: 2 },
-      { text: 'Membalas menggunakan bahasa daerah Anda sendiri sebagai bentuk protes', score: 1 }
+      { text: 'Mengingatkan dengan ramah agar menggunakan bahasa Indonesia saat diskusi tim supaya seluruh anggota paham', score: 5 },
+      { text: 'Meminta rekan tersebut merangkum poinnya dalam bahasa Indonesia agar anggota lain bisa menanggapi', score: 4 },
+      { text: 'Menyampaikan usulan penggunaan bahasa Indonesia sebagai kesepakatan bersama di awal setiap rapat tim', score: 3 },
+      { text: 'Menanyakan arti istilah daerah yang baru diucapkannya dengan nada santai agar ia sadar sendiri', score: 2 },
+      { text: 'Mengajak berdiskusi pribadi setelah rapat agar lebih memperhatikan kenyamanan komunikasi lintas suku', score: 1 }
     ],
-    explanation: 'Penggunaan bahasa Indonesia sebagai bahasa persatuan dalam forum resmi menjamin keterbukaan dan mencegah kesalahpahaman antarsuku.'
+    explanation: 'Mengingatkan secara ramah di forum untuk memakai bahasa Indonesia (skor 5) menjaga keterbukaan dan kesetaraan komunikasi tim.'
   },
   {
     id: 'tkp-sb-19',
@@ -1208,13 +1208,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Tim Anda terdiri atas pegawai dari berbagai generasi dengan kebiasaan kerja berbeda; generasi senior terbiasa diskusi tatap muka rinci, sementara pegawai muda lebih suka koordinasi ringkas lewat aplikasi pesan. Peran Anda untuk menjaga keharmonisan tim adalah...',
     options: [
-      { text: 'Menjembatani komunikasi dengan menyepakati pertemuan tatap muka berkala untuk hal strategis dan ringkasan tertulis singkat di grup kerja untuk tindak lanjut harian', score: 5 },
-      { text: 'Menjelaskan kepada masing-masing pihak kelebihan gaya komunikasi rekan lintas generasi', score: 4 },
-      { text: 'Menyesuaikan diri secara terpisah saat berbicara dengan pegawai senior maupun junior', score: 3 },
-      { text: 'Meminta pimpinan mewajibkan satu cara komunikasi saja tanpa kompromi', score: 2 },
-      { text: 'Mengelompokkan tugas berdasarkan usia pegawai agar tidak perlu sering berkoordinasi', score: 1 }
+      { text: 'Menjembatani dengan pertemuan tatap muka berkala untuk hal strategis dan ringkasan tertulis untuk koordinasi harian', score: 5 },
+      { text: 'Menjelaskan keunggulan masing-masing gaya komunikasi agar senior dan junior saling menghargai kebiasaan kerja', score: 4 },
+      { text: 'Membantu meneruskan catatan rapat tatap muka ke grup pesan tim sehingga tidak ada informasi yang terlewat', score: 3 },
+      { text: 'Menyesuaikan cara komunikasi Anda secara fleksibel mengikuti preferensi lawan bicara di tim', score: 2 },
+      { text: 'Mengusulkan kesepakatan jam respons pesan resmi dan jadwal diskusi rutin di ruang kerja', score: 1 }
     ],
-    explanation: 'Kemampuan mengelola keberagaman gaya kerja lintas generasi memperkuat kohesi dan kinerja organisasi.'
+    explanation: 'Menggabungkan kekuatan kedua gaya komunikasi dalam sistem kerja yang disepakati (skor 5) menjaga harmoni sekaligus produktivitas.'
   },
   {
     id: 'tkp-sb-20',
@@ -1222,13 +1222,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Saat mengunjungi kantor mitra di wilayah yang memiliki adat penyambutan tamu khas, Anda disuguhi hidangan tradisional yang belum pernah Anda coba sebelumnya. Sikap sopan santun Anda adalah...',
     options: [
-      { text: 'Menerima dengan senyum, mengucapkan terima kasih, dan mencicipi hidangan tersebut secukupnya sebagai bentuk penghormatan terhadap tuan rumah', score: 5 },
-      { text: 'Menghormati suguhan tuan rumah sambil menanyakan bahan pembuatannya secara sopan bila memiliki alergi tertentu', score: 4 },
-      { text: 'Mengambil sedikit lalu menyisihkannya dengan hati-hati tanpa berkomentar negatif', score: 3 },
-      { text: 'Langsung menolak suguhan karena tidak terbiasa dengan aroma makanan daerah tersebut', score: 2 },
-      { text: 'Mengomentari rasa makanan tersebut secara terbuka sebagai hidangan yang aneh', score: 1 }
+      { text: 'Menerima dengan senyum, berterima kasih, dan mencicipinya secukupnya sebagai bentuk penghormatan tuan rumah', score: 5 },
+      { text: 'Menghargai suguhan tuan rumah sambil menanyakan bahan pembuatannya secara sopan bila memiliki pantangan', score: 4 },
+      { text: 'Mengambil porsi kecil dan memuji penyajiannya dengan ramah sebagai wujud apresiasi budaya', score: 3 },
+      { text: 'Menyampaikan terima kasih dengan tulus dan menikmati hidangan pendamping lainnya bila kurang cocok', score: 2 },
+      { text: 'Menanyakan kisah tradisi di balik hidangan tersebut untuk menunjukkan ketertarikan pada budaya tuan rumah', score: 1 }
     ],
-    explanation: 'Penghargaan tulus terhadap tata krama dan warisan kuliner setempat mencerminkan kecerdasan sosial budaya.'
+    explanation: 'Menerima dengan hangat dan mencicipi secukupnya (skor 5) adalah bentuk penghormatan tertinggi atas jamuan adat tuan rumah.'
   },
   {
     id: 'tkp-sb-21',
@@ -1236,13 +1236,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Dalam proyek pengabdian masyarakat, warga desa meminta agar waktu sosialisasi tidak dilakukan saat jam panen pagi maupun waktu ibadah sore. Keputusan terbaik Anda adalah...',
     options: [
-      { text: 'Menyepakati jadwal sosialisasi pada waktu luang warga setelah aktivitas panen dan di luar jam ibadah agar partisipasi masyarakat maksimal', score: 5 },
-      { text: 'Membagi sosialisasi menjadi dua sesi singkat agar warga dapat memilih waktu yang cocok', score: 4 },
-      { text: 'Mengikuti jadwal standar kunjungan dinas pada jam kerja kantor meski warga yang hadir sedikit', score: 3 },
-      { text: 'Hanya menemui perangkat desa tanpa melibatkan warga secara langsung', score: 2 },
-      { text: 'Menunda kegiatan hingga musim panen berakhir beberapa bulan kemudian', score: 1 }
+      { text: 'Menyepakati jadwal sosialisasi pada waktu luang warga di luar jam panen dan ibadah agar partisipasi optimal', score: 5 },
+      { text: 'Membagi sosialisasi menjadi dua sesi singkat pada waktu luang berbeda supaya warga bebas memilih', score: 4 },
+      { text: 'Menyampaikan materi inti secara ringkas lewat pertemuan malam atau akhir pekan bersama perangkat desa', score: 3 },
+      { text: 'Mengombinasikan sosialisasi langsung di waktu senggang dengan penyebaran informasi lewat pengeras suara balai', score: 2 },
+      { text: 'Mengikuti usulan jadwal dari tokoh masyarakat desa meskipun di luar jam kerja standar kantor', score: 1 }
     ],
-    explanation: 'Menghargai ritme sosial-ekonomi dan ibadah masyarakat meningkatkan kepercayaan serta efektivitas program.'
+    explanation: 'Menyelaraskan jadwal dengan ritme kerja dan ibadah warga (skor 5) menghormati masyarakat sekaligus memaksimalkan kehadiran.'
   },
   {
     id: 'tkp-sb-22',
@@ -1250,13 +1250,13 @@ export const TKP_BANK = [
     subtopic: 'Sosial Budaya',
     prompt: 'Sebuah konflik kecil terjadi antarwarga di sekitar kantor terkait batas parkir kendaraan saat ada acara adat kampung. Sebagai pegawai yang ikut mengelola keamanan lingkungan kantor, tindakan Anda adalah...',
     options: [
-      { text: 'Bermusyawarah secara tenang bersama pengurus kampung untuk menyepakati zona parkir sementara dan jalur akses darurat agar acara berjalan lancar', score: 5 },
-      { text: 'Menginstruksikan petugas keamanan mengatur lalu lintas depan gerbang selama acara berlangsung', score: 4 },
-      { text: 'Memasang papan penanda batas area parkir khusus kantor di depan halaman', score: 3 },
-      { text: 'Melarang seluruh kendaraan tamu acara adat berhenti di sepanjang jalan depan kantor', score: 2 },
-      { text: 'Membiarkan adu mulut antarwarga hingga selesai sendiri tanpa mediasi', score: 1 }
+      { text: 'Bermusyawarah tenang dengan pengurus kampung untuk menyepakati zona parkir sementara dan jalur akses darurat', score: 5 },
+      { text: 'Menginstruksikan petugas keamanan kantor berkoordinasi dengan panitia adat mengatur arus parkir di gerbang', score: 4 },
+      { text: 'Memasang penanda batas area parkir yang jelas serta membuka sebagian halaman bila tidak mengganggu dinas', score: 3 },
+      { text: 'Menenangkan kedua pihak terlebih dahulu sebelum mengajak perwakilan warga berdiskusi di pos keamanan', score: 2 },
+      { text: 'Menyampaikan imbauan santun kepada tamu acara mengenai area parkir alternatif terdekat di sekitar jalan', score: 1 }
     ],
-    explanation: 'Pendekatan dialogis dan solusi berbagi ruang menjaga hubungan harmonis instansi dengan masyarakat sekitar.'
+    explanation: 'Musyawarah langsung dengan pengurus kampung untuk solusi zona parkir dan jalur darurat (skor 5) meredam konflik sekaligus menjaga hubungan baik.'
   },
 
   // ===================== 3B. PROFESIONALISME TAMBAHAN (11 Soal) =====================
@@ -1266,13 +1266,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Saat Anda hampir menyelesaikan laporan bulanan sesuai jadwal, atasan meminta perubahan format tabel mengikuti pedoman baru kementerian yang harus dikirim sore itu juga. Sikap profesional Anda adalah...',
     options: [
-      { text: 'Segera mempelajari pedoman format baru tersebut, memprioritaskan penyesuaian data inti secara cermat, dan mengirimkannya tepat waktu', score: 5 },
-      { text: 'Menyesuaikan bagian utama laporan sesuai format baru sambil mengonfirmasi kepada atasan bagian mana yang paling mendesak', score: 4 },
-      { text: 'Meminta perpanjangan waktu hingga keesokan pagi agar tidak terburu-buru mengubah tabel', score: 3 },
-      { text: 'Mengirimkan format lama terlebih dahulu dengan alasan perubahan diminta mendadak', score: 2 },
-      { text: 'Mengeluh di grup tim bahwa perubahan aturan di akhir waktu sangat merepotkan', score: 1 }
+      { text: 'Segera mempelajari pedoman baru, memprioritaskan penyesuaian data inti secara cermat, dan mengirim tepat waktu', score: 5 },
+      { text: 'Menyesuaikan bagian utama laporan sambil mengonfirmasi kepada atasan tabel mana yang paling mendesak', score: 4 },
+      { text: 'Meminta bantuan rekan tim membagi penyesuaian format per bab agar seluruh tabel selesai sebelum sore', score: 3 },
+      { text: 'Mengirimkan data inti terlebih dahulu sesuai format baru dan menyusulkan lampiran pelengkap keesokan pagi', score: 2 },
+      { text: 'Menanyakan kepada atasan kemungkinan perpanjangan tenggat hingga besok agar hasil penyesuaian lebih rapi', score: 1 }
     ],
-    explanation: 'Profesionalisme menuntut kelincahan beradaptasi dengan perubahan standar tanpa mengorbankan ketelitian dan tenggat.'
+    explanation: 'Sigap beradaptasi dengan pedoman baru secara mandiri dan tetap menepati tenggat (skor 5) menunjukkan ketangkasan profesional.'
   },
   {
     id: 'tkp-pro-13',
@@ -1280,13 +1280,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Anda menemukan kekeliruan perhitungan angka pada draf kontrak yang disusun oleh atasan langsung dan akan ditandatangani esok pagi. Langkah yang paling tepat Anda ambil adalah...',
     options: [
-      { text: 'Menghubungi atasan secara santun disertai data pembanding dan hitungan koreksi yang jelas agar dapat diperbaiki sebelum ditandatangani', score: 5 },
-      { text: 'Mengirimkan catatan revisi singkat melalui pesan resmi kantor agar atasan memeriksanya kembali', score: 4 },
-      { text: 'Membahas temuan angka tersebut bersama rekan staf lain terlebih dahulu untuk meminta pendapat', score: 3 },
-      { text: 'Tidak berani menegur atasan dan membiarkan dokumen tersebut apa adanya', score: 2 },
-      { text: 'Menyalahkan bagian keuangan secara sepihak saat kontrak bermasalah di kemudian hari', score: 1 }
+      { text: 'Menghubungi atasan secara santun disertai data pembanding dan hitungan koreksi agar diperbaiki sebelum teken', score: 5 },
+      { text: 'Mengirimkan catatan revisi singkat melalui pesan resmi kantor agar atasan segera memeriksanya kembali', score: 4 },
+      { text: 'Memverifikasi ulang angka tersebut bersama bagian keuangan terlebih dahulu sebelum menghadap atasan', score: 3 },
+      { text: 'Menandai bagian yang keliru di salinan draf dan meletakkannya di meja atasan dengan catatan sopan', score: 2 },
+      { text: 'Menanyakan secara halus pada rapat pagi sebelum penandatanganan apakah angka tersebut perlu dicek ulang', score: 1 }
     ],
-    explanation: 'Menyampaikan koreksi berbasis data secara etis kepada pimpinan melindungi organisasi dari risiko hukum dan finansial.'
+    explanation: 'Menyampaikan koreksi berbasis data secara langsung dan santun sebelum penandatanganan (skor 5) melindungi organisasi dari risiko.'
   },
   {
     id: 'tkp-pro-14',
@@ -1294,13 +1294,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Dalam satu minggu ini Anda menerima tiga tugas penting dengan tenggat waktu hampir bersamaan dari unit kerja Anda. Cara pengelolaan kerja paling profesional adalah...',
     options: [
-      { text: 'Membuat daftar prioritas berdasarkan urgensi dan tenggat, menyusun jadwal penyelesaian bertahap, serta berkomunikasi dengan atasan bila perlu penyesuaian beban', score: 5 },
-      { text: 'Mengerjakan tugas dengan tenggat paling dekat terlebih dahulu hingga selesai satu per satu', score: 4 },
-      { text: 'Mengerjakan ketiga tugas secara bergantian sedikit demi sedikit tanpa jadwal terstruktur', score: 3 },
-      { text: 'Meminta rekan lain mengerjakan dua tugas sementara Anda hanya memegang satu tugas', score: 2 },
-      { text: 'Menunda pengerjaan karena merasa beban kerja tidak seimbang', score: 1 }
+      { text: 'Menyusun skala prioritas dan jadwal bertahap serta berkomunikasi dengan atasan bila perlu penyesuaian beban', score: 5 },
+      { text: 'Mengerjakan tugas dengan tenggat paling dekat terlebih dahulu hingga tuntas satu per satu', score: 4 },
+      { text: 'Memetakan bagian pekerjaan yang serupa dari ketiga tugas agar dapat diproses paralel lebih cepat', score: 3 },
+      { text: 'Menambah fokus lembur terukur di kantor supaya seluruh target minggu tersebut rampung sesuai jadwal', score: 2 },
+      { text: 'Meminta arahan atasan sejak awal mengenai urutan prioritas dari ketiga tugas yang diberikan', score: 1 }
     ],
-    explanation: 'Perencanaan prioritas dan komunikasi transparan menjaga mutu seluruh pekerjaan di bawah tekanan waktu.'
+    explanation: 'Perencanaan prioritas terstruktur disertai komunikasi proaktif (skor 5) menjaga kualitas seluruh pekerjaan di bawah tekanan waktu.'
   },
   {
     id: 'tkp-pro-15',
@@ -1308,13 +1308,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Setelah menerima kritik konstruktif atas presentasi laporan Anda yang dinilai kurang menampilkan data visual, respons terbaik Anda untuk tugas berikutnya adalah...',
     options: [
-      { text: 'Menerima masukan dengan terbuka, mempelajari teknik penyajian grafik yang komunikatif, lalu menyempurnakan materi presentasi berikutnya', score: 5 },
-      { text: 'Mengucapkan terima kasih atas masukan tersebut dan menambahkan beberapa tabel angka di slide', score: 4 },
-      { text: 'Menjelaskan panjang lebar kendala waktu pembuatan slide agar audiens memaklumi kekurangan', score: 3 },
-      { text: 'Merasa kecewa dan enggan tampil mempresentasikan laporan tim lagi', score: 2 },
-      { text: 'Mengabaikan kritik karena merasa isi laporan tertulis sudah cukup lengkap', score: 1 }
+      { text: 'Menerima masukan terbuka, mempelajari teknik visualisasi data, dan menyempurnakan presentasi berikutnya', score: 5 },
+      { text: 'Berterima kasih atas masukan dan langsung menambahkan grafik serta tabel ringkas pada slide laporan', score: 4 },
+      { text: 'Meminta rekan yang mahir desain presentasi meninjau tata letak grafik sebelum sesi paparan berikutnya', score: 3 },
+      { text: 'Menyediakan lampiran infografis cetak terpisah bagi peserta rapat agar data angka lebih mudah dibaca', score: 2 },
+      { text: 'Mencatat poin kritik tersebut sebagai bahan evaluasi pribadi untuk perbaikan penyajian laporan tahunan', score: 1 }
     ],
-    explanation: 'Keterbukaan terhadap umpan balik merupakan pendorong peningkatan kualitas kinerja berkelanjutan.'
+    explanation: 'Keterbukaan disertai upaya aktif meningkatkan kemampuan visualisasi data (skor 5) mendorong perbaikan kinerja berkelanjutan.'
   },
   {
     id: 'tkp-pro-16',
@@ -1322,13 +1322,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Ketika melakukan perjalanan dinas dan menginap di hotel dengan pembiayaan negara, Anda melihat fasilitas restoran menyediakan layanan tambahan berbayar di luar komponen biaya perjalanan dinas resmi. Sikap Anda adalah...',
     options: [
-      { text: 'Memastikan seluruh pengeluaran pribadi di luar ketentuan biaya perjalanan dinas dibayar menggunakan dana pribadi secara terpisah', score: 5 },
-      { text: 'Memeriksa rincian bukti pembayaran dengan bendahara agar tidak terjadi pencampuran tagihan', score: 4 },
-      { text: 'Menghindari semua fasilitas hotel di luar kamar standar agar kuitansi tetap rapi', score: 3 },
-      { text: 'Memasukkan sebagian biaya tambahan pribadi ke tagihan kamar asalkan tidak melebihi pagu', score: 2 },
-      { text: 'Menganggap seluruh pengeluaran selama berada di luar kota otomatis ditanggung kantor', score: 1 }
+      { text: 'Memastikan seluruh pengeluaran pribadi di luar ketentuan dibayar terpisah menggunakan dana pribadi', score: 5 },
+      { text: 'Memeriksa rincian kuitansi bersama petugas hotel dan bendahara agar tidak terjadi pencampuran tagihan', score: 4 },
+      { text: 'Memilih hanya menggunakan fasilitas yang tercantum dalam surat tugas agar pertanggungjawaban rapi', score: 3 },
+      { text: 'Meminta resepsionis menerbitkan dua faktur berbeda sejak awal check-in untuk dinas dan pribadi', score: 2 },
+      { text: 'Berkonsultasi dengan bagian keuangan kantor mengenai batasan komponen penginapan yang dapat diklaim', score: 1 }
     ],
-    explanation: 'Akuntabilitas anggaran dan disiplin memisahkan biaya dinas dengan keperluan pribadi adalah standar profesional ASN.'
+    explanation: 'Disiplin langsung memisahkan pengeluaran pribadi dengan dana pribadi (skor 5) menjaga akuntabilitas anggaran negara.'
   },
   {
     id: 'tkp-pro-17',
@@ -1336,13 +1336,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Sebagai anggota tim seleksi penerimaan pegawai kontrak, Anda mengetahui bahwa daftar nilai sementara peserta belum boleh dipublikasikan sebelum rapat penetapan resmi, namun seorang teman meminta bocoran hasilnya. Tindakan Anda adalah...',
     options: [
-      { text: 'Menolak permintaan tersebut dengan tegas namun sopan sambil menjaga kerahasiaan data seleksi hingga pengumuman resmi diterbitkan', score: 5 },
-      { text: 'Menyarankan teman tersebut menunggu pengumuman resmi di laman instansi sesuai jadwal', score: 4 },
-      { text: 'Mengalihkan pembicaraan dan memblokir pesan teman bila terus mendesak', score: 3 },
-      { text: 'Memberikan gambaran umum peringkat peserta tanpa menyebutkan angka pastinya', score: 2 },
-      { text: 'Membocorkan hasil sementara dengan syarat tidak disebarkan ke pihak lain', score: 1 }
+      { text: 'Menolak santun namun tegas serta menjaga kerahasiaan data seleksi hingga pengumuman resmi diterbitkan', score: 5 },
+      { text: 'Menyarankan teman tersebut memantau kanal pengumuman resmi instansi sesuai jadwal yang ditetapkan', score: 4 },
+      { text: 'Menjelaskan bahwa seluruh panitia terikat pakta integritas untuk tidak membahas hasil sebelum penetapan', score: 3 },
+      { text: 'Mengalihkan pembicaraan ke hal lain dengan sopan tanpa menyinggung materi seleksi sama sekali', score: 2 },
+      { text: 'Meminta teman tersebut menghubungi pusat informasi resmi panitia jika membutuhkan informasi jadwal rilis', score: 1 }
     ],
-    explanation: 'Menjaga kerahasiaan informasi jabatan melindungi objektivitas dan kredibilitas proses seleksi.'
+    explanation: 'Menolak langsung secara santun dan menjaga integritas data hingga pengumuman resmi (skor 5) melindungi kredibilitas seleksi.'
   },
   {
     id: 'tkp-pro-18',
@@ -1350,13 +1350,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Anda ditugaskan mengoperasikan prosedur analisis data baru yang belum pernah Anda tangani sebelumnya. Langkah pertama yang mencerminkan sikap profesional adalah...',
     options: [
-      { text: 'Mempelajari panduan teknis secara mandiri, berlatih pada data uji, serta bertanya secara spesifik kepada mentor atau rekan berpengalaman bila menemui kendala', score: 5 },
-      { text: 'Meminta bimbingan langsung dari rekan yang sudah menguasai prosedur tersebut sebelum memulai', score: 4 },
-      { text: 'Mencoba langsung pada data asli dengan mengandalkan pengalaman tugas sebelumnya', score: 3 },
-      { text: 'Mengusulkan kepada atasan agar tugas diberikan kepada pegawai lain yang lebih senior', score: 2 },
-      { text: 'Menunggu jadwal pelatihan formal dari kementerian baru kemudian memulai pekerjaan', score: 1 }
+      { text: 'Mempelajari panduan teknis mandiri, berlatih pada data uji, lalu berkonsultasi spesifik bila ada kendala', score: 5 },
+      { text: 'Meminta bimbingan langsung dari rekan yang sudah menguasai prosedur tersebut sebelum mengolah data asli', score: 4 },
+      { text: 'Mengikuti modul tutorial resmi yang disediakan instansi secara bertahap sambil mencatat poin penting', score: 3 },
+      { text: 'Meminta izin pimpinan untuk meninjau hasil olahan awal secara berkala pada minggu pertama penugasan', score: 2 },
+      { text: 'Mengajak rekan satu tim belajar bersama agar saling mengecek akurasi penggunaan prosedur baru', score: 1 }
     ],
-    explanation: 'Kemauan belajar mandiri yang disertai konsultasi terarah mempercepat penguasaan kompetensi baru.'
+    explanation: 'Belajar mandiri lewat panduan dan data uji disertai konsultasi terarah (skor 5) mempercepat penguasaan kompetensi.'
   },
   {
     id: 'tkp-pro-19',
@@ -1364,13 +1364,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Saat sedang cuti tahunan di luar kota, rekan pengganti sementara menghubungi Anda karena tidak menemukan lokasi arsip perjanjian penting yang hanya sempat Anda simpan sebelum berangkat. Sikap Anda adalah...',
     options: [
-      { text: 'Membantu menjelaskan lokasi penyimpanan berkas atau panduan aksesnya melalui pesan/telepon singkat agar pelayanan unit tidak terhambat', score: 5 },
-      { text: 'Mengirimkan foto catatan serah terima arsip yang tersimpan di ponsel Anda', score: 4 },
-      { text: 'Meminta rekan tersebut menanyakan kepada kepala subbagian karena berkas sudah diserahkan', score: 3 },
-      { text: 'Membalas pesan keesokan harinya setelah Anda selesai beraktivitas di luar kota', score: 2 },
-      { text: 'Menolak menjawab panggilan dengan alasan sedang menjalani hak cuti resmi', score: 1 }
+      { text: 'Segera menjelaskan lokasi berkas atau panduan aksesnya via pesan/telepon agar tugas unit tidak terhambat', score: 5 },
+      { text: 'Mengirimkan foto catatan serah terima arsip atau denah lemari penyimpanan yang ada di ponsel Anda', score: 4 },
+      { text: 'Menghubungi petugas kearsipan unit untuk ikut membantu rekan pengganti menemukan berkas dimaksud', score: 3 },
+      { text: 'Menjelaskan gambaran awal lokasinya lalu menjanjikan pengecekan ulang di malam hari bila belum ketemu', score: 2 },
+      { text: 'Menyarankan rekan tersebut berkoordinasi dengan kepala subbagian sambil menunggu Anda memeriksa catatan', score: 1 }
     ],
-    explanation: 'Komitmen terhadap kelancaran tugas unit mendorong tanggung jawab serah terima pekerjaan yang tuntas.'
+    explanation: 'Respons cepat membantu kelancaran unit meski sedang cuti (skor 5) menunjukkan tanggung jawab tuntas atas amanah pekerjaan.'
   },
   {
     id: 'tkp-pro-20',
@@ -1378,13 +1378,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Meskipun pekerjaan rutin harian Anda telah selesai dua jam lebih awal dari jam pulang kantor, masih terdapat daftar arsip digital bulan lalu yang belum diindeks rapi. Pilihan tindakan Anda adalah...',
     options: [
-      { text: 'Memanfaatkan waktu kerja tersisa untuk merapikan indeks arsip digital tersebut agar pencarian dokumen tim ke depan lebih cepat', score: 5 },
-      { text: 'Menawarkan bantuan kepada rekan satu ruangan yang masih memiliki tumpukan pekerjaan mendesak', score: 4 },
-      { text: 'Membaca ulang peraturan terbaru terkait bidang tugas Anda di meja kerja', score: 3 },
-      { text: 'Bersantai membuka media sosial hingga jam presensi pulang tiba', score: 2 },
-      { text: 'Mengemas barang lebih awal dan menunggu di lobi kantor sambil mengobrol', score: 1 }
+      { text: 'Memanfaatkan waktu tersisa untuk merapikan indeks arsip digital agar pencarian dokumen tim lebih cepat', score: 5 },
+      { text: 'Menawarkan bantuan kepada rekan satu ruangan yang masih memiliki pekerjaan mendesak untuk diselesaikan', score: 4 },
+      { text: 'Menyicil pengindeksan arsip bulan lalu sebagian lalu menyiapkan draf agenda kerja untuk hari esok', score: 3 },
+      { text: 'Membaca dan merangkum peraturan terbaru terkait bidang tugas Anda sebagai bahan pengayaan tim', score: 2 },
+      { text: 'Memeriksa ulang kualitas seluruh laporan yang telah Anda kirimkan hari itu sebelum merapikan meja', score: 1 }
     ],
-    explanation: 'Etos kerja produktif memanfaatkan jam kerja secara bermakna untuk mendukung ketertiban dan efektivitas unit.'
+    explanation: 'Mengisi waktu kerja tersisa dengan merapikan arsip yang langsung berguna bagi tim (skor 5) mencerminkan etos kerja produktif.'
   },
   {
     id: 'tkp-pro-21',
@@ -1392,13 +1392,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Rekan kerja di dekat meja Anda sering mengajak mengobrol topik di luar pekerjaan saat Anda sedang fokus mengaudit angka laporan keuangan yang sensitif. Cara terbaik menyikapinya adalah...',
     options: [
-      { text: 'Menyampaikan dengan ramah bahwa Anda sedang menyelesaikan audit angka yang butuh konsentrasi penuh dan mengajak mengobrol saat jam istirahat', score: 5 },
-      { text: 'Mengangguk sopan lalu kembali menatap layar kerja agar rekan memahami Anda sedang sibuk', score: 4 },
-      { text: 'Memakai pelindung telinga tanpa berbicara apa pun agar tidak terdengar', score: 3 },
-      { text: 'Melayani obrolan sambil tetap mengetik angka laporan secara perlahan', score: 2 },
-      { text: 'Menegur rekan tersebut dengan nada kesal karena mengganggu konsentrasi kerja Anda', score: 1 }
+      { text: 'Menyampaikan ramah bahwa Anda sedang mengaudit angka yang butuh fokus penuh dan mengajak mengobrol saat jeda', score: 5 },
+      { text: 'Mengangguk sopan dan memberi isyarat singkat bahwa Anda akan menghampirinya setelah audit selesai', score: 4 },
+      { text: 'Mengajak rekan tersebut berdiskusi santai saat jam makan siang agar konsentrasi kerja tetap terjaga', score: 3 },
+      { text: 'Memakai pelindung telinga sambil memberi senyum singkat supaya rekan memahami Anda sedang fokus', score: 2 },
+      { text: 'Menanggapi seperlunya dengan singkat agar obrolan berhenti alami tanpa menyinggung perasaannya', score: 1 }
     ],
-    explanation: 'Komunikasi asertif yang santun menjaga akurasi pekerjaan sekaligus memelihara hubungan kerja.'
+    explanation: 'Komunikasi asertif yang ramah dan menawarkan waktu pengganti saat jeda (skor 5) menjaga akurasi audit sekaligus keakraban.'
   },
   {
     id: 'tkp-pro-22',
@@ -1406,13 +1406,13 @@ export const TKP_BANK = [
     subtopic: 'Profesionalisme',
     prompt: 'Menjelang evaluasi kinerja triwulanan, Anda menyadari satu indikator target pribadi Anda masih berada pada capaian 70%. Sikap yang mencerminkan tanggung jawab profesional adalah...',
     options: [
-      { text: 'Menganalisis penyebab keterlambatan, menyusun rencana percepatan kerja terukur untuk menutup selisih 30%, dan melaporkannya secara jujur', score: 5 },
-      { text: 'Menambah jam fokus kerja di kantor agar capaian indikator segera meningkat sebelum evaluasi', score: 4 },
-      { text: 'Membuat catatan kendala eksternal sebagai lampiran laporan evaluasi triwulanan', score: 3 },
-      { text: 'Berharap indikator lain yang sudah tinggi dapat menutupi kekurangan tersebut tanpa perbaikan', score: 2 },
-      { text: 'Memodifikasi data laporan sementara agar capaian tampak mencapai 100%', score: 1 }
+      { text: 'Menganalisis penyebab keterlambatan, menyusun rencana percepatan terukur, dan melaporkannya jujur', score: 5 },
+      { text: 'Menambah fokus penyelesaian tugas tersisa sebelum evaluasi agar selisih capaian dapat diperkecil', score: 4 },
+      { text: 'Berdiskusi dengan atasan mengenai kendala teknis yang dihadapi serta meminta arahan prioritas percepatan', score: 3 },
+      { text: 'Melaporkan capaian apa adanya disertai catatan faktor eksternal yang memengaruhi progres pekerjaan', score: 2 },
+      { text: 'Mengevaluasi alur kerja pribadi agar kesalahan estimasi waktu serupa tidak terulang pada triwulan depan', score: 1 }
     ],
-    explanation: 'Integritas capaian kerja menuntut evaluasi jujur disertai rencana perbaikan nyata, bukan manipulasi laporan.'
+    explanation: 'Analisis akar masalah, rencana percepatan konkret, dan pelaporan jujur (skor 5) adalah wujud akuntabilitas kinerja tertinggi.'
   },
 
   // ===================== 4B. JEJARING KERJA TAMBAHAN (11 Soal) =====================
@@ -1422,13 +1422,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Anda ditunjuk mewakili instansi dalam forum koordinasi lintas kementerian untuk menyusun draf standar data bersama. Sebagian perwakilan mengusulkan metode yang berbeda dengan sistem instansi Anda. Sikap kolaboratif Anda adalah...',
     options: [
-      { text: 'Mendengarkan argumen teknis tiap perwakilan secara objektif, memaparkan keunggulan serta batasan sistem Anda, lalu mencari titik temu standar yang interoperabel bagi semua pihak', score: 5 },
-      { text: 'Mencatat usulan teknis dari berbagai pihak untuk dikonsultasikan kembali dengan pimpinan instansi', score: 4 },
-      { text: 'Mengikuti suara mayoritas peserta rapat tanpa menyampaikan kondisi sistem instansi Anda', score: 3 },
-      { text: 'Bersikeras bahwa format instansi Anda adalah satu-satunya yang harus dipakai secara nasional', score: 2 },
-      { text: 'Menarik diri dari tim perumus karena perbedaan teknis dianggap sulit disatukan', score: 1 }
+      { text: 'Mendengar argumen tiap perwakilan, memaparkan batasan sistem Anda, dan mencari titik temu interoperabel', score: 5 },
+      { text: 'Mencatat seluruh usulan teknis dari berbagai instansi untuk dikonsultasikan dengan pimpinan sebelum disepakati', score: 4 },
+      { text: 'Mengusulkan uji coba terbatas antara dua format data guna melihat kompatibilitas paling praktis di lapangan', score: 3 },
+      { text: 'Memaparkan keunggulan sistem instansi Anda secara rinci agar peserta lain memahami alasan teknisnya', score: 2 },
+      { text: 'Mengikuti kesepakatan mayoritas forum sambil menyiapkan catatan penyesuaian bertahap di instansi sendiri', score: 1 }
     ],
-    explanation: 'Jejaring kerja lintas instansi berhasil bila masing-masing pihak terbuka berdialog mencari solusi yang dapat dijalankan bersama.'
+    explanation: 'Terbuka berdialog mencari standar yang saling terhubung (skor 5) paling efektif menjaga kepentingan bersama lintas kementerian.'
   },
   {
     id: 'tkp-jk-13',
@@ -1436,13 +1436,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Di dalam kelompok proyek baru, terdapat dua anggota yang memiliki riwayat kurang harmonis sehingga diskusi pembagian tugas kerap menemui jalan buntu. Peran konstruktif Anda sebagai anggota tim adalah...',
     options: [
-      { text: 'Menjadi penengah netral dengan mengarahkan fokus diskusi pada sasaran proyek serta merumuskan pembagian peran tertulis yang jelas dan adil bagi keduanya', score: 5 },
+      { text: 'Menjadi penengah netral dengan mengarahkan fokus ke sasaran proyek dan merumuskan pembagian peran yang adil', score: 5 },
       { text: 'Berbicara empat mata dengan masing-masing pihak agar bersedia menurunkan ego demi kelancaran proyek', score: 4 },
-      { text: 'Mengusulkan pembagian tugas yang meminimalkan interaksi langsung antara kedua anggota tersebut', score: 3 },
-      { text: 'Menyerahkan seluruh mediasi kepada ketua tim sementara Anda hanya mengerjakan bagian Anda', score: 2 },
-      { text: 'Memilih berpihak pada anggota yang paling dekat hubungannya dengan Anda', score: 1 }
+      { text: 'Mengusulkan matriks tugas tertulis agar masing-masing bekerja jelas pada porsinya tanpa gesekan', score: 3 },
+      { text: 'Membantu mencairkan suasana rapat dengan merangkum kesamaan pendapat yang sudah ada', score: 2 },
+      { text: 'Meminta ketua tim memimpin langsung sesi pembagian tugas supaya keputusan berjalan objektif', score: 1 }
     ],
-    explanation: 'Kemampuan mengelola dinamika konflik secara adil menjaga produktivitas dan keutuhan tim.'
+    explanation: 'Mediasi netral yang langsung merumuskan pembagian peran tertulis yang adil (skor 5) menyelesaikan kebuntuan diskusi.'
   },
   {
     id: 'tkp-jk-14',
@@ -1450,13 +1450,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Sebuah ide perbaikan alur kerja yang Anda ajukan dalam rapat tim ternyata ditolak sebagian besar anggota karena dinilai belum siap diterapkan tahun ini. Respons terbaik Anda adalah...',
     options: [
-      { text: 'Menghargai keputusan tim, mencatat poin masukan rekan sebagai bahan penyempurnaan gagasan, serta tetap antusias mendukung rencana kerja yang disepakati', score: 5 },
-      { text: 'Meminta waktu singkat di akhir rapat untuk memahami aspek mana dari ide Anda yang paling berat diterapkan', score: 4 },
-      { text: 'Menerima hasil rapat dan menyimpan ide tersebut untuk diajukan tahun depan', score: 3 },
-      { text: 'Mengikuti keputusan rapat secara pasif karena merasa kontribusi Anda tidak dihargai', score: 2 },
-      { text: 'Menunjukkan ketidaksukaan dan menolak membantu pelaksanaan gagasan alternatif yang terpilih', score: 1 }
+      { text: 'Menghargai keputusan tim, mencatat masukan untuk penyempurnaan, dan tetap antusias mendukung rencana bersama', score: 5 },
+      { text: 'Meminta masukan singkat di akhir rapat untuk memahami kendala penerapan ide tersebut di lapangan', score: 4 },
+      { text: 'Menerima hasil musyawarah dengan lapang dada dan menyiapkan ulang proposal untuk periode tahun depan', score: 3 },
+      { text: 'Menanyakan apakah sebagian kecil dari ide Anda dapat diujicobakan tanpa mengganggu program utama', score: 2 },
+      { text: 'Mengikuti rencana kerja yang disepakati tim sesuai pembagian tugas yang telah ditetapkan', score: 1 }
     ],
-    explanation: 'Kedewasaan berkolaborasi terlihat saat tetap berkomitmen penuh pada keputusan kolektif meski usulan pribadi belum diterima.'
+    explanation: 'Menghargai keputusan kolektif, menyerap umpan balik, dan tetap antusias berkontribusi (skor 5) menunjukkan kedewasaan berkolaborasi.'
   },
   {
     id: 'tkp-jk-15',
@@ -1464,13 +1464,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Anda baru saja mengikuti bimbingan teknis metode evaluasi terbaru yang sangat bermanfaat bagi kinerja unit, sementara rekan satu tim Anda belum berkesempatan ikut. Langkah Anda sepulang pelatihan adalah...',
     options: [
-      { text: 'Menyusun ringkasan materi praktis dan mengadakan sesi berbagi pengetahuan singkat bersama rekan tim agar kapasitas seluruh unit meningkat merata', score: 5 },
-      { text: 'Membagikan salinan file modul pelatihan ke grup tim agar dapat dibaca siapa saja yang berminat', score: 4 },
-      { text: 'Menerapkan metode baru tersebut pada pekerjaan pribadi Anda agar hasilnya lebih menonjol', score: 3 },
-      { text: 'Menunggu permintaan dari atasan sebelum menyampaikan materi pelatihan kepada rekan lain', score: 2 },
-      { text: 'Menyimpan catatan pelatihan sebagai keunggulan pribadi menghadapi penilaian kinerja', score: 1 }
+      { text: 'Menyusun ringkasan praktis dan mengadakan sesi berbagi pengetahuan singkat bersama tim agar kapasitas merata', score: 5 },
+      { text: 'Membagikan seluruh materi modul pelatihan di grup tim disertai catatan poin penting yang paling relevan', score: 4 },
+      { text: 'Menawarkan diri mendampingi rekan tim mempraktikkan metode baru tersebut pada proyek berjalan', score: 3 },
+      { text: 'Membuat laporan hasil pelatihan untuk atasan dan meminta izin menjadwalkan sosialisasi internal', score: 2 },
+      { text: 'Menerapkan metode tersebut pada tugas Anda lebih dulu sebagai contoh nyata bagi rekan satu unit', score: 1 }
     ],
-    explanation: 'Budaya berbagi pengetahuan (knowledge sharing) memperkuat kapabilitas kolektif dalam jejaring tim.'
+    explanation: 'Proaktif mengemas ringkasan praktis dan menggelar sesi berbagi bersama tim (skor 5) mempercepat peningkatan kinerja kolektif.'
   },
   {
     id: 'tkp-jk-16',
@@ -1478,13 +1478,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Pihak kampus atau komunitas lokal mengajak unit kerja Anda berkolaborasi menyelenggarakan sosialisasi literasi publik, namun jadwal tim Anda cukup padat. Tindakan Anda adalah...',
     options: [
-      { text: 'Berkoordinasi dengan atasan dan mitra untuk memetakan peran yang realistis, seperti berbagi sesi pembicara atau menyediakan materi edukasi terstruktur', score: 5 },
+      { text: 'Berkoordinasi dengan atasan dan mitra untuk memetakan peran realistis, seperti berbagi sesi atau bahan edukasi', score: 5 },
       { text: 'Mengusulkan penjadwalan ulang kegiatan kolaborasi pada bulan berikutnya yang lebih longgar', score: 4 },
-      { text: 'Menyarankan mitra tersebut menghubungi unit kehumasan pusat secara langsung', score: 3 },
-      { text: 'Menolak tawaran kerja sama sejak awal tanpa meninjau peluang pembagian peran', score: 2 },
-      { text: 'Mengabaikan surat ajakan kolaborasi hingga tanggal acara terlewat', score: 1 }
+      { text: 'Menawarkan dukungan narasumber secara daring agar tidak menyita waktu perjalanan tim di tengah jadwal padat', score: 3 },
+      { text: 'Menghubungkan mitra tersebut dengan unit kehumasan atau subbagian lain yang lebih memungkinkan hadir', score: 2 },
+      { text: 'Menyampaikan apresiasi atas ajakannya sambil meninjau kembali agenda tahunan bila bisa disisipkan', score: 1 }
     ],
-    explanation: 'Membangun kemitraan eksternal secara strategis memperluas dampak program instansi.'
+    explanation: 'Mencari skema pembagian peran yang realistis bersama atasan dan mitra (skor 5) menjaga peluang kolaborasi tetap hidup.'
   },
   {
     id: 'tkp-jk-17',
@@ -1492,13 +1492,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Dalam pengerjaan laporan gabungan antarunit, bagian dari unit lain terlambat dikirim dua hari sebelum batas waktu sehingga berisiko menunda pengumpulan akhir. Langkah terbaik Anda adalah...',
     options: [
-      { text: 'Menghubungi narahubung unit tersebut secara komunikatif untuk menanyakan kendala, menawarkan bantuan penyelarasan format data, dan menyepakati jadwal kirim pasti', score: 5 },
-      { text: 'Mengirimkan pengingat tertulis resmi sambil menyusun kerangka laporan yang belum terisi', score: 4 },
-      { text: 'Menyiapkan seluruh bagian unit Anda lalu menunggu data unit lain masuk', score: 3 },
-      { text: 'Langsung melaporkan keterlambatan unit tersebut kepada pimpinan tinggi tanpa konfirmasi dahulu', score: 2 },
-      { text: 'Mengumpulkan laporan tanpa memasukkan data unit lain dan tanpa memberitahu mereka', score: 1 }
+      { text: 'Menghubungi narahubung unit tersebut untuk menanyakan kendala, menawarkan penyelarasan format, dan sepakati jadwal', score: 5 },
+      { text: 'Mengirimkan pengingat resmi yang santun sembari merapikan kerangka laporan yang sudah tersedia', score: 4 },
+      { text: 'Menyiapkan template tabel siap isi untuk unit terkait agar mereka tinggal memasukkan angka final', score: 3 },
+      { text: 'Mengusulkan rapat koordinasi kilat 15 menit antarnarahubung guna mempercepat sinkronisasi data', score: 2 },
+      { text: 'Melaporkan situasi keterlambatan kepada koordinator gabungan agar diberi arahan langkah percepatan', score: 1 }
     ],
-    explanation: 'Komunikasi kolaboratif yang solutif mencegah saling menyalahkan dan menjaga target bersama tetap tercapai.'
+    explanation: 'Komunikasi langsung yang empatik dan menawarkan bantuan penyelarasan format (skor 5) mempercepat penyelesaian tanpa konflik.'
   },
   {
     id: 'tkp-jk-18',
@@ -1506,13 +1506,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Sebagai ketua panitia kegiatan gabungan yang melibatkan anggota dari berbagai subbagian, cara Anda memastikan seluruh anggota merasa terlibat dan bertanggung jawab adalah...',
     options: [
-      { text: 'Melibatkan seluruh anggota sejak tahap perencanaan, membagi tugas secara proporsional sesuai keahlian, serta memberi ruang evaluasi bersama secara rutin', score: 5 },
-      { text: 'Menyusun pembagian seksi yang rapi lalu memantau perkembangan tiap minggu lewat rapat singkat', score: 4 },
-      { text: 'Memberikan arahan tertulis rinci kepada tiap anggota tanpa banyak rapat koordinasi', score: 3 },
-      { text: 'Menangani sebagian besar pekerjaan inti sendirian bersama dua orang terdekat agar cepat selesai', score: 2 },
-      { text: 'Menunjuk langsung anggota tanpa menjelaskan tujuan dan alur besar kegiatan', score: 1 }
+      { text: 'Melibatkan anggota sejak perencanaan, membagi tugas proporsional sesuai keahlian, dan evaluasi rutin bersama', score: 5 },
+      { text: 'Menyusun pembagian seksi yang rapi lalu memantau perkembangan tiap minggu lewat rapat koordinasi singkat', score: 4 },
+      { text: 'Membuka ruang usulan ide acara dari setiap perwakilan subbagian sebelum menetapkan susunan panitia', score: 3 },
+      { text: 'Memberikan panduan tugas tertulis yang jelas bagi tiap seksi dan menunjuk penanggung jawab masing-masing', score: 2 },
+      { text: 'Mengapresiasi setiap progres anggota di grup koordinasi agar semangat kerja sama panitia tetap terjaga', score: 1 }
     ],
-    explanation: 'Kepemimpinan partisipatif menumbuhkan rasa memiliki dan memperkokoh sinergi lintas subbagian.'
+    explanation: 'Pelibatan sejak tahap perencanaan, pembagian tugas adil, dan evaluasi bersama (skor 5) menumbuhkan rasa memiliki seluruh panitia.'
   },
   {
     id: 'tkp-jk-19',
@@ -1520,13 +1520,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Seorang rekan dari divisi berbeda yang sebelumnya pernah Anda bantu dalam penyusunan data kini menghadapi kesalahan teknis mendesak menjelang audit. Sikap Anda adalah...',
     options: [
-      { text: 'Meluangkan waktu sejenak untuk membantu mendiagnosis letak kesalahan data bersama rekan tersebut tanpa mengabaikan prioritas tugas utama Anda', score: 5 },
-      { text: 'Memberikan panduan tertulis langkah perbaikan yang pernah Anda terapkan sebelumnya', score: 4 },
-      { text: 'Menyarankannya menghubungi tim pengelola aplikasi agar ditangani secara teknis', score: 3 },
-      { text: 'Menolak membantu karena proyek tersebut merupakan tanggung jawab divisinya sendiri', score: 2 },
-      { text: 'Menjadikannya bahan sindiran di grup kerja lintas divisi', score: 1 }
+      { text: 'Meluangkan waktu sejenak membantu mendiagnosis kesalahan data bersama tanpa mengabaikan tugas utama', score: 5 },
+      { text: 'Mengirimkan panduan tertulis langkah perbaikan data yang pernah Anda terapkan sebelumnya dengan jelas', score: 4 },
+      { text: 'Menghubungkan rekan tersebut dengan tim pengelola aplikasi sekaligus menjelaskan konteks kendalanya', score: 3 },
+      { text: 'Menyempatkan berdiskusi singkat saat jam istirahat agar tidak mengganggu tenggat pekerjaan divisi Anda', score: 2 },
+      { text: 'Menyarankannya memeriksa kembali data sumber dari bulan lalu sebelum berkonsultasi dengan tim teknis', score: 1 }
     ],
-    explanation: 'Saling dukung lintas divisi membangun jejaring kerja yang kuat dan budaya kerja saling percaya.'
+    explanation: 'Bantuan langsung yang tetap menjaga prioritas tugas utama (skor 5) mempererat solidaritas dan kepercayaan lintas divisi.'
   },
   {
     id: 'tkp-jk-20',
@@ -1534,13 +1534,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Saat melakukan koordinasi proyek jarak jauh bersama mitra di beberapa kabupaten, sering terjadi salah tafsir mengenai status kemajuan pekerjaan masing-masing pihak. Solusi kolaboratif Anda adalah...',
     options: [
-      { text: 'Membuat papan pelacakan status bersama yang diperbarui rutin serta mengadakan check-in singkat terjadwal untuk menyamakan pemahaman tiap pekan', score: 5 },
-      { text: 'Meminta setiap mitra mengirim laporan tertulis setiap Jumat sore melalui surel', score: 4 },
-      { text: 'Menghubungi masing-masing mitra melalui telepon secara terpisah bila ada yang tertinggal', score: 3 },
-      { text: 'Membiarkan tiap kabupaten bekerja sesuai jadwal masing-masing hingga akhir bulan', score: 2 },
-      { text: 'Menghentikan komunikasi daring dan menuntut rapat tatap muka setiap dua hari sekali', score: 1 }
+      { text: 'Membuat papan pelacakan status bersama yang diperbarui rutin dan mengadakan check-in singkat terjadwal', score: 5 },
+      { text: 'Menyepakati format laporan ringkas mingguan yang dikirim setiap Jumat sore ke grup koordinasi', score: 4 },
+      { text: 'Mengadakan rapat daring singkat setiap awal pekan untuk menyamakan target dan hambatan tiap kabupaten', score: 3 },
+      { text: 'Menghubungi narahubung kabupaten satu per satu secara berkala guna memastikan pemahaman status kerja', score: 2 },
+      { text: 'Menyusun daftar istilah status pekerjaan yang seragam supaya tidak ada perbedaan penafsiran antarwilayah', score: 1 }
     ],
-    explanation: 'Transparansi informasi dan ritme koordinasi teratur menjaga keselarasan kerja tim jarak jauh.'
+    explanation: 'Transparansi lewat papan pelacakan bersama dan check-in terjadwal (skor 5) paling efektif menjaga keselarasan tim jarak jauh.'
   },
   {
     id: 'tkp-jk-21',
@@ -1548,13 +1548,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Keberhasilan program kerja tim Anda dipuji oleh pimpinan dalam rapat besar, padahal gagasan kuncinya berasal dari kontribusi salah satu anggota junior yang pendiam. Sikap Anda saat menyampaikan sambutan adalah...',
     options: [
-      { text: 'Mengakui secara terbuka kontribusi seluruh tim serta menyebutkan secara khusus peran gagasan rekan junior tersebut sebagai bentuk apresiasi', score: 5 },
-      { text: 'Menyampaikan terima kasih atas nama tim tanpa menonjolkan diri sendiri', score: 4 },
-      { text: 'Menerima pujian tersebut lalu mengucapkan terima kasih kepada anggota junior secara pribadi setelah rapat', score: 3 },
-      { text: 'Menekankan peran Anda dalam memimpin rapat penyusunan ide tim', score: 2 },
-      { text: 'Mengklaim gagasan tersebut sepenuhnya sebagai inisiatif pribadi di hadapan pimpinan', score: 1 }
+      { text: 'Mengakui kontribusi seluruh tim secara terbuka dan menyebutkan khusus peran gagasan rekan junior tersebut', score: 5 },
+      { text: 'Menyampaikan terima kasih atas nama kerja sama seluruh tim tanpa menonjolkan peran pribadi', score: 4 },
+      { text: 'Menyebutkan bahwa keberhasilan lahir dari ide-ide segar anggota baru yang dipadukan pengalaman tim', score: 3 },
+      { text: 'Mengapresiasi kinerja tim di forum lalu menyampaikan pujian khusus kepada rekan junior secara pribadi', score: 2 },
+      { text: 'Mengajak rekan junior tersebut ikut memaparkan rincian teknis program pada sesi tanya jawab rapat', score: 1 }
     ],
-    explanation: 'Memberikan kredit kepada rekan yang berkontribusi membangun rasa saling percaya dan motivasi kolaborasi jangka panjang.'
+    explanation: 'Memberikan pengakuan terbuka atas gagasan rekan junior (skor 5) membangun kepercayaan dan motivasi kolaborasi.'
   },
   {
     id: 'tkp-jk-22',
@@ -1562,13 +1562,13 @@ export const TKP_BANK = [
     subtopic: 'Jejaring Kerja',
     prompt: 'Untuk mempercepat pertukaran informasi saat terjadi perubahan kebijakan layanan daerah, cara terbaik Anda menjaga hubungan baik dengan rekan instansi vertikal maupun pemda terkait adalah...',
     options: [
-      { text: 'Memelihara komunikasi profesional secara berkala, memperbarui kontak narahubung resmi, dan sigap merespons permintaan konfirmasi data sesuai kewenangan', score: 5 },
-      { text: 'Berkomunikasi secara aktif setiap kali ada kegiatan bersama atau rapat koordinasi tahunan', score: 4 },
-      { text: 'Mengirimkan surat permohonan data hanya ketika dibutuhkan mendesak oleh pimpinan', score: 3 },
-      { text: 'Mengandalkan perkenalan informal tanpa mendokumentasikan jalur koordinasi resmi', score: 2 },
-      { text: 'Membatasi komunikasi dengan instansi lain agar tidak menambah beban koordinasi', score: 1 }
+      { text: 'Memelihara komunikasi berkala, memperbarui kontak narahubung resmi, dan sigap merespons permintaan data', score: 5 },
+      { text: 'Aktif berkoordinasi dan berbagi pembaruan informasi setiap kali ada rapat bersama atau agenda lintas instansi', score: 4 },
+      { text: 'Menyusun direktori kontak resmi antarinstansi yang mudah diakses tim agar koordinasi tidak bergantung satu orang', score: 3 },
+      { text: 'Mengirimkan ringkasan perubahan kebijakan layanan secara berkala melalui surat elektronik resmi instansi', score: 2 },
+      { text: 'Menjaga komunikasi santun dan responsif setiap kali menerima surat permohonan data dari instansi mitra', score: 1 }
     ],
-    explanation: 'Jejaring antarinstansi perlu dirawat secara konsisten dan profesional agar koordinasi berjalan cepat saat dibutuhkan.'
+    explanation: 'Merawat komunikasi berkala, memperbarui kontak resmi, dan sigap merespons (skor 5) menjaga jejaring antarinstansi tetap solid.'
   },
 
   // ===================== 5B. ADAPTASI TIK TAMBAHAN (11 Soal) =====================
@@ -1578,13 +1578,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Anda menerima surat elektronik yang tampak berasal dari bagian kepegawaian berisi permintaan segera memperbarui kata sandi portal ASN melalui tautan beralamat domain tidak resmi. Tindakan Anda adalah...',
     options: [
-      { text: 'Tidak mengklik tautan tersebut, memverifikasi langsung melalui kanal resmi kepegawaian/IT, dan melaporkan indikasi phishing agar rekan lain ikut waspada', score: 5 },
-      { text: 'Menghapus pesan tersebut dan langsung mengecek portal resmi instansi dengan mengetik alamatnya sendiri', score: 4 },
-      { text: 'Menanyakan kepada teman sebelah meja apakah mereka juga menerima pesan serupa', score: 3 },
-      { text: 'Membuka tautan tersebut sebentar untuk melihat apakah tampilannya mirip portal resmi', score: 2 },
-      { text: 'Langsung memasukkan username dan kata sandi karena takut akun kepegawaian terblokir', score: 1 }
+      { text: 'Tidak mengklik tautan, memverifikasi ke kanal resmi kepegawaian/IT, dan melaporkan indikasi phishing', score: 5 },
+      { text: 'Menghapus pesan tersebut dan memeriksa akun dengan mengetik langsung alamat portal resmi di peramban', score: 4 },
+      { text: 'Mengambil tangkapan layar surel tanpa membuka tautan lalu menanyakannya kepada tim keamanan IT', score: 3 },
+      { text: 'Mengingatkan rekan satu ruangan untuk mewaspadai pesan bertema pembaruan sandi serupa', score: 2 },
+      { text: 'Memindahkan surel ke folder spam dan menunggu informasi resmi bila memang ada jadwal pembaruan', score: 1 }
     ],
-    explanation: 'Kewaspadaan terhadap rekayasa sosial (phishing) dan pelaporan ke tim keamanan siber melindungi sistem kepegawaian instansi.'
+    explanation: 'Tidak mengeklik tautan, memverifikasi ke kanal resmi, dan melapor indikasi phishing (skor 5) melindungi sistem kepegawaian.'
   },
   {
     id: 'tkp-tik-13',
@@ -1592,13 +1592,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Unit kerja Anda masih mengolah ribuan baris rekapitulasi survei secara manual satu per satu sehingga sering memakan waktu berhari-hari dan rawan salah ketik. Langkah adaptif Anda adalah...',
     options: [
-      { text: 'Membuat templat rumus otomatis atau dasbor validasi data yang mudah dipakai tim serta mendokumentasikan cara penggunaannya agar proses rekap jauh lebih cepat dan akurat', score: 5 },
-      { text: 'Mengusulkan kepada pimpinan pengadaan perangkat lunak pengolahan data baru yang lebih canggih', score: 4 },
-      { text: 'Menggunakan rumus otomatis pada file kerja pribadi Anda agar bagian Anda selesai lebih cepat', score: 3 },
-      { text: 'Memperbanyak jumlah pegawai yang bertugas memeriksa ulang data secara manual', score: 2 },
-      { text: 'Tetap mempertahankan cara manual karena sudah terbiasa dilakukan setiap bulan', score: 1 }
+      { text: 'Membuat templat rumus otomatis atau dasbor validasi data dan mendokumentasikan cara pakainya bagi tim', score: 5 },
+      { text: 'Mengusulkan pengadaan atau pemanfaatan perangkat lunak pengolahan data yang lebih otomatis kepada pimpinan', score: 4 },
+      { text: 'Mengajak rekan satu tim belajar bersama memakai fitur pivot dan validasi data pada spreadsheet yang ada', score: 3 },
+      { text: 'Menyusun rumus otomatis pada bagian data yang Anda tangani sambil menunjukkan efisiensinya ke atasan', score: 2 },
+      { text: 'Membagi berkas rekap menjadi beberapa bagian terpisah dan membuat daftar periksa manual untuk akurasi', score: 1 }
     ],
-    explanation: 'Pemanfaatan teknologi sederhana yang dibagikan ke tim meningkatkan efisiensi dan akurasi kerja organisasi.'
+    explanation: 'Membuat templat otomatis yang terdokumentasi dan siap dipakai seluruh tim (skor 5) meningkatkan efisiensi secara menyeluruh.'
   },
   {
     id: 'tkp-tik-14',
@@ -1606,13 +1606,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Kebijakan terbaru mewajibkan pengaktifan autentikasi dua faktor (2FA) dan perubahan kata sandi berkala pada seluruh aplikasi kerja, yang menurut beberapa rekan terasa merepotkan. Sikap Anda adalah...',
     options: [
-      { text: 'Segera mengaktifkan 2FA sesuai standar keamanan, menjelaskan manfaat perlindungan data kepada rekan kerja, dan membantu rekan yang kesulitan mengaturnya', score: 5 },
-      { text: 'Langsung mengaktifkan fitur keamanan tersebut pada seluruh akun dinas yang Anda gunakan', score: 4 },
-      { text: 'Mengaktifkan 2FA hanya pada aplikasi yang paling sering dibuka setiap hari', score: 3 },
-      { text: 'Menunda pengaktifan sampai sistem benar-benar mengunci akses masuk Anda', score: 2 },
-      { text: 'Menggunakan satu kata sandi yang sama dan sangat sederhana di semua aplikasi agar mudah diingat', score: 1 }
+      { text: 'Mengaktifkan 2FA, menjelaskan manfaat keamanan data ke rekan, dan membantu rekan yang kesulitan', score: 5 },
+      { text: 'Langsung mengaktifkan 2FA dan memperbarui kata sandi kuat pada seluruh akun dinas milik Anda', score: 4 },
+      { text: 'Mengusulkan pembuatan tutorial singkat satu halaman dari tim IT agar proses aktivasi 2FA lebih mudah', score: 3 },
+      { text: 'Mengaktifkan fitur keamanan tersebut pada aplikasi utama dulu sebelum melengkapi di aplikasi pendukung', score: 2 },
+      { text: 'Menyarankan rekan memanfaatkan aplikasi autentikator resmi yang direkomendasikan bagian IT kantor', score: 1 }
     ],
-    explanation: 'Kepatuhan terhadap kontrol keamanan siber seperti 2FA dan manajemen sandi yang kuat adalah kunci adaptasi TIK yang aman.'
+    explanation: 'Patuh pada 2FA sekaligus mengedukasi dan membantu rekan yang kesulitan (skor 5) memperkuat keamanan siber unit.'
   },
   {
     id: 'tkp-tik-15',
@@ -1620,13 +1620,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Instansi berencana memindahkan pengarsipan surat keluar-masuk dari lemari kertas ke sistem tata naskah dinas elektronik (TNDE). Sebagai pegawai muda di unit tersebut, peran Anda adalah...',
     options: [
-      { text: 'Mempelajari alur TNDE secara menyeluruh, membantu menata skema penamaan berkas digital tim, dan mendampingi rekan senior saat masa transisi', score: 5 },
-      { text: 'Menjadi peserta aktif dalam sosialisasi TNDE dan mulai mengunggah surat unit secara tertib', score: 4 },
-      { text: 'Menggunakan sistem TNDE untuk surat baru saja sementara arsip lama dibiarkan menumpuk', score: 3 },
-      { text: 'Tetap mencetak seluruh surat elektronik karena kurang percaya pada penyimpanan server', score: 2 },
-      { text: 'Menunggu hingga sistem fisik benar-benar dihapus baru belajar membuka aplikasi TNDE', score: 1 }
+      { text: 'Mempelajari alur TNDE, membantu menata skema penamaan berkas tim, dan mendampingi rekan senior', score: 5 },
+      { text: 'Mengikuti aktif sosialisasi TNDE dan langsung menerapkannya pada seluruh surat masuk-keluar yang Anda tangani', score: 4 },
+      { text: 'Membuat catatan ringkas alur unggah dan pencarian dokumen TNDE untuk dibagikan kepada tim unit', score: 3 },
+      { text: 'Membantu memindai arsip surat penting bulan berjalan agar segera terintegrasi ke dalam sistem TNDE', score: 2 },
+      { text: 'Berkoordinasi dengan bagian arsip untuk memastikan penomoran surat digital tetap sesuai tata naskah dinas', score: 1 }
     ],
-    explanation: 'Mendukung transisi sistem elektronik sekaligus membantu rekan beradaptasi mempercepat keberhasilan digitalisasi arsip.'
+    explanation: 'Menguasai sistem sekaligus menata skema berkas dan mendampingi rekan senior (skor 5) memuluskan masa transisi digital.'
   },
   {
     id: 'tkp-tik-16',
@@ -1634,13 +1634,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Saat bekerja dari luar kantor menggunakan jaringan Wi-Fi publik di ruang terbuka, Anda perlu mengakses sistem pelaporan internal yang memuat data sensitif instansi. Langkah aman yang Anda lakukan adalah...',
     options: [
-      { text: 'Menggunakan koneksi aman seperti tethering pribadi atau VPN resmi instansi sebelum masuk ke sistem dan memastikan keluar (logout) setelah selesai', score: 5 },
-      { text: 'Menghindari transaksi data sensitif di Wi-Fi publik dan menundanya hingga terhubung jaringan aman kantor/pribadi', score: 4 },
-      { text: 'Tetap membuka sistem lewat Wi-Fi publik asalkan menggunakan mode penyamaran browser', score: 3 },
-      { text: 'Menyimpan kata sandi akun dinas di browser perangkat pinjaman agar lebih praktis', score: 2 },
-      { text: 'Mengirimkan file data sensitif melalui jaringan Wi-Fi terbuka tanpa enkripsi apa pun', score: 1 }
+      { text: 'Memakai tethering pribadi atau VPN resmi instansi sebelum masuk sistem dan selalu logout setelah selesai', score: 5 },
+      { text: 'Menunda akses data sensitif tersebut hingga tiba di tempat dengan jaringan pribadi atau kantor yang aman', score: 4 },
+      { text: 'Mengaktifkan koneksi aman pada perangkat kerja serta memastikan autentikasi dua faktor aktif saat masuk', score: 3 },
+      { text: 'Mengerjakan draf pelaporan secara luring terlebih dahulu lalu mengunggahnya saat sudah di jaringan aman', score: 2 },
+      { text: 'Memastikan seluruh sesi browser dibersihkan dan hanya mengakses data non-sensitif bila terpaksa daring', score: 1 }
     ],
-    explanation: 'Menghindari jaringan publik tak terenkripsi dan memakai koneksi aman resmi melindungi kerahasiaan data instansi.'
+    explanation: 'Menggunakan tethering pribadi atau VPN resmi serta logout tuntas (skor 5) menjaga kerahasiaan data saat bekerja mobile.'
   },
   {
     id: 'tkp-tik-17',
@@ -1648,13 +1648,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Dalam memanfaatkan teknologi kecerdasan buatan (AI) atau alat otomasi untuk membantu menyusun kerangka naskah informasi publik, sikap kerja yang paling tepat adalah...',
     options: [
-      { text: 'Memanfaatkannya secara bijak untuk mempercepat draf awal tanpa memasukkan data rahasia negara, lalu selalu memverifikasi fakta, akurasi hukum, dan tata bahasanya sebelum diterbitkan', score: 5 },
-      { text: 'Menggunakan alat tersebut hanya untuk merapikan struktur kalimat dari naskah non-rahasia yang sudah Anda verifikasi', score: 4 },
-      { text: 'Menolak mengenal alat teknologi baru apa pun karena khawatir terjadi kesalahan otomatis', score: 3 },
-      { text: 'Mengunggah dokumen internal rahasia kantor ke layanan publik daring untuk diringkas secara instan', score: 2 },
-      { text: 'Menyalin mentah seluruh hasil keluaran AI ke dokumen resmi tanpa memeriksa kebenaran isi maupun sumbernya', score: 1 }
+      { text: 'Memanfaatkannya untuk draf awal tanpa memasukkan data rahasia, lalu memverifikasi fakta dan akurasi hukum', score: 5 },
+      { text: 'Menggunakannya sebatas merapikan struktur kalimat dari naskah non-rahasia yang sudah terverifikasi', score: 4 },
+      { text: 'Memakainya sebagai pembanding ide penyampaian publik sebelum menyusun sendiri naskah resmi instansi', score: 3 },
+      { text: 'Menunggu arahan atau pedoman resmi bagian humas dan IT terkait standar penggunaan alat bantu AI', score: 2 },
+      { text: 'Mengutamakan penulisan manual berbasis regulasi resmi sambil mempelajari fitur otomasi yang aman', score: 1 }
     ],
-    explanation: 'Adaptasi teknologi modern menuntut pemanfaatan produktif yang tetap diimbangi keamanan data dan verifikasi faktual manusia.'
+    explanation: 'Pemanfaatan AI secara bijak untuk efisiensi draf non-rahasia dengan verifikasi fakta/hukum ketat (skor 5) menjaga akuntabilitas publik.'
   },
   {
     id: 'tkp-tik-18',
@@ -1662,13 +1662,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Saat memandu rapat koordinasi daring yang dihadiri peserta dari puluhan daerah dengan kualitas koneksi internet beragam, langkah agar rapat berlangsung efektif adalah...',
     options: [
-      { text: 'Membagikan bahan paparan lebih awal dalam ukuran ringan, menyiapkan notula kolaboratif secara langsung, dan memberi opsi pertanyaan lewat chat bila audio peserta terkendala', score: 5 },
-      { text: 'Memulai rapat tepat waktu dan mematikan kamera peserta bila jaringan mulai terasa lambat', score: 4 },
-      { text: 'Mengirimkan rekaman video rapat beresolusi tinggi setelah acara selesai', score: 3 },
-      { text: 'Mewajibkan seluruh peserta menyalakan kamera resolusi penuh selama dua jam tanpa jeda', score: 2 },
-      { text: 'Membatalkan rapat segera jika ada dua peserta yang mengalami gangguan suara sesaat', score: 1 }
+      { text: 'Membagikan bahan ringan lebih awal, menyiapkan notula kolaboratif, dan membuka opsi tanya jawab via chat', score: 5 },
+      { text: 'Memulai rapat tepat waktu dan menganjurkan peserta mematikan kamera bila jaringan mulai melambat', score: 4 },
+      { text: 'Menyajikan poin materi secara ringkas lalu mengirimkan rekaman serta notula resmi setelah acara usai', score: 3 },
+      { text: 'Menunjuk co-host khusus untuk memantau kolom obrolan dan membantu peserta yang terkendala audio', score: 2 },
+      { text: 'Mengadakan uji koneksi singkat 10 menit sebelum rapat dimulai bagi narasumber utama tiap daerah', score: 1 }
     ],
-    explanation: 'Pengelolaan rapat virtual yang inklusif terhadap kondisi jaringan peserta memastikan kolaborasi digital tetap produktif.'
+    explanation: 'Persiapan materi ringan, notula langsung, dan kanal chat inklusif (skor 5) memastikan peserta di daerah tetap mengikuti rapat efektif.'
   },
   {
     id: 'tkp-tik-19',
@@ -1676,13 +1676,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Anda menemukan bahwa sistem informasi layanan yang baru dirilis ternyata memiliki kendala tampilan tidak rapi saat dibuka dari layar ponsel warga. Tindakan Anda adalah...',
     options: [
-      { text: 'Mendokumentasikan tangkapan layar kendala beserta jenis perangkatnya lalu menyampaikannya kepada tim pengembang agar segera diperbaiki demi kenyamanan pengguna', score: 5 },
-      { text: 'Melaporkan masalah tampilan tersebut secara lisan saat bertemu tim IT kantor', score: 4 },
-      { text: 'Membuat imbauan sementara agar masyarakat mengakses sistem menggunakan komputer desktop saja', score: 3 },
-      { text: 'Menunggu hingga warga ramai mengeluh di media sosial baru melaporkannya', score: 2 },
-      { text: 'Membiarkannya karena bukan tugas Anda mengembangkan tampilan aplikasi', score: 1 }
+      { text: 'Mendokumentasikan tangkapan layar dan jenis perangkat lalu melaporkannya ke tim pengembang agar diperbaiki', score: 5 },
+      { text: 'Melaporkan kendala tampilan tersebut kepada tim IT kantor agar segera ditinjau oleh pengembang', score: 4 },
+      { text: 'Mencatat halaman mana saja yang tampilannya terpotong di ponsel untuk dibahas pada evaluasi layanan', score: 3 },
+      { text: 'Membantu warga yang kebingungan mengakses lewat ponsel dengan memandu tampilan desktop sementara', score: 2 },
+      { text: 'Mengusulkan penambahan tombol panduan akses resmi di beranda situs selagi menunggu perbaikan tampilan', score: 1 }
     ],
-    explanation: 'Laporan bug yang jelas dan proaktif membantu tim teknis mempercepat peningkatan mutu layanan digital.'
+    explanation: 'Laporan teknis lengkap beserta tangkapan layar dan tipe perangkat (skor 5) mempercepat tim pengembang memperbaiki bug.'
   },
   {
     id: 'tkp-tik-20',
@@ -1690,13 +1690,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Untuk mencegah hilangnya data penting pekerjaan apabila komputer meja kantor tiba-tiba rusak atau terkena pemadaman listrik, kebiasaan kerja digital yang paling baik adalah...',
     options: [
-      { text: 'Menerapkan pencadangan data berkala ke penyimpanan cloud resmi instansi atau media cadangan terenkripsi sesuai SOP keamanan informasi', score: 5 },
-      { text: 'Menyalin file penting secara manual ke flashdisk pribadi di akhir minggu kerja', score: 4 },
-      { text: 'Menyimpan file penting hanya di satu folder desktop komputer kantor agar mudah ditemukan', score: 3 },
-      { text: 'Mengirimkan dokumen kerja rahasia ke akun media sosial pribadi sebagai cadangan', score: 2 },
-      { text: 'Tidak pernah mencadangkan data karena menganggap perangkat keras kantor pasti selalu aman', score: 1 }
+      { text: 'Mencadangkan data berkala ke cloud resmi instansi atau media terenkripsi sesuai SOP keamanan informasi', score: 5 },
+      { text: 'Menyalin berkas penting secara berkala ke penyimpanan eksternal resmi yang disimpan aman di laci kerja', score: 4 },
+      { text: 'Mengaktifkan fitur simpan otomatis pada dokumen kerja serta menyinkronkannya ke server internal unit', score: 3 },
+      { text: 'Membuat jadwal rutin setiap Jumat sore untuk merapikan dan menggandakan arsip penting tim', score: 2 },
+      { text: 'Memastikan komputer kerja terhubung dengan perangkat penyimpan daya cadangan (UPS) agar aman saat listrik padam', score: 1 }
     ],
-    explanation: 'Kebiasaan backup teratur ke sarana resmi yang aman menjaga keberlanjutan kerja organisasi saat insiden perangkat terjadi.'
+    explanation: 'Pencadangan berkala ke sarana resmi terenkripsi sesuai SOP (skor 5) melindungi keutuhan data sekaligus keamanan informasi.'
   },
   {
     id: 'tkp-tik-21',
@@ -1704,13 +1704,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Ketika terjadi gangguan sementara pada salah satu menu aplikasi pelayanan yang baru diperbarui sehingga antrean pengguna menumpuk, sikap Anda sebagai operator layanan adalah...',
     options: [
-      { text: 'Mencatat pesan error secara akurat untuk diteruskan ke tim IT, memantau perkembangan perbaikan, dan menggunakan alur cadangan resmi agar layanan tetap jalan', score: 5 },
-      { text: 'Menghubungi helpdesk IT dan menginformasikan estimasi pemulihan kepada pemohon', score: 4 },
-      { text: 'Mencoba memulai ulang komputer berkali-kali tanpa melaporkan masalah ke pihak teknis', score: 3 },
-      { text: 'Mengeluhkan pembaruan sistem kepada masyarakat di depan loket', score: 2 },
-      { text: 'Menutup aplikasi dan menunggu tim IT datang sendiri memeriksa loket', score: 1 }
+      { text: 'Mencatat pesan error akurat untuk tim IT, memantau perbaikan, dan memakai alur cadangan resmi layanan', score: 5 },
+      { text: 'Menghubungi helpdesk IT segera dan menyampaikan informasi estimasi pemulihan kepada pemohon', score: 4 },
+      { text: 'Mengecek apakah kendala serupa juga terjadi di loket lain agar tim IT mendapat gambaran menyeluruh', score: 3 },
+      { text: 'Menenangkan pemohon di ruang tunggu sembari menerima dan memeriksa kelengkapan berkas fisik lebih dulu', score: 2 },
+      { text: 'Menyalakan ulang sesi aplikasi sesuai prosedur standar sambil menunggu arahan dari petugas teknis', score: 1 }
     ],
-    explanation: 'Kombinasi pelaporan kendala yang presisi dan aktivasi prosedur darurat mencerminkan literasi TIK operasional yang matang.'
+    explanation: 'Pelaporan pesan error yang presisi disertai aktivasi alur cadangan resmi (skor 5) menjaga layanan tetap berjalan.'
   },
   {
     id: 'tkp-tik-22',
@@ -1718,13 +1718,13 @@ export const TKP_BANK = [
     subtopic: 'Adaptasi TIK',
     prompt: 'Atasan meminta Anda merangkum tren pengaduan masyarakat dalam enam bulan terakhir agar pimpinan mudah membaca jenis masalah terbanyak di tiap wilayah. Cara penyajian paling efektif adalah...',
     options: [
-      { text: 'Mengelompokkan data pengaduan secara rapi berdasarkan kategori dan wilayah dalam spreadsheet atau dasbor grafik interaktif disertai poin kesimpulan utama', score: 5 },
-      { text: 'Membuat tabel ringkasan persentase kategori masalah pada dokumen presentasi', score: 4 },
-      { text: 'Mengirimkan file mentah seluruh ribuan baris pengaduan dalam format teks biasa', score: 3 },
-      { text: 'Mencetak seluruh tangkapan layar keluhan lalu menyusunnya dalam map kertas tebal', score: 2 },
-      { text: 'Menyampaikan perkiraan tren secara lisan tanpa dukungan olahan data digital', score: 1 }
+      { text: 'Mengelompokkan data kategori dan wilayah ke dasbor grafik interaktif disertai poin kesimpulan utama', score: 5 },
+      { text: 'Menyusun tabel ringkasan persentase kategori masalah beserta diagram batang di dokumen presentasi', score: 4 },
+      { text: 'Mengolah data pengaduan ke dalam spreadsheet terstruktur dengan filter wilayah dan ringkasan angka', score: 3 },
+      { text: 'Membuat laporan tertulis per bulan yang dilengkapi daftar lima keluhan terbanyak di masing-masing daerah', score: 2 },
+      { text: 'Menyajikan peta sebaran pengaduan sederhana disertai catatan rekomendasi tindak lanjut tiap bidang', score: 1 }
     ],
-    explanation: 'Kemampuan mengolah data mentah menjadi visualisasi ringkas mempercepat pengambilan keputusan pimpinan.'
+    explanation: 'Visualisasi dasbor grafik interaktif disertai poin kesimpulan utama (skor 5) memudahkan pimpinan mengambil keputusan cepat.'
   },
 
   // ===================== 6B. ANTI RADIKALISME TAMBAHAN (11 Soal) =====================
@@ -1734,13 +1734,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Seorang rekan kerja baru sering menyebarkan pamflet digital yang menyatakan bahwa mematuhi hukum nasional dan hormat bendera bertentangan dengan ajaran kebenaran mutlak versinya. Sikap terbaik Anda adalah...',
     options: [
-      { text: 'Mengajak berdiskusi santun berbasis konstitusi dan nilai moderasi untuk meluruskan kekeliruan, serta melaporkan pola penyebaran paham anti-Pancasila ke atasan/tim pembinaan bila terus berlanjut', score: 5 },
-      { text: 'Menyampaikan secara tegas namun tenang bahwa setiap ASN terikat sumpah setia kepada Pancasila, UUD 1945, dan NKRI', score: 4 },
-      { text: 'Mengingatkan di grup kerja agar tidak membagikan materi bernuansa penolakan terhadap simbol negara', score: 3 },
-      { text: 'Menghindari berkomunikasi dengan rekan tersebut agar tidak terpengaruh ajakannya', score: 2 },
-      { text: 'Ikut membagikan pamflet tersebut di grup keluarga untuk menanyakan pendapat kerabat', score: 1 }
+      { text: 'Berdiskusi santun berbasis konstitusi dan moderasi, serta melapor ke atasan bila penyebaran terus berlanjut', score: 5 },
+      { text: 'Menyampaikan tenang namun tegas bahwa setiap ASN terikat sumpah setia pada Pancasila, UUD 1945, dan NKRI', score: 4 },
+      { text: 'Mengingatkan di grup kerja agar seluruh anggota tidak membagikan materi yang menolak simbol negara', score: 3 },
+      { text: 'Menyampaikan temuan pamflet tersebut kepada unit pembinaan pegawai untuk mendapat arahan pendampingan', score: 2 },
+      { text: 'Mengajak rekan senior berdiskusi bersama pegawai baru itu guna menjelaskan etika kebangsaan ASN secara hangat', score: 1 }
     ],
-    explanation: 'ASN wajib menjaga komitmen ideologis pada Pancasila dan NKRI secara persuasif sekaligus tegas menindaklanjuti penyebaran paham anti-konstitusi.'
+    explanation: 'Dialog konstitusional yang santun disertai pelaporan bila berlanjut (skor 5) menjaga ketegasan ideologi tanpa memicu konflik.'
   },
   {
     id: 'tkp-ar-13',
@@ -1748,13 +1748,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Saat berdiskusi di ruang publik kantor, muncul perdebatan panas yang mulai mengarah pada pelabelan negatif dan pengucilan terhadap kelompok minoritas tertentu. Tindakan Anda untuk meredamnya adalah...',
     options: [
-      { text: 'Mengambil peran menengahi diskusi secara objektif, mengingatkan pentingnya saling menghormati martabat sesama warga, dan mengembalikan pembicaraan ke topik kerja profesional', score: 5 },
+      { text: 'Menengahi diskusi objektif, mengingatkan pentingnya hormat martabat sesama, dan kembalikan ke topik kerja', score: 5 },
       { text: 'Mengingatkan rekan-rekan agar tidak menggeneralisasi sifat buruk kepada suatu kelompok suku atau agama', score: 4 },
-      { text: 'Mengalihkan topik pembicaraan secara halus ke agenda rapat berikutnya', score: 3 },
-      { text: 'Pergi meninggalkan ruangan tanpa berkata apa-apa agar tidak ikut berdebat', score: 2 },
-      { text: 'Ikut melontarkan stereotip kelompok tersebut agar diterima oleh pihak yang paling vokal', score: 1 }
+      { text: 'Mengalihkan pembicaraan secara halus ke agenda pekerjaan tim yang sedang membutuhkan penyelesaian', score: 3 },
+      { text: 'Menyampaikan pandangan berimbang berbasis fakta keberagaman agar suasana diskusi kembali sejuk', score: 2 },
+      { text: 'Mengajak peserta diskusi menyudahi perdebatan topik sensitif demi menjaga kenyamanan ruang kerja bersama', score: 1 }
     ],
-    explanation: 'Sikap aktif menolak ujaran intoleran dan stereotip mencegah tumbuhnya bibit konflik sosial di tempat kerja.'
+    explanation: 'Menengahi langsung secara objektif dan mengembalikan ke profesionalitas kerja (skor 5) memutus ujaran intoleran.'
   },
   {
     id: 'tkp-ar-14',
@@ -1762,13 +1762,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Anda melihat remaja di lingkungan tempat tinggal Anda mulai tertarik mengikuti ajakan forum daring tertutup yang mengampanyekan pembenaran aksi kekerasan sebagai solusi perubahan sosial. Langkah bijak Anda adalah...',
     options: [
-      { text: 'Berdialog dengan orang tua remaja dan tokoh masyarakat setempat secara hati-hati untuk memberikan pendampingan literasi kritis serta berkonsultasi dengan pihak berwenang bila ada indikasi perekrutan jaringan ekstremis', score: 5 },
-      { text: 'Mengajak remaja tersebut berdiskusi santai mengenai bahaya informasi sepihak dan pentingnya cara damai dalam bermasyarakat', score: 4 },
-      { text: 'Memberitahu ketua RT setempat agar memperhatikan pergaulan pemuda di lingkungan', score: 3 },
-      { text: 'Mengawasi aktivitasnya dari jauh tanpa mengambil tindakan pencegahan apa pun', score: 2 },
-      { text: 'Memaki remaja tersebut di depan umum agar langsung berhenti membuka forum tersebut', score: 1 }
+      { text: 'Berdialog dengan orang tua dan tokoh warga untuk pendampingan literasi kritis serta konsultasi aparat bila perlu', score: 5 },
+      { text: 'Mengajak remaja tersebut berdiskusi santai mengenai bahaya info sepihak dan pentingnya cara damai bermasyarakat', score: 4 },
+      { text: 'Memberitahu ketua RT agar diadakan kegiatan positif pemuda dan pengawasan lingkungan secara persuasif', score: 3 },
+      { text: 'Mengajak remaja tersebut bergabung dalam kegiatan karang taruna atau olahraga rutin di lingkungan sekitar', score: 2 },
+      { text: 'Membagikan informasi ciri konten ekstremis kepada para orang tua melalui forum pertemuan warga', score: 1 }
     ],
-    explanation: 'Pencegahan radikalisme pada generasi muda efektif dilakukan lewat pendekatan persuasif keluarga, komunitas, dan deteksi dini ke otoritas terkait.'
+    explanation: 'Melibatkan orang tua, tokoh warga, dan konsultasi aparat bila ada indikasi perekrutan (skor 5) menjaga pencegahan tetap humanis dan aman.'
   },
   {
     id: 'tkp-ar-15',
@@ -1776,13 +1776,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Dalam memilih materi ceramah keagamaan atau pembinaan mental bulanan di kantor, Anda dimintai saran panitia agar kegiatan tersebut memperkuat persatuan pegawai. Usulan terbaik Anda adalah...',
     options: [
-      { text: 'Memilih narasumber berwawasan moderat, menyejukkan, menjunjung nilai toleransi antarumat, dan menyelaraskan etos kerja dengan semangat kebangsaan', score: 5 },
-      { text: 'Memastikan tema kegiatan menekankan etika kerja, kejujuran, dan kerukunan antarpegawai', score: 4 },
-      { text: 'Menyerahkan daftar nama pembicara yang biasa diundang kantor pada tahun-tahun sebelumnya', score: 3 },
-      { text: 'Mengusulkan acara ditiadakan saja agar tidak memicu perbedaan pandangan apa pun', score: 2 },
-      { text: 'Mengundang pembicara yang gemar menyerang pandangan kelompok lain demi memancing perhatian peserta', score: 1 }
+      { text: 'Memilih narasumber moderat yang menyejukkan, menjunjung toleransi, dan selaras semangat kebangsaan', score: 5 },
+      { text: 'Memastikan tema kegiatan menekankan etika kerja, integritas, dan kerukunan antarpegawai lintas latar', score: 4 },
+      { text: 'Meminta rekomendasi narasumber tepercaya dari instansi pembina moderasi beragama atau kepegawaian', score: 3 },
+      { text: 'Mengusulkan format diskusi interaktif bertema nilai persatuan dan pelayanan publik yang aplikatif', score: 2 },
+      { text: 'Menyarankan panitia meninjau rekam jejak ceramah calon pembicara terlebih dahulu sebelum mengundang', score: 1 }
     ],
-    explanation: 'Kurasi narasumber yang moderat dan inklusif membentengi lingkungan instansi dari penyusupan narasi intoleran.'
+    explanation: 'Memilih narasumber berwawasan moderat dan toleran (skor 5) memastikan pembinaan mental memperkuat persatuan pegawai.'
   },
   {
     id: 'tkp-ar-16',
@@ -1790,13 +1790,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Seorang pemohon layanan meminta agar permohonannya hanya dilayani oleh petugas yang memiliki keyakinan sama dengannya sambil merendahkan petugas loket lain yang berbeda latar belakang. Sikap Anda adalah...',
     options: [
-      { text: 'Menolak permintaan diskriminatif tersebut secara santun namun tegas, menjelaskan bahwa seluruh petugas melayani secara profesional dan setara tanpa membedakan SARA', score: 5 },
-      { text: 'Tetap melayani pemohon dengan profesional sambil menegaskan bahwa seluruh petugas memiliki kompetensi yang sama', score: 4 },
-      { text: 'Mengalihkan pemohon ke petugas penyelia agar dijelaskan ketentuan standar pelayanan publik', score: 3 },
-      { text: 'Menuruti permintaan pemohon dengan segera menukar petugas loket demi menghindari perdebatan', score: 2 },
-      { text: 'Mengusir pemohon keluar ruangan dengan nada suara keras dan emosional', score: 1 }
+      { text: 'Menolak permintaan diskriminatif itu santun namun tegas serta menegaskan layanan setara tanpa SARA', score: 5 },
+      { text: 'Tetap melayani pemohon dengan profesional sambil meyakinkan bahwa seluruh petugas memiliki kompetensi sama', score: 4 },
+      { text: 'Mengajak penyelia layanan ikut menjelaskan standar pelayanan publik yang adil bagi seluruh masyarakat', score: 3 },
+      { text: 'Menjelaskan maklumat pelayanan instansi yang menjamin kesetaraan hak setiap warga tanpa membeda-bedakan', score: 2 },
+      { text: 'Meminta pemohon tetap menghormati seluruh petugas yang bertugas sesuai prosedur antrean resmi', score: 1 }
     ],
-    explanation: 'Pelayanan publik harus berdiri tegak di atas prinsip kesetaraan dan tidak tunduk pada tuntutan diskriminasi berbasis SARA.'
+    explanation: 'Menolak santun namun tegas terhadap permintaan diskriminatif (skor 5) menegakkan prinsip kesetaraan layanan negara.'
   },
   {
     id: 'tkp-ar-17',
@@ -1804,13 +1804,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Anda menemukan tautan situs penggalangan dana daring berkedok bantuan sosial yang setelah dicek ternyata tidak memiliki izin resmi dan terindikasi terafiliasi dengan kelompok penyebar kekerasan. Tindakan Anda adalah...',
     options: [
-      { text: 'Tidak menyalurkan maupun menyebarkan tautan tersebut, mengedukasi rekan agar hanya berdonasi lewat lembaga resmi terverifikasi, dan melaporkannya ke kanal pelaporan pemerintah', score: 5 },
-      { text: 'Melaporkan situs mencurigakan tersebut melalui fitur pelaporan konten dan memperingatkan grup kerja', score: 4 },
-      { text: 'Menghapus pesan berisi tautan tersebut dari ponsel Anda dan tidak ikut berdonasi', score: 3 },
-      { text: 'Menyumbang sedikit saja karena berniat membantu aspek kemanusiaannya tanpa mengecek legalitas', score: 2 },
-      { text: 'Membagikan tautan tersebut ke banyak grup karena judul ajakannya terlihat menyentuh', score: 1 }
+      { text: 'Tidak menyebar tautan, edukasi rekan berdonasi lewat lembaga resmi, dan laporkan ke kanal pemerintah', score: 5 },
+      { text: 'Melaporkan situs mencurigakan tersebut melalui fitur pelaporan platform dan memperingatkan grup kerja', score: 4 },
+      { text: 'Mengingatkan rekan yang terlanjur menerima tautan tersebut agar selalu mengecek izin resmi lembaga amil', score: 3 },
+      { text: 'Membagikan daftar lembaga penyalur bantuan sosial resmi terverifikasi sebagai rujukan aman bagi rekan', score: 2 },
+      { text: 'Mengabaikan ajakan donasi tidak resmi tersebut dan menghapus pesannya agar tidak tersebar tidak sengaja', score: 1 }
     ],
-    explanation: 'Kehati-hatian memverifikasi legalitas penyaluran donasi mencegah keterlibatan tidak sengaja dalam pendanaan kelompok ekstrem.'
+    explanation: 'Menolak menyebar, mengedukasi, sekaligus melaporkan ke kanal resmi pemerintah (skor 5) mencegah pendanaan kelompok ekstrem.'
   },
   {
     id: 'tkp-ar-18',
@@ -1818,13 +1818,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Ketika masyarakat di sekitar wilayah kerja terprovokasi oleh isu hoaks penodaan tempat ibadah hingga nyaris memicu aksi massa, kontribusi paling konstruktif yang dapat Anda lakukan sesuai kapasitas adalah...',
     options: [
-      { text: 'Membantu menyebarkan klarifikasi fakta terverifikasi dari tokoh masyarakat dan aparat berwenang sekaligus mengajak warga menahan diri tidak main hakim sendiri', score: 5 },
+      { text: 'Menyebar klarifikasi resmi dari tokoh dan aparat berwenang serta mengajak warga menahan diri', score: 5 },
       { text: 'Menghubungi tokoh lintas agama atau aparat setempat untuk mengabarkan situasi agar segera dimediasi', score: 4 },
-      { text: 'Mengingatkan keluarga dan tetangga terdekat agar tetap tenang dan tidak terpancing provokasi', score: 3 },
-      { text: 'Mengunci pintu rumah dan memantau keributan dari media sosial tanpa mencari info resmi', score: 2 },
-      { text: 'Ikut merekam video provokatif di lokasi dan mengunggahnya dengan keterangan memanasi situasi', score: 1 }
+      { text: 'Mengingatkan keluarga dan tetangga terdekat agar tetap tenang dan tidak terpancing provokasi hoaks', score: 3 },
+      { text: 'Mengonfirmasi kebenaran informasi kepada pihak keamanan wilayah sebelum menyampaikannya kepada warga sekitar', score: 2 },
+      { text: 'Mengimbau masyarakat di grup komunikasi warga agar menunggu keterangan resmi dari pihak berwajib', score: 1 }
     ],
-    explanation: 'Meredam hoaks dengan klarifikasi resmi dan menolak aksi main hakim sendiri menjaga keamanan serta kerukunan sosial.'
+    explanation: 'Menyebarkan klarifikasi resmi sekaligus mengajak warga menahan diri (skor 5) efektif meredam provokasi aksi massa.'
   },
   {
     id: 'tkp-ar-19',
@@ -1832,13 +1832,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Dalam sebuah pelatihan kebangsaan, sebagian peserta berpendapat bahwa di era globalisasi, nilai-nilai Pancasila sudah tidak lagi relevan dan boleh diganti dengan ideologi lain. Sikap argumentatif Anda adalah...',
     options: [
-      { text: 'Menyampaikan argumen terbuka yang santun dan berbasis fakta sejarah bahwa Pancasila justru bersifat terbuka terhadap kemajuan zaman sambil tetap menjaga persatuan bangsa yang majemuk', score: 5 },
+      { text: 'Menyampaikan argumen santun berbasis sejarah bahwa Pancasila terbuka terhadap zaman dan jaga persatuan', score: 5 },
       { text: 'Menjelaskan bahwa Pancasila adalah konsensus final pendiri bangsa yang menjadi dasar konstitusi negara', score: 4 },
-      { text: 'Menyerahkan penjelasan konseptual kepada fasilitator pelatihan agar tidak berdebat', score: 3 },
-      { text: 'Mengkritik keras peserta tersebut sebagai pihak yang tidak memahami sejarah sama sekali', score: 2 },
-      { text: 'Mengiyakan pendapat tersebut agar diskusi terasa santai dan tidak berlawanan', score: 1 }
+      { text: 'Mengajak peserta melihat contoh nyata penerapan nilai Pancasila dalam menjaga kerukunan bangsa majemuk', score: 3 },
+      { text: 'Meminta fasilitator pelatihan ikut meluruskan pemahaman mengenai sifat ideologi terbuka Pancasila', score: 2 },
+      { text: 'Mendengarkan pandangan peserta lain dengan tenang lalu menegaskan posisi konstitusional ASN pada Pancasila', score: 1 }
     ],
-    explanation: 'Keyakinan terhadap Pancasila perlu dibela melalui dialog rasional dan kontekstual, bukan sikap apatis maupun agresif.'
+    explanation: 'Dialog rasional, santun, dan kontekstual tentang relevansi Pancasila (skor 5) membela ideologi negara secara meyakinkan.'
   },
   {
     id: 'tkp-ar-20',
@@ -1846,13 +1846,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Rekan kerja di sebelah Anda tiba-tiba bersikap eksklusif, menolak bekerja sama dalam tim proyek dengan alasan tidak ingin berinteraksi dengan rekan lain yang berbeda latar belakang keyakinan. Sebagai rekan satu tim, tindakan Anda adalah...',
     options: [
-      { text: 'Mengajak berdialog secara pribadi untuk mengingatkan etika profesional ASN yang bekerja inklusif melayani semua pihak, dan berkonsultasi dengan atasan bila penolakan terus menghambat tugas', score: 5 },
-      { text: 'Menegaskan bahwa pembagian tim kerja murni didasarkan pada kompetensi tugas dan bukan latar belakang pribadi', score: 4 },
-      { text: 'Mengambil alih komunikasi penghubung agar pekerjaan tim tetap selesai sementara waktu', score: 3 },
-      { text: 'Memaklumi sikapnya dengan memintanya bekerja terpisah di pojok ruangan', score: 2 },
-      { text: 'Mengikuti sikap eksklusifnya dan ikut membatasi pergaulan di kantor', score: 1 }
+      { text: 'Mengajak dialog pribadi soal etika inklusif ASN dan berkonsultasi dengan atasan bila tugas tetap terhambat', score: 5 },
+      { text: 'Menegaskan secara santun bahwa pembagian tim murni berbasis kompetensi kerja, bukan latar belakang pribadi', score: 4 },
+      { text: 'Membantu menjembatani komunikasi tugas sementara sembari mendorong rekan bersikap lebih terbuka', score: 3 },
+      { text: 'Mengajak seluruh anggota tim berdiskusi mengenai pentingnya kerja sama profesional tanpa membeda-bedakan', score: 2 },
+      { text: 'Melaporkan hambatan koordinasi tersebut kepada koordinator tim supaya target proyek tidak tertunda', score: 1 }
     ],
-    explanation: 'Sikap intoleran di tempat kerja harus diluruskan secara persuasif dan tegas agar nilai profesionalisme serta persatuan terjaga.'
+    explanation: 'Dialog persuasif personal disertai konsultasi atasan bila menghambat tugas (skor 5) menjaga inklusivitas dan kinerja tim.'
   },
   {
     id: 'tkp-ar-21',
@@ -1860,13 +1860,13 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Jika Anda melihat tayangan video pendek di media sosial yang mengagungkan aksi teror atau perusakan fasilitas publik dengan musik heroik untuk memengaruhi anak muda, tindakan literasi digital Anda adalah...',
     options: [
-      { text: 'Melaporkan konten tersebut ke fitur moderasi platform dan Kementerian Komunikasi dan Digital agar ditindak, serta tidak ikut menyebarluaskannya', score: 5 },
+      { text: 'Melaporkan konten ke moderasi platform dan Komdigi agar ditindak serta tidak ikut menyebarluaskannya', score: 5 },
       { text: 'Menggunakan fitur laporkan konten berbahaya pada aplikasi media sosial dan menutup tayangan tersebut', score: 4 },
-      { text: 'Langsung menggulir melewati video tersebut tanpa berinteraksi apa pun', score: 3 },
-      { text: 'Menuliskan komentar perdebatan panjang sehingga algoritma makin menyebarkan video tersebut', score: 2 },
-      { text: 'Membagikannya ke grup teman dengan keterangan menonton aksi nekat yang viral', score: 1 }
+      { text: 'Mengingatkan keluarga atau adik agar tidak terpengaruh tayangan yang memuja aksi kekerasan', score: 3 },
+      { text: 'Mengganti tontonan dan membagikan konten literasi digital positif sebagai penyeimbang di lini masa', score: 2 },
+      { text: 'Langsung melewati video tersebut tanpa berinteraksi agar algoritma tidak memperluas jangkauannya', score: 1 }
     ],
-    explanation: 'Melaporkan konten propaganda kekerasan tanpa memviralkannya memutus rantai penyebaran radikalisme digital.'
+    explanation: 'Melaporkan ke moderasi platform dan kanal resmi pemerintah tanpa memviralkan (skor 5) memutus penyebaran propaganda kekerasan.'
   },
   {
     id: 'tkp-ar-22',
@@ -1874,12 +1874,12 @@ export const TKP_BANK = [
     subtopic: 'Anti Radikalisme',
     prompt: 'Menurut Anda, pendekatan paling tepat yang harus dilakukan instansi pemerintah untuk menjaga ketahanan pegawai dari paparan paham ekstremisme dan intoleransi adalah...',
     options: [
-      { text: 'Membangun dialog internal yang sehat, keteladanan pimpinan dalam sikap adil dan moderat, penguatan wawasan kebangsaan kontekstual, serta sistem deteksi dini yang humanis', score: 5 },
+      { text: 'Membangun dialog sehat, keteladanan adil pimpinan, penguatan kebangsaan, dan deteksi dini yang humanis', score: 5 },
       { text: 'Mengadakan seminar kebangsaan dan penguatan kode etik ASN secara berkala bagi seluruh pegawai', score: 4 },
-      { text: 'Membuat pakta integritas tertulis yang ditandatangani ulang setiap awal tahun', score: 3 },
-      { text: 'Memantau seluruh percakapan pribadi pegawai tanpa diimbangi pembinaan dialog', score: 2 },
-      { text: 'Membiarkan dinamika ideologi pegawai tanpa arahan nilai organisasi sama sekali', score: 1 }
+      { text: 'Menciptakan budaya kerja inklusif melalui kegiatan kolaborasi lintas unit dan latar belakang pegawai', score: 3 },
+      { text: 'Menyusun pakta integritas kebangsaan disertai evaluasi pembinaan mental pegawai setiap tahun', score: 2 },
+      { text: 'Menyediakan kanal konsultasi internal yang aman bagi pegawai untuk berdiskusi mengenai isu kebangsaan', score: 1 }
     ],
-    explanation: 'Pencegahan radikalisme yang berkelanjutan memadukan keteladanan, dialog terbuka, literasi kebangsaan, dan pengawasan proporsional.'
+    explanation: 'Kombinasi keteladanan pimpinan, dialog sehat, literasi kebangsaan, dan deteksi dini humanis (skor 5) membangun ketahanan berkelanjutan.'
   }
 ];

@@ -1,6 +1,7 @@
 import {
   TRACK_CONFIGS,
   generateExamPacket,
+  generatePracticePacket,
   evaluateExamResults,
   markSessionActive,
   checkAndClearInterruptedSession
@@ -13,15 +14,62 @@ import { BEDAH_SOAL_DATA } from './bedah-soal.js';
 const viewLanding = document.getElementById('view-landing');
 const viewExam = document.getElementById('view-exam');
 const viewResult = document.getElementById('view-result');
+const viewBedah = document.getElementById('view-bedah');
+const viewPractice = document.getElementById('view-practice');
 
-// Landing filter & Bedah Soal
+// Landing filter, Riwayat & Bedah Soal
 const btnMobileNav = document.getElementById('btn-mobile-nav');
 const mainNav = document.getElementById('main-nav');
 const filterPills = document.querySelectorAll('.filter-pill[data-filter]');
 const materiCards = document.querySelectorAll('.materi-card[data-category]');
+const materiExpandWrap = document.getElementById('materi-expand-wrap');
+const btnMateriExpand = document.getElementById('btn-materi-expand');
+const riwayatSection = document.getElementById('riwayat-section');
+const riwayatTbody = document.getElementById('riwayat-tbody');
+const btnClearHistory = document.getElementById('btn-clear-history');
+
 const bedahFilterPills = document.querySelectorAll('.filter-pill[data-bedah-filter]');
-const bedahTopicGrid = document.getElementById('bedah-topic-grid');
-const bedahDetailCard = document.getElementById('bedah-detail-card');
+const bedahTopicSelect = document.getElementById('bedah-topic-select');
+const bedahStage = document.getElementById('bedah-stage');
+const bedahQuestionCard = document.getElementById('bedah-question-card');
+const bedahDetailExplanation = document.getElementById('bedah-detail-explanation');
+const bedahArrowSvg = document.getElementById('bedah-arrow-svg');
+const bedahArrowShadow = document.getElementById('bedah-arrow-shadow');
+const bedahArrowBody = document.getElementById('bedah-arrow-body');
+const bedahArrowShine = document.getElementById('bedah-arrow-shine');
+const bedahArrowMotion = document.getElementById('bedah-arrow-motion');
+const bedahCalloutPopup = document.getElementById('bedah-callout-popup');
+const bedahCalloutStep = document.getElementById('bedah-callout-step');
+const bedahCalloutTitle = document.getElementById('bedah-callout-title');
+const bedahCalloutText = document.getElementById('bedah-callout-text');
+const btnBedahPopupClose = document.getElementById('btn-bedah-popup-close');
+const btnBedahStepPrev = document.getElementById('btn-bedah-step-prev');
+const btnBedahStepNext = document.getElementById('btn-bedah-step-next');
+const btnBedahReplay = document.getElementById('btn-bedah-replay');
+const btnBedahPrev = document.getElementById('btn-bedah-prev');
+const btnBedahNext = document.getElementById('btn-bedah-next');
+
+// Practice Mode
+const practiceSetup = document.getElementById('practice-setup');
+const practiceWorkspace = document.getElementById('practice-workspace');
+const practiceSummary = document.getElementById('practice-summary');
+const practiceCatBtns = document.querySelectorAll('[data-practice-cat]');
+const practiceCountBtns = document.querySelectorAll('[data-practice-count]');
+const practiceInstantCheck = document.getElementById('practice-instant-feedback');
+const btnStartPractice = document.getElementById('btn-start-practice');
+const btnFinishPractice = document.getElementById('btn-finish-practice');
+const btnPracticeAgain = document.getElementById('btn-practice-again');
+const practiceProgressText = document.getElementById('practice-progress-text');
+const practiceProgressFill = document.getElementById('practice-progress-fill');
+const practiceQTag = document.getElementById('practice-q-tag');
+const practiceQSubtopic = document.getElementById('practice-q-subtopic');
+const practiceQPrompt = document.getElementById('practice-q-prompt');
+const practiceQStimulus = document.getElementById('practice-q-stimulus');
+const practiceOptionsList = document.getElementById('practice-options-list');
+const practiceFeedback = document.getElementById('practice-feedback');
+const btnPracticePrev = document.getElementById('btn-practice-prev');
+const btnPracticeNext = document.getElementById('btn-practice-next');
+const practiceSummaryStats = document.getElementById('practice-summary-stats');
 
 // Modals
 const modalStart = document.getElementById('modal-start-rules');
@@ -126,22 +174,22 @@ function initFormationDropdownFallback() {
     {
       value: 'umum',
       title: 'Kebutuhan Umum',
-      meta: '100 Menit - TWK ≥ 65, TIU ≥ 80, TKP ≥ 166'
+      meta: '100 Menit'
     },
     {
       value: 'cumlaude',
       title: 'Cum Laude & Diaspora',
-      meta: '100 Menit - Kumulatif ≥ 311, TIU ≥ 85'
+      meta: '100 Menit'
     },
     {
       value: 'disabilitas_umum',
       title: 'Disabilitas & Putra/Putri Papua',
-      meta: '100 Menit - Kumulatif ≥ 286, TIU ≥ 60'
+      meta: '100 Menit'
     },
     {
       value: 'disabilitas_netra',
       title: 'Disabilitas Sensorik Netra',
-      meta: '130 Menit - Kumulatif ≥ 286, TIU ≥ 60'
+      meta: '130 Menit'
     }
   ];
 
@@ -230,31 +278,258 @@ function initFormationDropdownFallback() {
 initFormationDropdownFallback();
 
 // =========================================================================
-// VIEW SWITCHING
+// VIEW SWITCHING & COMFORT PREFERENCES
 // =========================================================================
+const THEME_STORAGE_KEY = 'belajar_dulu_theme_v1';
+const FONT_STORAGE_KEY = 'belajar_dulu_font_v1';
+const HISTORY_STORAGE_KEY = 'belajar_dulu_history_v1';
+
+const MOON_ICON_SVG =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+const SUN_ICON_SVG =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+const HAMBURGER_ICON_SVG =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+const CLOSE_MENU_ICON_SVG =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+const FONT_SCALES = ['small', 'normal', 'large'];
+const FONT_LABELS = {
+  small: 'Ukuran Teks: Kecil',
+  normal: 'Ukuran Teks: Sedang',
+  large: 'Ukuran Teks: Besar'
+};
+
+function buildFontIconSvg(scale) {
+  const level = scale === 'small' ? 1 : scale === 'large' ? 3 : 2;
+  const d2Opacity = level >= 2 ? '1' : '0.28';
+  const d3Opacity = level >= 3 ? '1' : '0.28';
+  return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16L7.5 6L11.5 16"></path><path d="M5 13H10"></path><path d="M15.2 12.2a2.3 2.3 0 0 1 4.6 0V16"></path><path d="M19.8 13.2h-2.5a1.6 1.6 0 0 0 0 3.1h2.5"></path><circle cx="8" cy="20.5" r="1.25" fill="currentColor" stroke="none"></circle><circle cx="12" cy="20.5" r="1.25" fill="currentColor" stroke="none" opacity="${d2Opacity}"></circle><circle cx="16" cy="20.5" r="1.25" fill="currentColor" stroke="none" opacity="${d3Opacity}"></circle></svg>`;
+}
+
+function applyThemePreference(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  const iconSvg = isDark ? SUN_ICON_SVG : MOON_ICON_SVG;
+  const textLabel = isDark ? 'Mode Terang' : 'Mode Gelap';
+  document.querySelectorAll('.js-toggle-theme').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+    btn.setAttribute('title', textLabel);
+    if (btn.classList.contains('btn-icon')) {
+      btn.innerHTML = iconSvg;
+    } else {
+      btn.innerHTML = `${iconSvg}<span>${textLabel}</span>`;
+    }
+  });
+}
+
+function applyFontPreference(scale) {
+  const validScale = FONT_SCALES.includes(scale) ? scale : 'normal';
+  document.documentElement.dataset.fontScale = validScale;
+  const label = FONT_LABELS[validScale];
+  const iconHtml = buildFontIconSvg(validScale);
+  document.querySelectorAll('.js-toggle-font').forEach((btn) => {
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    if (btn.classList.contains('btn-icon')) {
+      btn.innerHTML = iconHtml;
+    } else {
+      btn.innerHTML = `${iconHtml}<span>${label}</span>`;
+    }
+  });
+}
+
+try {
+  applyThemePreference(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
+  applyFontPreference(localStorage.getItem(FONT_STORAGE_KEY) || 'normal');
+} catch {
+  applyThemePreference('light');
+  applyFontPreference('normal');
+}
+
+document.querySelectorAll('.js-toggle-theme').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyThemePreference(next);
+    try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch {}
+  });
+});
+
+document.querySelectorAll('.js-toggle-font').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const current = document.documentElement.dataset.fontScale || 'normal';
+    const next = FONT_SCALES[(FONT_SCALES.indexOf(current) + 1) % FONT_SCALES.length];
+    applyFontPreference(next);
+    try { localStorage.setItem(FONT_STORAGE_KEY, next); } catch {}
+    if (viewBedah && !viewBedah.hidden) {
+      requestAnimationFrame(positionBedahCallout);
+    }
+  });
+});
+
 function switchView(target) {
+  closeAllMobileNavs();
+  const spotlightBackdrop = document.getElementById('bedah-spotlight-backdrop');
+  if (spotlightBackdrop && target !== 'bedah') {
+    spotlightBackdrop.hidden = true;
+  }
   viewLanding.hidden = target !== 'landing';
   viewExam.hidden = target !== 'exam';
   viewResult.hidden = target !== 'result';
+  if (viewBedah) viewBedah.hidden = target !== 'bedah';
+  if (viewPractice) viewPractice.hidden = target !== 'practice';
   window.scrollTo({ top: 0, behavior: 'instant' });
+  if (target === 'bedah') {
+    requestAnimationFrame(() => positionBedahCallout());
+  } else if (target === 'landing') {
+    requestAnimationFrame(() => positionPromoArrow());
+  }
 }
+
+const bedahMainNav = document.getElementById('bedah-main-nav');
+const btnBedahMobileNav = document.getElementById('btn-bedah-mobile-nav');
+const practiceMainNav = document.getElementById('practice-main-nav');
+const btnPracticeMobileNav = document.getElementById('btn-practice-mobile-nav');
+const examMobileMenu = document.getElementById('exam-mobile-menu');
+const btnExamMobileNav = document.getElementById('btn-exam-mobile-nav');
+
+const MOBILE_NAV_PAIRS = [
+  { btn: btnMobileNav, nav: mainNav },
+  { btn: btnBedahMobileNav, nav: bedahMainNav },
+  { btn: btnPracticeMobileNav, nav: practiceMainNav },
+  { btn: btnExamMobileNav, nav: examMobileMenu }
+];
+
+function syncHamburgerButton(btn, isOpen) {
+  if (!btn) return;
+  btn.setAttribute('aria-expanded', String(isOpen));
+  btn.innerHTML = isOpen ? CLOSE_MENU_ICON_SVG : HAMBURGER_ICON_SVG;
+}
+
+function closeAllMobileNavs() {
+  MOBILE_NAV_PAIRS.forEach(({ btn, nav }) => {
+    if (nav) nav.classList.remove('is-open');
+    syncHamburgerButton(btn, false);
+  });
+}
+
+MOBILE_NAV_PAIRS.forEach(({ btn, nav }) => {
+  if (!btn || !nav) return;
+  syncHamburgerButton(btn, false);
+  btn.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('is-open');
+    syncHamburgerButton(btn, isOpen);
+  });
+  nav.querySelectorAll('a, .nav-mobile-cta').forEach((el) => {
+    el.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      syncHamburgerButton(btn, false);
+    });
+  });
+});
+
+document.querySelectorAll('.js-open-bedah').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeAllMobileNavs();
+    bedahPopupOpen = true;
+    bedahStepIndex = 0;
+    renderBedahPage();
+    switchView('bedah');
+  });
+});
+
+document.querySelectorAll('.js-landing-jump').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeAllMobileNavs();
+    const targetSelector = el.dataset.jump || el.getAttribute('href') || '#top';
+    switchView('landing');
+    if (targetSelector && targetSelector !== '#top') {
+      requestAnimationFrame(() => {
+        const sectionEl = document.querySelector(targetSelector);
+        if (sectionEl) {
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+  });
+});
+
+document.querySelectorAll('.js-open-practice').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    resetPracticeToSetup();
+    switchView('practice');
+  });
+});
+
+document.querySelectorAll('.js-back-home').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    practiceState.active = false;
+    switchView('landing');
+  });
+});
 
 // =========================================================================
 // LANDING PAGE LOGIC
 // =========================================================================
-if (btnMobileNav && mainNav) {
-  btnMobileNav.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('is-open');
-    btnMobileNav.setAttribute('aria-expanded', String(isOpen));
-  });
+function positionPromoArrow() {
+  const container = document.getElementById('bedah-promo-preview');
+  const markEl = document.getElementById('promo-preview-mark');
+  const calloutEl = document.getElementById('promo-preview-callout');
+  const svg = document.getElementById('promo-arrow-svg');
+  const shadowPath = document.getElementById('promo-arrow-shadow');
+  const bodyPath = document.getElementById('promo-arrow-body');
+  const shinePath = document.getElementById('promo-arrow-shine');
+  const motionPath = document.getElementById('promo-arrow-motion');
+  if (!container || !markEl || !calloutEl || !svg || !bodyPath) return;
+  if (viewLanding && viewLanding.hidden) return;
 
-  mainNav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mainNav.classList.remove('is-open');
-      btnMobileNav.setAttribute('aria-expanded', 'false');
-    });
-  });
+  const cRect = container.getBoundingClientRect();
+  if (cRect.width === 0 || cRect.height === 0) return;
+
+  const rects = [...markEl.getClientRects()].filter((r) => r.width > 2 && r.height > 2);
+  const targetRect = rects.length > 0 ? rects[rects.length - 1] : markEl.getBoundingClientRect();
+  const callRect = calloutEl.getBoundingClientRect();
+
+  const endX = Math.max(24, Math.min(cRect.width - 24, targetRect.left - cRect.left + targetRect.width * 0.5));
+  const endY = targetRect.bottom - cRect.top + 5;
+
+  const startX = Math.max(
+    callRect.left - cRect.left + 28,
+    Math.min(callRect.right - cRect.left - 28, callRect.left - cRect.left + callRect.width * 0.48)
+  );
+  const startY = callRect.top - cRect.top - 2;
+
+  if (startY - endY < 16) return;
+
+  const bendSign = endX >= startX ? 1 : -1;
+  svg.setAttribute('width', String(cRect.width));
+  svg.setAttribute('height', String(cRect.height));
+  svg.setAttribute('viewBox', `0 0 ${cRect.width} ${cRect.height}`);
+
+  const paths = buildComicArrowPaths(startX, startY, endX, endY, bendSign);
+  bodyPath.setAttribute('d', paths.body);
+  if (shadowPath) {
+    shadowPath.setAttribute('d', paths.body);
+    shadowPath.setAttribute('transform', 'translate(3, 4)');
+  }
+  if (shinePath) shinePath.setAttribute('d', paths.shine);
+  if (motionPath) motionPath.setAttribute('d', paths.motion);
 }
+
+window.addEventListener('resize', () => {
+  if (viewLanding && !viewLanding.hidden) {
+    requestAnimationFrame(positionPromoArrow);
+  }
+});
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => requestAnimationFrame(positionPromoArrow));
+}
+requestAnimationFrame(positionPromoArrow);
 
 // Navbar active section indicator (scroll spy + click sync)
 function initNavbarScrollSpy() {
@@ -343,138 +618,288 @@ if (btnTogglePalette && questionPaletteEl) {
   });
 }
 
+const MAX_MATERI_COLLAPSED = 4;
+let activeMateriFilter = 'all';
+let isMateriExpanded = false;
+
+function renderMateriGrid() {
+  const matching = [];
+  materiCards.forEach((card) => {
+    const match = activeMateriFilter === 'all' || card.dataset.category === activeMateriFilter;
+    if (match) matching.push(card);
+    card.hidden = true;
+  });
+
+  const limit = isMateriExpanded ? matching.length : MAX_MATERI_COLLAPSED;
+  matching.forEach((card, idx) => {
+    card.hidden = idx >= limit;
+  });
+
+  if (materiExpandWrap && btnMateriExpand) {
+    const needsToggle = matching.length > MAX_MATERI_COLLAPSED;
+    materiExpandWrap.hidden = !needsToggle;
+    btnMateriExpand.setAttribute('aria-expanded', String(isMateriExpanded));
+    btnMateriExpand.classList.toggle('is-expanded', isMateriExpanded);
+    const labelEl = btnMateriExpand.querySelector('.materi-expand-label');
+    if (labelEl) {
+      labelEl.textContent = isMateriExpanded ? 'Tampilkan lebih sedikit' : 'Selengkapnya';
+    }
+  }
+}
+
 filterPills.forEach((pill) => {
   pill.addEventListener('click', () => {
-    const filter = pill.dataset.filter;
+    activeMateriFilter = pill.dataset.filter || 'all';
+    isMateriExpanded = false;
     filterPills.forEach((p) => {
       const active = p === pill;
       p.classList.toggle('is-active', active);
       p.setAttribute('aria-selected', String(active));
     });
-
-    materiCards.forEach((card) => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.hidden = !match;
-    });
+    renderMateriGrid();
   });
 });
 
-// Bedah Soal SKD
+if (btnMateriExpand) {
+  btnMateriExpand.addEventListener('click', () => {
+    isMateriExpanded = !isMateriExpanded;
+    renderMateriGrid();
+  });
+}
+
+renderMateriGrid();
+
+// =========================================================================
+// RIWAYAT TRY OUT RINGKAS (localStorage)
+// =========================================================================
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHistoryEntry(evaluation) {
+  try {
+    const history = loadHistory();
+    const shortDate = new Date().toLocaleDateString('id-ID', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+    history.unshift({
+      date: shortDate,
+      trackLabel: evaluation.track.label,
+      twk: evaluation.stats.TWK.score,
+      tiu: evaluation.stats.TIU.score,
+      tkp: evaluation.stats.TKP.score,
+      total: evaluation.totalScore,
+      passed: Boolean(evaluation.passed)
+    });
+    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history.slice(0, 15)));
+    renderHistorySection();
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function renderHistorySection() {
+  if (!riwayatSection || !riwayatTbody) return;
+  const history = loadHistory();
+  if (history.length === 0) {
+    riwayatSection.hidden = true;
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  history.slice(0, 5).forEach((row) => {
+    const tr = document.createElement('tr');
+
+    const tdDate = document.createElement('td');
+    tdDate.textContent = row.date;
+
+    const tdTrack = document.createElement('td');
+    tdTrack.textContent = row.trackLabel;
+
+    const tdTwk = document.createElement('td');
+    tdTwk.textContent = String(row.twk);
+
+    const tdTiu = document.createElement('td');
+    tdTiu.textContent = String(row.tiu);
+
+    const tdTkp = document.createElement('td');
+    tdTkp.textContent = String(row.tkp);
+
+    const tdTotal = document.createElement('td');
+    const totalStrong = document.createElement('strong');
+    totalStrong.textContent = String(row.total);
+    tdTotal.appendChild(totalStrong);
+
+    const tdStatus = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = `status-badge ${row.passed ? 'is-pass' : 'is-fail'}`;
+    badge.textContent = row.passed ? 'Lulus' : 'Belum Lulus';
+    tdStatus.appendChild(badge);
+
+    tr.append(tdDate, tdTrack, tdTwk, tdTiu, tdTkp, tdTotal, tdStatus);
+    frag.appendChild(tr);
+  });
+
+  riwayatTbody.replaceChildren(frag);
+  riwayatSection.hidden = false;
+}
+
+if (btnClearHistory) {
+  btnClearHistory.addEventListener('click', () => {
+    try { localStorage.removeItem(HISTORY_STORAGE_KEY); } catch {}
+    renderHistorySection();
+  });
+}
+
+renderHistorySection();
+
+// =========================================================================
+// BEDAH SOAL INTERAKTIF (#view-bedah)
+// =========================================================================
+let bedahStepIndex = 0;
+let bedahPopupOpen = true;
+
 function getFilteredBedahItems() {
   if (state.bedahFilter === 'all') return BEDAH_SOAL_DATA;
   return BEDAH_SOAL_DATA.filter((item) => item.category === state.bedahFilter);
 }
 
-function renderBedahTopics() {
-  if (!bedahTopicGrid) return;
+function getActiveBedahItem() {
   const visibleItems = getFilteredBedahItems();
-  if (!visibleItems.some((item) => item.id === state.bedahSelectedId) && visibleItems.length > 0) {
+  if (visibleItems.length === 0) return BEDAH_SOAL_DATA[0];
+  if (!visibleItems.some((item) => item.id === state.bedahSelectedId)) {
     state.bedahSelectedId = visibleItems[0].id;
   }
-
-  const frag = document.createDocumentFragment();
-  visibleItems.forEach((item) => {
-    const active = item.id === state.bedahSelectedId;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `bedah-topic-btn${active ? ' is-active' : ''}`;
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', String(active));
-    btn.dataset.bedahId = item.id;
-
-    const meta = document.createElement('span');
-    meta.className = 'bedah-topic-meta';
-
-    const catEl = document.createElement('span');
-    catEl.className = 'bedah-topic-cat';
-    catEl.textContent = item.category;
-
-    const nameEl = document.createElement('span');
-    nameEl.className = 'bedah-topic-name';
-    nameEl.textContent = item.title;
-
-    meta.append(catEl, nameEl);
-    btn.append(meta);
-
-    btn.addEventListener('click', () => {
-      state.bedahSelectedId = item.id;
-      renderBedahTopics();
-      renderBedahDetail();
-    });
-
-    frag.appendChild(btn);
-  });
-
-  bedahTopicGrid.replaceChildren(frag);
+  return visibleItems.find((item) => item.id === state.bedahSelectedId) || visibleItems[0];
 }
 
-function renderBedahDetail() {
-  if (!bedahDetailCard) return;
+function buildHighlightedPrompt(promptText, guidedSteps) {
+  const frag = document.createDocumentFragment();
+  const promptSteps = (guidedSteps || [])
+    .map((step, idx) => ({ step, idx }))
+    .filter(({ step }) => step.targetType === 'prompt' && step.phrase);
+
+  if (promptSteps.length === 0) {
+    frag.appendChild(document.createTextNode(promptText));
+    return frag;
+  }
+
+  // Match non-overlapping phrases in order of appearance
+  const matches = [];
+  promptSteps.forEach(({ step, idx }) => {
+    const start = promptText.indexOf(step.phrase);
+    if (start !== -1) {
+      matches.push({ start, end: start + step.phrase.length, idx, phrase: step.phrase });
+    }
+  });
+  matches.sort((a, b) => a.start - b.start);
+
+  let cursor = 0;
+  matches.forEach((m) => {
+    if (m.start < cursor) return;
+    if (m.start > cursor) {
+      frag.appendChild(document.createTextNode(promptText.slice(cursor, m.start)));
+    }
+    const mark = document.createElement('mark');
+    mark.className = 'bedah-hl';
+    mark.dataset.hl = `step-${m.idx}`;
+    mark.textContent = m.phrase;
+    frag.appendChild(mark);
+    cursor = m.end;
+  });
+
+  if (cursor < promptText.length) {
+    frag.appendChild(document.createTextNode(promptText.slice(cursor)));
+  }
+  return frag;
+}
+
+function populateBedahSelector() {
+  if (!bedahTopicSelect) return;
   const visibleItems = getFilteredBedahItems();
-  const activeIdx = Math.max(
-    0,
-    visibleItems.findIndex((item) => item.id === state.bedahSelectedId)
-  );
-  const item = visibleItems[activeIdx] || BEDAH_SOAL_DATA[0];
+  const frag = document.createDocumentFragment();
+  visibleItems.forEach((item) => {
+    const opt = document.createElement('option');
+    opt.value = item.id;
+    opt.textContent = `${item.category} - ${item.title}`;
+    opt.selected = item.id === state.bedahSelectedId;
+    frag.appendChild(opt);
+  });
+  bedahTopicSelect.replaceChildren(frag);
+}
+
+function renderBedahPage() {
+  if (!bedahQuestionCard || !bedahDetailExplanation) return;
+  const visibleItems = getFilteredBedahItems();
+  const item = getActiveBedahItem();
   if (!item) return;
+
+  populateBedahSelector();
 
   const pickedLetter = state.bedahSelectedAnswers.get(item.id) || null;
   const hasPicked = Boolean(pickedLetter);
   const isTkp = item.category === 'TKP';
 
-  // Header
+  // 1. Render Question Stage Card (1 Soal per Halaman)
   const head = document.createElement('div');
   head.className = 'bedah-detail-head';
 
-  const headLeft = document.createElement('div');
   const badgesRow = document.createElement('div');
   badgesRow.className = 'bedah-head-badges';
-
   const catTag = document.createElement('span');
   catTag.className = `tag tag-${item.category.toLowerCase()}`;
   catTag.textContent = item.category;
-
   const focusPill = document.createElement('span');
   focusPill.className = 'bedah-focus-pill';
   focusPill.textContent = item.focusTag;
-
   badgesRow.append(catTag, focusPill);
 
-  const titleEl = document.createElement('h3');
+  const titleEl = document.createElement('h2');
   titleEl.textContent = item.title;
-  headLeft.append(badgesRow, titleEl);
-  head.append(headLeft);
+  head.append(badgesRow, titleEl);
 
-  // Kotak Soal & Uji Coba Opsi
   const questionBox = document.createElement('div');
   questionBox.className = 'bedah-question-box';
 
   const kicker = document.createElement('span');
   kicker.className = 'bedah-box-kicker';
-  kicker.textContent = 'Contoh Soal (Klik salah satu opsi untuk menguji jawaban)';
-
-  const promptEl = document.createElement('p');
-  promptEl.className = 'bedah-question-prompt';
-  promptEl.textContent = item.prompt;
-
+  kicker.textContent = 'Klik opsi untuk mencoba menjawab, atau ikuti panduan sorotan';
   questionBox.append(kicker);
 
   if (item.stimulusHtml) {
     const stimDiv = document.createElement('div');
-    stimDiv.className = 'q-stimulus';
+    stimDiv.className = 'q-stimulus bedah-stimulus-target';
+    stimDiv.dataset.hl = 'stimulus';
     stimDiv.innerHTML = item.stimulusHtml;
     questionBox.append(stimDiv);
   }
 
+  const promptEl = document.createElement('p');
+  promptEl.className = 'bedah-question-prompt';
+  promptEl.appendChild(buildHighlightedPrompt(item.prompt, item.guidedSteps));
   questionBox.append(promptEl);
 
   const optionsList = document.createElement('div');
-  optionsList.className = 'bedah-options-list';
+  const isFiguralOpts = Boolean(item.isFiguralOptions || item.options.some((o) => o.html));
+  optionsList.className = isFiguralOpts ? 'bedah-options-list is-figural-options' : 'bedah-options-list';
 
   item.options.forEach((opt) => {
     const optBtn = document.createElement('button');
     optBtn.type = 'button';
-    optBtn.className = 'bedah-opt-btn';
+    optBtn.className = isFiguralOpts ? 'bedah-opt-btn is-figural-opt' : 'bedah-opt-btn';
+    optBtn.dataset.hl = `option-${opt.letter}`;
+    if (isFiguralOpts && opt.text) {
+      optBtn.setAttribute('aria-label', `Opsi ${opt.letter}: ${opt.text}`);
+      optBtn.title = opt.text;
+    }
 
     if (hasPicked) {
       if (isTkp) {
@@ -490,10 +915,16 @@ function renderBedahDetail() {
     letterEl.className = 'bedah-opt-letter';
     letterEl.textContent = opt.letter;
 
-    const textEl = document.createElement('span');
-    textEl.textContent = opt.text;
-
-    optBtn.append(letterEl, textEl);
+    if (opt.html) {
+      const figEl = document.createElement('span');
+      figEl.className = 'bedah-opt-figural';
+      figEl.innerHTML = opt.html;
+      optBtn.append(letterEl, figEl);
+    } else {
+      const textEl = document.createElement('span');
+      textEl.textContent = opt.text;
+      optBtn.append(letterEl, textEl);
+    }
 
     if (hasPicked) {
       if (isTkp) {
@@ -511,7 +942,7 @@ function renderBedahDetail() {
 
     optBtn.addEventListener('click', () => {
       state.bedahSelectedAnswers.set(item.id, opt.letter);
-      renderBedahDetail();
+      renderBedahPage();
     });
 
     optionsList.append(optBtn);
@@ -529,7 +960,7 @@ function renderBedahDetail() {
         feedbackEl.textContent = `Pilihan ${pickedLetter} meraih nilai tertinggi (+5 poin).`;
       } else {
         feedbackEl.classList.add('is-mid');
-        feedbackEl.textContent = `Pilihan ${pickedLetter} bernilai +${chosenOpt.score} poin. Opsi dengan poin tertinggi (5) adalah ${item.correctLetter}.`;
+        feedbackEl.textContent = `Pilihan ${pickedLetter} bernilai +${chosenOpt.score} poin. Poin tertinggi (5) adalah ${item.correctLetter}.`;
       }
     } else if (pickedLetter === item.correctLetter) {
       feedbackEl.classList.add('is-good');
@@ -541,7 +972,9 @@ function renderBedahDetail() {
     questionBox.append(feedbackEl);
   }
 
-  // Penjabaran Maksud Soal & Tips Trik Efisien
+  bedahQuestionCard.replaceChildren(head, questionBox);
+
+  // 2. Render Detailed Explanation Card Below
   const breakdownGrid = document.createElement('div');
   breakdownGrid.className = 'bedah-breakdown-grid';
 
@@ -556,59 +989,254 @@ function renderBedahDetail() {
   const tipsBox = document.createElement('section');
   tipsBox.className = 'bedah-analysis-box is-tips';
   const tipsTitle = document.createElement('h4');
-  tipsTitle.textContent = 'Tips & Trik Pengerjaan Efisien';
+  tipsTitle.textContent = 'Tips & Trik (Klik untuk sorot langkah)';
   const tipsList = document.createElement('ul');
   tipsList.className = 'bedah-tips-list';
-  item.tipsTrik.forEach((stepText) => {
+  (item.guidedSteps || []).forEach((step, idx) => {
     const li = document.createElement('li');
-    li.textContent = stepText;
+    const stepBtn = document.createElement('button');
+    stepBtn.type = 'button';
+    stepBtn.className = 'bedah-tip-jump';
+    stepBtn.textContent = `${step.title}: ${step.text}`;
+    stepBtn.addEventListener('click', () => {
+      bedahStepIndex = idx;
+      bedahPopupOpen = true;
+      positionBedahCallout();
+    });
+    li.appendChild(stepBtn);
     tipsList.append(li);
   });
   tipsBox.append(tipsTitle, tipsList);
 
   breakdownGrid.append(intentBox, tipsBox);
 
-  // Pembahasan & Kunci Jawaban
   const keyBox = document.createElement('section');
   keyBox.className = 'bedah-analysis-box is-key';
   const keyTitle = document.createElement('h4');
   keyTitle.textContent = isTkp
-    ? `Kunci Poin Tertinggi (Opsi ${item.correctLetter} — 5 Poin)`
-    : `Kunci Jawaban (Opsi ${item.correctLetter})`;
+    ? `Pembahasan Lengkap & Kunci Poin Tertinggi (Opsi ${item.correctLetter} - 5 Poin)`
+    : `Pembahasan Lengkap & Kunci Jawaban (Opsi ${item.correctLetter})`;
   const keyText = document.createElement('p');
   keyText.textContent = item.pembahasan;
   keyBox.append(keyTitle, keyText);
 
-  // Footer navigasi antar materi
-  const footer = document.createElement('div');
-  footer.className = 'bedah-detail-footer';
+  bedahDetailExplanation.replaceChildren(breakdownGrid, keyBox);
 
-  const btnPrev = document.createElement('button');
-  btnPrev.type = 'button';
-  btnPrev.className = 'btn btn-outline btn-sm';
-  btnPrev.textContent = '← Sebelumnya';
-  btnPrev.disabled = visibleItems.length <= 1;
-  btnPrev.addEventListener('click', () => {
-    const prevIdx = (activeIdx - 1 + visibleItems.length) % visibleItems.length;
-    state.bedahSelectedId = visibleItems[prevIdx].id;
-    renderBedahTopics();
-    renderBedahDetail();
+  if (btnBedahPrev) btnBedahPrev.disabled = visibleItems.length <= 1;
+  if (btnBedahNext) btnBedahNext.disabled = visibleItems.length <= 1;
+
+  requestAnimationFrame(positionBedahCallout);
+}
+
+function getTargetElementForStep(item, step, stepIdx) {
+  if (!bedahQuestionCard || !step) return null;
+  if (step.targetType === 'stimulus') {
+    return bedahQuestionCard.querySelector('[data-hl="stimulus"]');
+  }
+  if (step.targetType === 'option' && step.letter) {
+    return bedahQuestionCard.querySelector(`[data-hl="option-${step.letter}"]`);
+  }
+  if (step.targetType === 'prompt') {
+    return bedahQuestionCard.querySelector(`[data-hl="step-${stepIdx}"]`);
+  }
+  return null;
+}
+
+const COMIC_VARIANTS = ['yellow', 'cyan', 'mint'];
+const COMIC_ARROW_FILLS = ['#facc15', '#38bdf8', '#facc15'];
+
+function quadPoint(p0x, p0y, cx, cy, p1x, p1y, t) {
+  const mt = 1 - t;
+  return {
+    x: mt * mt * p0x + 2 * mt * t * cx + t * t * p1x,
+    y: mt * mt * p0y + 2 * mt * t * cy + t * t * p1y
+  };
+}
+
+function buildComicArrowPaths(startX, startY, endX, endY, bendSign) {
+  const dx = endX - startX;
+  const dy = endY - startY;
+  const dist = Math.max(36, Math.hypot(dx, dy));
+  const ux = dx / dist;
+  const uy = dy / dist;
+
+  // Consistent left-hand normal for shaft thickness
+  const mnX = -uy;
+  const mnY = ux;
+
+  // Curve control point bowed gently toward bendSign side
+  const bow = Math.min(44, Math.max(22, dist * 0.3));
+  const cx = (startX + endX) / 2 + mnX * bendSign * bow;
+  const cy = (startY + endY) / 2 + mnY * bendSign * bow;
+
+  // Tangent at tip (end of quadratic Bezier)
+  const tx = endX - cx;
+  const ty = endY - cy;
+  const tLen = Math.max(1, Math.hypot(tx, ty));
+  const tux = tx / tLen;
+  const tuy = ty / tLen;
+  const tnx = -tuy;
+  const tny = tux;
+
+  const headLen = Math.min(24, Math.max(16, dist * 0.28));
+  const headHalfW = headLen * 0.68;
+  const shaftHalfW = headLen * 0.3;
+
+  const neckX = endX - tux * headLen;
+  const neckY = endY - tuy * headLen;
+
+  const nLx = neckX + tnx * shaftHalfW;
+  const nLy = neckY + tny * shaftHalfW;
+  const nRx = neckX - tnx * shaftHalfW;
+  const nRy = neckY - tny * shaftHalfW;
+
+  const wLx = neckX - tux * 3 + tnx * headHalfW;
+  const wLy = neckY - tuy * 3 + tny * headHalfW;
+  const wRx = neckX - tux * 3 - tnx * headHalfW;
+  const wRy = neckY - tuy * 3 - tny * headHalfW;
+
+  const cLx = cx + mnX * (shaftHalfW * 0.58);
+  const cLy = cy + mnY * (shaftHalfW * 0.58);
+  const cRx = cx - mnX * (shaftHalfW * 0.58);
+  const cRy = cy - mnY * (shaftHalfW * 0.58);
+
+  const r = (v) => Math.round(v * 10) / 10;
+  const body =
+    `M ${r(startX)} ${r(startY)} ` +
+    `Q ${r(cLx)} ${r(cLy)} ${r(nLx)} ${r(nLy)} ` +
+    `L ${r(wLx)} ${r(wLy)} L ${r(endX)} ${r(endY)} L ${r(wRx)} ${r(wRy)} ` +
+    `L ${r(nRx)} ${r(nRy)} Q ${r(cRx)} ${r(cRy)} ${r(startX)} ${r(startY)} Z`;
+
+  // Glossy inner highlight arc near convex side
+  const sh1 = quadPoint(startX, startY, cx, cy, neckX, neckY, 0.35);
+  const shM = quadPoint(startX, startY, cx, cy, neckX, neckY, 0.62);
+  const sh2 = quadPoint(startX, startY, cx, cy, neckX, neckY, 0.86);
+  const shine = `M ${r(sh1.x)} ${r(sh1.y)} Q ${r(shM.x)} ${r(shM.y)} ${r(sh2.x)} ${r(sh2.y)}`;
+
+  // Outer comic motion accent line on convex back of curve
+  const mOff = bendSign * (shaftHalfW + 6.5);
+  const m1 = quadPoint(startX, startY, cx + mnX * mOff, cy + mnY * mOff, neckX, neckY, 0.16);
+  const mM = quadPoint(startX, startY, cx + mnX * mOff, cy + mnY * mOff, neckX, neckY, 0.44);
+  const m2 = quadPoint(startX, startY, cx + mnX * mOff, cy + mnY * mOff, neckX, neckY, 0.72);
+  const motion = `M ${r(m1.x + mnX * mOff * 0.4)} ${r(m1.y + mnY * mOff * 0.4)} Q ${r(mM.x + mnX * mOff * 0.5)} ${r(mM.y + mnY * mOff * 0.5)} ${r(m2.x + mnX * mOff * 0.35)} ${r(m2.y + mnY * mOff * 0.35)}`;
+
+  return { body, shine, motion };
+}
+
+function positionBedahCallout() {
+  if (!bedahStage || !bedahCalloutPopup || !bedahArrowSvg || !bedahArrowBody) return;
+  const spotlightBackdrop = document.getElementById('bedah-spotlight-backdrop');
+  if (viewBedah && viewBedah.hidden) {
+    if (spotlightBackdrop) spotlightBackdrop.hidden = true;
+    return;
+  }
+
+  // Clear previous highlight rings
+  bedahStage.querySelectorAll('.is-spotlight-target').forEach((el) => {
+    el.classList.remove('is-spotlight-target');
   });
 
-  const btnNext = document.createElement('button');
-  btnNext.type = 'button';
-  btnNext.className = 'btn btn-primary btn-sm';
-  btnNext.textContent = 'Selanjutnya →';
-  btnNext.disabled = visibleItems.length <= 1;
-  btnNext.addEventListener('click', () => {
-    const nextIdx = (activeIdx + 1) % visibleItems.length;
-    state.bedahSelectedId = visibleItems[nextIdx].id;
-    renderBedahTopics();
-    renderBedahDetail();
-  });
+  const item = getActiveBedahItem();
+  const steps = item?.guidedSteps || [];
+  if (!bedahPopupOpen || steps.length === 0) {
+    bedahCalloutPopup.hidden = true;
+    bedahArrowSvg.style.display = 'none';
+    if (spotlightBackdrop) spotlightBackdrop.hidden = true;
+    return;
+  }
 
-  footer.append(btnPrev, btnNext);
-  bedahDetailCard.replaceChildren(head, questionBox, breakdownGrid, keyBox, footer);
+  if (spotlightBackdrop) spotlightBackdrop.hidden = false;
+
+  if (bedahStepIndex < 0) bedahStepIndex = 0;
+  if (bedahStepIndex >= steps.length) bedahStepIndex = steps.length - 1;
+
+  const step = steps[bedahStepIndex];
+  bedahCalloutPopup.dataset.comicVariant = COMIC_VARIANTS[bedahStepIndex % COMIC_VARIANTS.length];
+  bedahCalloutStep.textContent = `Langkah ${bedahStepIndex + 1} / ${steps.length}`;
+  bedahCalloutTitle.textContent = step.title;
+  bedahCalloutText.textContent = step.text;
+
+  if (btnBedahStepPrev) btnBedahStepPrev.disabled = bedahStepIndex === 0;
+  if (btnBedahStepNext) {
+    btnBedahStepNext.textContent = bedahStepIndex === steps.length - 1 ? 'Selesai' : 'Berikutnya';
+  }
+
+  const targetEl = getTargetElementForStep(item, step, bedahStepIndex);
+  bedahCalloutPopup.hidden = false;
+
+  if (!targetEl) {
+    bedahArrowSvg.style.display = 'none';
+    bedahCalloutPopup.style.top = '28px';
+    bedahCalloutPopup.style.left = '18px';
+    return;
+  }
+
+  targetEl.classList.add('is-spotlight-target');
+
+  const stageRect = bedahStage.getBoundingClientRect();
+  const bedahHeader = viewBedah ? viewBedah.querySelector('.site-header') : null;
+  const headerBottom = bedahHeader ? bedahHeader.getBoundingClientRect().bottom : 72;
+  const minSafeTop = Math.max(28, headerBottom - stageRect.top + 30);
+
+  const inlineRects = targetEl.tagName === 'MARK' ? Array.from(targetEl.getClientRects()) : [];
+  const baseRect = inlineRects.length > 0 ? inlineRects[0] : targetEl.getBoundingClientRect();
+  const lastRect = inlineRects.length > 0 ? inlineRects[inlineRects.length - 1] : baseRect;
+  const popupRect = bedahCalloutPopup.getBoundingClientRect();
+
+  const baseTop = baseRect.top - stageRect.top;
+  const stageW = stageRect.width;
+  const popupW = Math.min(popupRect.width || 340, stageW - 36);
+  const popupH = popupRect.height || 185;
+
+  const gap = stageW >= 780 ? 64 : 54;
+  const canPlaceAbove = baseTop - popupH - gap >= minSafeTop;
+  const placeAbove = canPlaceAbove && (stageW >= 780 || baseTop > stageRect.height * 0.48);
+
+  // Use first line rect if popup is above, last line rect if popup is below
+  const anchorRect = placeAbove ? baseRect : lastRect;
+  const relTop = anchorRect.top - stageRect.top;
+  const relBottom = anchorRect.bottom - stageRect.top;
+  const relLeft = anchorRect.left - stageRect.left;
+  const relRight = anchorRect.right - stageRect.left;
+  const targetMidX = (relLeft + relRight) / 2;
+
+  const popTop = placeAbove
+    ? Math.max(minSafeTop, relTop - popupH - gap)
+    : Math.max(minSafeTop, relBottom + gap);
+  const popLeft = stageW >= 780
+    ? Math.max(20, Math.min(stageW - popupW - 20, targetMidX - popupW / 2))
+    : Math.max(18, (stageW - popupW) / 2);
+
+  bedahCalloutPopup.style.left = `${Math.round(popLeft)}px`;
+  bedahCalloutPopup.style.top = `${Math.round(popTop)}px`;
+
+  // Draw dynamic tapered curved comic arrow from pop-up edge to the exact highlighted target
+  const svgH = Math.max(stageRect.height, popTop + popupH + 28);
+  bedahArrowSvg.style.display = 'block';
+  bedahArrowSvg.setAttribute('viewBox', `0 0 ${Math.round(stageW)} ${Math.round(svgH)}`);
+  bedahArrowSvg.style.height = `${Math.round(svgH)}px`;
+
+  const isPopupBelow = !placeAbove;
+  const popCenterX = popLeft + popupW / 2;
+  // Offset startX slightly from targetMidX so the comic arrow has a dynamic sweeping angle
+  const desiredOffset = targetMidX > stageW * 0.55 ? -26 : 26;
+  const startX = Math.max(popLeft + 36, Math.min(popLeft + popupW - 36, popCenterX + desiredOffset));
+  const startY = isPopupBelow ? popTop + 2 : popTop + popupH - 2;
+  const endX = targetMidX;
+  const endY = isPopupBelow ? relBottom + 4 : relTop - 4;
+  const bendSign = startX <= endX ? 1 : -1;
+
+  const { body, shine, motion } = buildComicArrowPaths(startX, startY, endX, endY, bendSign);
+  const arrowFill = COMIC_ARROW_FILLS[bedahStepIndex % COMIC_ARROW_FILLS.length];
+
+  bedahArrowBody.setAttribute('d', body);
+  bedahArrowBody.setAttribute('fill', arrowFill);
+  if (bedahArrowShadow) {
+    bedahArrowShadow.setAttribute('d', body);
+    bedahArrowShadow.setAttribute('transform', 'translate(3, 4)');
+  }
+  if (bedahArrowShine) bedahArrowShine.setAttribute('d', shine);
+  if (bedahArrowMotion) bedahArrowMotion.setAttribute('d', motion);
 }
 
 bedahFilterPills.forEach((pill) => {
@@ -619,13 +1247,387 @@ bedahFilterPills.forEach((pill) => {
       p.classList.toggle('is-active', active);
       p.setAttribute('aria-selected', String(active));
     });
-    renderBedahTopics();
-    renderBedahDetail();
+    bedahStepIndex = 0;
+    bedahPopupOpen = true;
+    renderBedahPage();
   });
 });
 
-renderBedahTopics();
-renderBedahDetail();
+if (bedahTopicSelect) {
+  bedahTopicSelect.addEventListener('change', () => {
+    state.bedahSelectedId = bedahTopicSelect.value;
+    bedahStepIndex = 0;
+    bedahPopupOpen = true;
+    renderBedahPage();
+  });
+}
+
+if (btnBedahPrev) {
+  btnBedahPrev.addEventListener('click', () => {
+    const visibleItems = getFilteredBedahItems();
+    if (visibleItems.length <= 1) return;
+    const idx = visibleItems.findIndex((i) => i.id === state.bedahSelectedId);
+    const prevIdx = (idx - 1 + visibleItems.length) % visibleItems.length;
+    state.bedahSelectedId = visibleItems[prevIdx].id;
+    bedahStepIndex = 0;
+    bedahPopupOpen = true;
+    renderBedahPage();
+  });
+}
+
+if (btnBedahNext) {
+  btnBedahNext.addEventListener('click', () => {
+    const visibleItems = getFilteredBedahItems();
+    if (visibleItems.length <= 1) return;
+    const idx = visibleItems.findIndex((i) => i.id === state.bedahSelectedId);
+    const nextIdx = (idx + 1) % visibleItems.length;
+    state.bedahSelectedId = visibleItems[nextIdx].id;
+    bedahStepIndex = 0;
+    bedahPopupOpen = true;
+    renderBedahPage();
+  });
+}
+
+if (btnBedahPopupClose) {
+  btnBedahPopupClose.addEventListener('click', () => {
+    bedahPopupOpen = false;
+    positionBedahCallout();
+  });
+}
+
+if (btnBedahReplay) {
+  btnBedahReplay.addEventListener('click', () => {
+    bedahStepIndex = 0;
+    bedahPopupOpen = true;
+    positionBedahCallout();
+  });
+}
+
+if (btnBedahStepPrev) {
+  btnBedahStepPrev.addEventListener('click', () => {
+    if (bedahStepIndex > 0) {
+      bedahStepIndex -= 1;
+      positionBedahCallout();
+    }
+  });
+}
+
+if (btnBedahStepNext) {
+  btnBedahStepNext.addEventListener('click', () => {
+    const item = getActiveBedahItem();
+    const steps = item?.guidedSteps || [];
+    if (bedahStepIndex < steps.length - 1) {
+      bedahStepIndex += 1;
+      positionBedahCallout();
+    } else {
+      bedahPopupOpen = false;
+      positionBedahCallout();
+    }
+  });
+}
+
+window.addEventListener('resize', () => {
+  if (viewBedah && !viewBedah.hidden && bedahPopupOpen) {
+    requestAnimationFrame(positionBedahCallout);
+  }
+});
+
+// =========================================================================
+// MODE LATIHAN FOKUS (#view-practice)
+// =========================================================================
+const practiceState = {
+  active: false,
+  category: 'all',
+  count: 10,
+  instantFeedback: true,
+  questions: [],
+  currentIndex: 0,
+  answers: new Map(),
+  startTimeMs: 0
+};
+
+function resetPracticeToSetup() {
+  practiceState.active = false;
+  if (practiceSetup) practiceSetup.hidden = false;
+  if (practiceWorkspace) practiceWorkspace.hidden = true;
+  if (practiceSummary) practiceSummary.hidden = true;
+}
+
+practiceCatBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    practiceState.category = btn.dataset.practiceCat || 'all';
+    practiceCatBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+  });
+});
+
+practiceCountBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    practiceState.count = Number(btn.dataset.practiceCount) || 10;
+    practiceCountBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+  });
+});
+
+function renderPracticeQuestion() {
+  const q = practiceState.questions[practiceState.currentIndex];
+  if (!q) return;
+
+  const total = practiceState.questions.length;
+  const num = practiceState.currentIndex + 1;
+
+  if (practiceProgressText) practiceProgressText.textContent = `Soal ${num} / ${total}`;
+  if (practiceProgressFill) practiceProgressFill.style.inlineSize = `${Math.round((num / total) * 100)}%`;
+
+  if (practiceQTag) {
+    practiceQTag.className = `tag tag-${q.category.toLowerCase()}`;
+    practiceQTag.textContent = q.category;
+  }
+  if (practiceQSubtopic) practiceQSubtopic.textContent = q.subtopic || '';
+  if (practiceQPrompt) practiceQPrompt.textContent = q.prompt;
+
+  if (practiceQStimulus) {
+    if (q.stimulusHtml) {
+      practiceQStimulus.innerHTML = q.stimulusHtml;
+      practiceQStimulus.hidden = false;
+    } else {
+      practiceQStimulus.innerHTML = '';
+      practiceQStimulus.hidden = true;
+    }
+  }
+
+  const selectedLetter = practiceState.answers.get(q.number) || null;
+  const showInstant = practiceState.instantFeedback && Boolean(selectedLetter);
+
+  if (practiceOptionsList) {
+    practiceOptionsList.className = `options-list${q.isFiguralOptions ? ' is-figural-options' : ''}`;
+    const frag = document.createDocumentFragment();
+
+    q.options.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-item practice-opt-btn';
+      if (selectedLetter === opt.letter) btn.classList.add('is-selected');
+
+      if (showInstant) {
+        if (q.category === 'TKP') {
+          if (opt.score === 5) btn.classList.add('is-correct');
+        } else if (opt.isCorrect) {
+          btn.classList.add('is-correct');
+        } else if (selectedLetter === opt.letter) {
+          btn.classList.add('is-wrong');
+        }
+      }
+
+      const keySpan = document.createElement('span');
+      keySpan.className = 'option-letter';
+      keySpan.textContent = opt.letter;
+
+      const contentSpan = document.createElement('span');
+      contentSpan.className = 'option-content';
+      if (opt.html || opt.svgHtml) contentSpan.innerHTML = opt.html || opt.svgHtml;
+      else contentSpan.textContent = opt.text;
+
+      btn.append(keySpan, contentSpan);
+      btn.addEventListener('click', () => {
+        practiceState.answers.set(q.number, opt.letter);
+        renderPracticeQuestion();
+      });
+
+      frag.appendChild(btn);
+    });
+
+    practiceOptionsList.replaceChildren(frag);
+  }
+
+  if (practiceFeedback) {
+    if (showInstant) {
+      const chosenOpt = q.options.find((o) => o.letter === selectedLetter);
+      const fbTitle = document.createElement('strong');
+      const fbDesc = document.createElement('p');
+
+      if (q.category === 'TKP' && chosenOpt) {
+        const bestOpt = q.options.find((o) => o.score === 5);
+        fbTitle.textContent = `Pilihan ${selectedLetter} bernilai ${chosenOpt.score} poin${bestOpt ? ` (Poin 5: ${bestOpt.letter})` : ''}`;
+        practiceFeedback.className = `practice-feedback ${chosenOpt.score === 5 ? 'is-good' : 'is-mid'}`;
+      } else {
+        const bestOpt = q.options.find((o) => o.isCorrect);
+        const isCorrect = Boolean(chosenOpt?.isCorrect);
+        fbTitle.textContent = isCorrect
+          ? `Benar! (${selectedLetter})`
+          : `Belum tepat. Kunci jawaban: ${bestOpt?.letter || '-'}`;
+        practiceFeedback.className = `practice-feedback ${isCorrect ? 'is-good' : 'is-warn'}`;
+      }
+
+      fbDesc.textContent = q.explanation || '';
+      practiceFeedback.replaceChildren(fbTitle, fbDesc);
+      practiceFeedback.hidden = false;
+    } else {
+      practiceFeedback.hidden = true;
+    }
+  }
+
+  if (btnPracticePrev) btnPracticePrev.disabled = practiceState.currentIndex === 0;
+  if (btnPracticeNext) {
+    btnPracticeNext.textContent = practiceState.currentIndex === total - 1 ? 'Selesai Latihan' : 'Selanjutnya';
+  }
+}
+
+function finishPracticeSession() {
+  practiceState.active = false;
+  if (practiceWorkspace) practiceWorkspace.hidden = true;
+  if (practiceSummary) practiceSummary.hidden = false;
+
+  const elapsedSec = Math.max(1, Math.round((Date.now() - practiceState.startTimeMs) / 1000));
+  const mins = Math.floor(elapsedSec / 60);
+  const secs = elapsedSec % 60;
+
+  let totalScore = 0;
+  let maxScore = practiceState.questions.length * 5;
+  let correctCount = 0;
+  let answeredCount = 0;
+
+  practiceState.questions.forEach((q) => {
+    const letter = practiceState.answers.get(q.number);
+    if (!letter) return;
+    answeredCount++;
+    const opt = q.options.find((o) => o.letter === letter);
+    if (!opt) return;
+    if (q.category === 'TKP') {
+      totalScore += opt.score || 0;
+      if (opt.score === 5) correctCount++;
+    } else if (opt.isCorrect) {
+      totalScore += 5;
+      correctCount++;
+    }
+  });
+
+  if (practiceSummaryStats) {
+    const items = [
+      { label: 'Skor Diperoleh', value: `${totalScore} / ${maxScore}` },
+      { label: 'Optimal / Benar', value: `${correctCount} dari ${practiceState.questions.length}` },
+      { label: 'Dijawab', value: `${answeredCount} soal` },
+      { label: 'Durasi', value: `${mins}m ${secs}d` }
+    ];
+    const frag = document.createDocumentFragment();
+    items.forEach((it) => {
+      const box = document.createElement('div');
+      box.className = 'res-meta-item';
+      const s = document.createElement('span');
+      s.textContent = it.label;
+      const st = document.createElement('strong');
+      st.textContent = it.value;
+      box.append(s, st);
+      frag.appendChild(box);
+    });
+    practiceSummaryStats.replaceChildren(frag);
+  }
+}
+
+if (btnStartPractice) {
+  btnStartPractice.addEventListener('click', () => {
+    practiceState.instantFeedback = Boolean(practiceInstantCheck?.checked);
+    practiceState.questions = generatePracticePacket(practiceState.category, practiceState.count);
+    practiceState.currentIndex = 0;
+    practiceState.answers = new Map();
+    practiceState.startTimeMs = Date.now();
+    practiceState.active = true;
+
+    if (practiceSetup) practiceSetup.hidden = true;
+    if (practiceSummary) practiceSummary.hidden = true;
+    if (practiceWorkspace) practiceWorkspace.hidden = false;
+    renderPracticeQuestion();
+  });
+}
+
+if (btnPracticePrev) {
+  btnPracticePrev.addEventListener('click', () => {
+    if (practiceState.currentIndex > 0) {
+      practiceState.currentIndex -= 1;
+      renderPracticeQuestion();
+    }
+  });
+}
+
+if (btnPracticeNext) {
+  btnPracticeNext.addEventListener('click', () => {
+    if (practiceState.currentIndex < practiceState.questions.length - 1) {
+      practiceState.currentIndex += 1;
+      renderPracticeQuestion();
+    } else {
+      finishPracticeSession();
+    }
+  });
+}
+
+if (btnFinishPractice) {
+  btnFinishPractice.addEventListener('click', finishPracticeSession);
+}
+
+if (btnPracticeAgain) {
+  btnPracticeAgain.addEventListener('click', resetPracticeToSetup);
+}
+
+// =========================================================================
+// KEYBOARD SHORTCUTS (UJIAN & LATIHAN)
+// =========================================================================
+document.addEventListener('keydown', (e) => {
+  const tag = e.target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (document.querySelector('dialog[open]')) return;
+
+  const keyUpper = e.key.toUpperCase();
+  const letterMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E', A: 'A', B: 'B', C: 'C', D: 'D', E: 'E' };
+
+  if (state.examActive && viewExam && !viewExam.hidden) {
+    if (letterMap[keyUpper]) {
+      const q = state.questions[state.currentIndex];
+      const letter = letterMap[keyUpper];
+      if (q && q.options.some((o) => o.letter === letter)) {
+        state.answers.set(q.number, letter);
+        renderCurrentQuestion();
+        refreshPaletteBox(q.number);
+        updatePaletteCounters();
+      }
+      return;
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1);
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (state.currentIndex < state.questions.length - 1) goToQuestion(state.currentIndex + 1);
+      return;
+    }
+    if (keyUpper === 'R') {
+      btnToggleRagu?.click();
+    }
+    return;
+  }
+
+  if (practiceState.active && viewPractice && !viewPractice.hidden) {
+    if (letterMap[keyUpper]) {
+      const q = practiceState.questions[practiceState.currentIndex];
+      const letter = letterMap[keyUpper];
+      if (q && q.options.some((o) => o.letter === letter)) {
+        practiceState.answers.set(q.number, letter);
+        renderPracticeQuestion();
+      }
+      return;
+    }
+    if (e.key === 'ArrowLeft' && practiceState.currentIndex > 0) {
+      e.preventDefault();
+      practiceState.currentIndex -= 1;
+      renderPracticeQuestion();
+      return;
+    }
+    if (e.key === 'ArrowRight' && practiceState.currentIndex < practiceState.questions.length - 1) {
+      e.preventDefault();
+      practiceState.currentIndex += 1;
+      renderPracticeQuestion();
+    }
+  }
+});
 
 document.querySelectorAll('.js-open-start').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -1079,6 +2081,7 @@ async function finalizeExam() {
   });
 
   state.lastResult = evaluation;
+  saveHistoryEntry(evaluation);
   state.lastCompletedMeta = {
     participantName: state.participantName,
     usedDurationText: `${Math.floor(usedSeconds / 60)} menit ${usedSeconds % 60} detik`,
@@ -1090,10 +2093,34 @@ async function finalizeExam() {
   switchView('result');
 }
 
+function getScoreTier(res) {
+  const { track, stats, totalScore, passed } = res;
+  if (!passed) return 'fail';
+
+  if (track.mode === 'per_subtest') {
+    const isBorderline =
+      totalScore < 340 ||
+      stats.TWK.score - track.twkMin < 10 ||
+      stats.TIU.score - track.tiuMin < 10 ||
+      stats.TKP.score - track.tkpMin < 10;
+    return isBorderline ? 'warning' : 'pass';
+  }
+
+  const isBorderline =
+    totalScore - track.cumulativeMin < 25 ||
+    stats.TIU.score - track.tiuMin < 10;
+  return isBorderline ? 'warning' : 'pass';
+}
+
 function renderResultView(res, meta) {
   const { track, stats, totalScore, passed, twkPassed, tiuPassed, tkpPassed, cumulativePassed } = res;
 
   document.getElementById('res-total-score').textContent = String(totalScore);
+  const scoreBox = document.getElementById('res-total-score-box');
+  if (scoreBox) {
+    const tier = getScoreTier(res);
+    scoreBox.className = `total-score-box is-${tier}`;
+  }
   document.getElementById('res-name').textContent = meta.participantName;
   document.getElementById('res-track').textContent = track.label;
   document.getElementById('res-duration').textContent = meta.usedDurationText;
@@ -1187,81 +2214,103 @@ function renderWeaknessAnalysis() {
   });
   weaknessSummaryEl.replaceChildren(summaryFrag);
 
-  // 2. Kartu Analisis Subtopik
+  // 2. Kartu Analisis Subtopik (dikelompokkan per TWK, TIU, TKP agar tidak acak)
   const showAll = state.activeWeaknessFilter === 'all';
   const items = showAll ? subtopics : weakSubtopics;
-  const cardsFrag = document.createDocumentFragment();
+  const groupsFrag = document.createDocumentFragment();
 
   if (!showAll && items.length === 0) {
     const emptyState = document.createElement('div');
     emptyState.className = 'weakness-empty-state';
     emptyState.textContent =
       'Luar biasa! Tidak ada subtopik dengan capaian di bawah 80%. Klik "Semua Topik" jika ingin melihat rincian seluruh materi.';
-    cardsFrag.appendChild(emptyState);
-    weaknessCardsEl.replaceChildren(cardsFrag);
+    groupsFrag.appendChild(emptyState);
+    weaknessCardsEl.replaceChildren(groupsFrag);
     return;
   }
 
-  items.forEach((topic) => {
-    const card = document.createElement('article');
-    card.className = `weakness-card priority-${topic.priority}`;
+  const CATEGORY_META = [
+    { key: 'TWK', label: 'Tes Wawasan Kebangsaan' },
+    { key: 'TIU', label: 'Tes Intelegensia Umum' },
+    { key: 'TKP', label: 'Tes Karakteristik Pribadi' }
+  ];
 
-    const head = document.createElement('div');
-    head.className = 'weakness-card-head';
+  CATEGORY_META.forEach(({ key, label }) => {
+    const catItems = items.filter((topic) => topic.category === key);
+    if (catItems.length === 0) return;
 
-    const titleWrap = document.createElement('div');
-    titleWrap.className = 'weakness-card-title-wrap';
+    const groupSection = document.createElement('div');
+    groupSection.className = 'weakness-category-group';
 
-    const catTag = document.createElement('span');
-    catTag.className = `tag tag-${topic.category.toLowerCase()}`;
-    catTag.style.alignSelf = 'flex-start';
-    catTag.textContent = topic.category;
+    const groupHead = document.createElement('div');
+    groupHead.className = 'weakness-group-header';
 
-    const titleEl = document.createElement('h3');
-    titleEl.textContent = topic.subtopic;
+    const groupTag = document.createElement('span');
+    groupTag.className = `tag tag-${key.toLowerCase()}`;
+    groupTag.textContent = key;
 
-    titleWrap.append(catTag, titleEl);
+    const groupTitle = document.createElement('h3');
+    groupTitle.textContent = label;
 
-    const priorityBadge = document.createElement('span');
-    priorityBadge.className = `weakness-priority-badge is-${topic.priority}`;
-    priorityBadge.textContent = topic.priorityLabel;
+    groupHead.append(groupTag, groupTitle);
 
-    head.append(titleWrap, priorityBadge);
+    const grid = document.createElement('div');
+    grid.className = 'weakness-grid';
 
-    const metrics = document.createElement('div');
-    metrics.className = 'weakness-metrics';
-    const scoreText = document.createElement('span');
-    scoreText.innerHTML = `Skor Topik: <strong>${topic.earnedPoints} / ${topic.maxPoints}</strong> (${topic.pct}%)`;
-    const lostText = document.createElement('span');
-    lostText.textContent = topic.lostPoints > 0 ? `Kehilangan ${topic.lostPoints} poin` : 'Skor penuh';
-    metrics.append(scoreText, lostText);
+    catItems.forEach((topic) => {
+      const card = document.createElement('article');
+      card.className = `weakness-card priority-${topic.priority}`;
 
-    const barTrack = document.createElement('div');
-    barTrack.className = 'weakness-bar-track';
-    const barFill = document.createElement('div');
-    barFill.className = `weakness-bar-fill is-${topic.priority}`;
-    barFill.style.inlineSize = `${topic.pct}%`;
-    barTrack.appendChild(barFill);
+      const head = document.createElement('div');
+      head.className = 'weakness-card-head';
 
-    const detail = document.createElement('div');
-    detail.className = 'weakness-detail';
-    if (topic.category === 'TKP') {
-      detail.textContent = `Dari ${topic.totalQuestions} soal: ${topic.correctOrOptimalCount} poin maksimal (5), ${topic.partialCount} belum maksimal (1–4), ${topic.emptyCount} kosong.`;
-    } else {
-      detail.textContent = `Dari ${topic.totalQuestions} soal: ${topic.correctOrOptimalCount} benar, ${topic.wrongCount} salah, ${topic.emptyCount} kosong.`;
-    }
+      const titleEl = document.createElement('h4');
+      titleEl.textContent = topic.subtopic;
 
-    const tip = document.createElement('div');
-    tip.className = 'weakness-tip';
-    const tipLabel = document.createElement('strong');
-    tipLabel.textContent = 'Saran Belajar: ';
-    tip.append(tipLabel, document.createTextNode(topic.studyTip));
+      const priorityBadge = document.createElement('span');
+      priorityBadge.className = `weakness-priority-badge is-${topic.priority}`;
+      priorityBadge.textContent = topic.priorityLabel;
 
-    card.append(head, metrics, barTrack, detail, tip);
-    cardsFrag.appendChild(card);
+      head.append(titleEl, priorityBadge);
+
+      const metrics = document.createElement('div');
+      metrics.className = 'weakness-metrics';
+      const scoreText = document.createElement('span');
+      scoreText.textContent = `Skor Topik: ${topic.earnedPoints} / ${topic.maxPoints} (${topic.pct}%)`;
+      const lostText = document.createElement('span');
+      lostText.textContent = topic.lostPoints > 0 ? `Kehilangan ${topic.lostPoints} poin` : 'Skor penuh';
+      metrics.append(scoreText, lostText);
+
+      const barTrack = document.createElement('div');
+      barTrack.className = 'weakness-bar-track';
+      const barFill = document.createElement('div');
+      barFill.className = `weakness-bar-fill is-${topic.priority}`;
+      barFill.style.inlineSize = `${topic.pct}%`;
+      barTrack.appendChild(barFill);
+
+      const detail = document.createElement('div');
+      detail.className = 'weakness-detail';
+      if (topic.category === 'TKP') {
+        detail.textContent = `Dari ${topic.totalQuestions} soal: ${topic.correctOrOptimalCount} poin maksimal (5), ${topic.partialCount} belum maksimal (1–4), ${topic.emptyCount} kosong.`;
+      } else {
+        detail.textContent = `Dari ${topic.totalQuestions} soal: ${topic.correctOrOptimalCount} benar, ${topic.wrongCount} salah, ${topic.emptyCount} kosong.`;
+      }
+
+      const tip = document.createElement('div');
+      tip.className = 'weakness-tip';
+      const tipLabel = document.createElement('strong');
+      tipLabel.textContent = 'Saran Belajar: ';
+      tip.append(tipLabel, document.createTextNode(topic.studyTip));
+
+      card.append(head, metrics, barTrack, detail, tip);
+      grid.appendChild(card);
+    });
+
+    groupSection.append(groupHead, grid);
+    groupsFrag.appendChild(groupSection);
   });
 
-  weaknessCardsEl.replaceChildren(cardsFrag);
+  weaknessCardsEl.replaceChildren(groupsFrag);
 }
 
 function renderReviewList() {
@@ -1442,16 +2491,21 @@ function downloadScoreCardPNG(res, meta) {
   ctx.fillStyle = '#dbeafe';
   ctx.fillText('Laporan Hasil Try Out CAT SKD CPNS 2026', 88, 136);
 
-  // Total Skor Badge di kanan atas
+  // Total Skor Badge di kanan atas (lebar cukup & center-aligned agar tidak meluber)
+  const badgeX = 876;
+  const badgeW = 236;
+  const badgeCenterX = badgeX + badgeW / 2;
   ctx.fillStyle = 'rgba(255,255,255,0.16)';
   ctx.beginPath();
-  ctx.roundRect(920, 66, 196, 84, 12);
+  ctx.roundRect(badgeX, 66, badgeW, 84, 12);
   ctx.fill();
+  ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('TOTAL SKOR SKD', 950, 92);
-  ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`${res.totalScore} / 550`, 946, 136);
+  ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('TOTAL SKOR SKD', badgeCenterX, 92);
+  ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(`${res.totalScore} / 550`, badgeCenterX, 136);
+  ctx.textAlign = 'left';
 
   // Info peserta
   ctx.fillStyle = '#0f172a';

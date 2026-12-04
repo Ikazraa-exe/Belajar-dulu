@@ -52,6 +52,28 @@ const FIGURAL_BEDAH_SVG = `
 </svg>
 `;
 
+function buildBedahFiguralOptionSvg(arrowDir, dotCorner, dotFilled) {
+  const dots = {
+    tl: [20, 20],
+    tr: [70, 20],
+    br: [70, 70],
+    bl: [20, 70]
+  };
+  const [cx, cy] = dots[dotCorner] || [20, 20];
+  const dotSvg = dotFilled
+    ? `<circle cx="${cx}" cy="${cy}" r="7" fill="#2563eb"/>`
+    : `<circle cx="${cx}" cy="${cy}" r="7" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>`;
+
+  const arrows = {
+    up: '<line x1="45" y1="62" x2="45" y2="28" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><polygon points="45,20 37,33 53,33" fill="#0f172a"/>',
+    right: '<line x1="28" y1="45" x2="62" y2="45" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><polygon points="70,45 57,37 57,53" fill="#0f172a"/>',
+    down: '<line x1="45" y1="28" x2="45" y2="62" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><polygon points="45,70 37,57 53,57" fill="#0f172a"/>',
+    left: '<line x1="62" y1="45" x2="28" y2="45" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><polygon points="20,45 33,37 33,53" fill="#0f172a"/>'
+  };
+
+  return `<svg viewBox="0 0 90 90" width="76" height="76" aria-hidden="true"><rect x="3" y="3" width="84" height="84" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>${dotSvg}${arrows[arrowDir] || arrows.left}</svg>`;
+}
+
 export const BEDAH_SOAL_DATA = [
   {
     id: 'twk-nasionalisme',
@@ -77,7 +99,27 @@ export const BEDAH_SOAL_DATA = [
       'Pilih opsi jalan tengah konstitusional: bahasa Indonesia tetap utama untuk dokumen/pengumuman resmi, disertai fasilitas inklusif bagi semua warga.'
     ],
     pembahasan:
-      'Opsi C tepat karena menempatkan bahasa Indonesia sebagai bahasa negara dan alat pemersatu tanpa mengabaikan akses warga lain. Opsi A dan D diskriminatif terhadap minoritas, B kaku dalam pelayanan lisan, dan E menghambat pelayanan.'
+      'Opsi C tepat karena menempatkan bahasa Indonesia sebagai bahasa negara dan alat pemersatu tanpa mengabaikan akses warga lain. Opsi A dan D diskriminatif terhadap minoritas, B kaku dalam pelayanan lisan, dan E menghambat pelayanan.',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: 'hanya memakai satu bahasa daerah dominan',
+        title: '1. Tangkap Kata Kunci Konflik',
+        text: 'Cari kata kunci konflik nilai: "hanya satu bahasa daerah dominan" berbenturan dengan asas keadilan dan persatuan.'
+      },
+      {
+        targetType: 'option',
+        letter: 'B',
+        title: '2. Eliminasi Opsi Ekstrem',
+        text: 'Opsi A memihak mayoritas, opsi B melarang komunikasi lisan daerah secara kaku, dan opsi E menghentikan layanan publik.'
+      },
+      {
+        targetType: 'option',
+        letter: 'C',
+        title: '3. Pilih Jalan Tengah Konstitusional',
+        text: 'Bahasa Indonesia tetap utama untuk dokumen resmi, disertai pendampingan/terjemahan inklusif bagi semua warga.'
+      }
+    ]
   },
   {
     id: 'twk-integritas',
@@ -102,7 +144,27 @@ export const BEDAH_SOAL_DATA = [
       'Jangan terkecoh oleh opsi "menilai secara objektif diam-diam" (opsi A)—dalam standar integritas ASN, potensi konflik kepentingan wajib dibuka secara resmi, bukan disimpan sendiri.'
     ],
     pembahasan:
-      'Opsi C mencerminkan kejujuran, transparansi, dan tanggung jawab profesional dengan melaporkan konflik kepentingan serta melepaskan wewenang penilaian agar lelang tetap kredibel. Opsi A/E menyembunyikan potensi bias, B tidak adil bagi vendor yang sah, dan D merupakan rekayasa.'
+      'Opsi C mencerminkan kejujuran, transparansi, dan tanggung jawab profesional dengan melaporkan konflik kepentingan serta melepaskan wewenang penilaian agar lelang tetap kredibel. Opsi A/E menyembunyikan potensi bias, B tidak adil bagi vendor yang sah, dan D merupakan rekayasa.',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: 'perusahaan milik sepupunya',
+        title: '1. Deteksi Konflik Kepentingan',
+        text: 'Kedekatan keluarga dalam lelang tetap menimbulkan potensi bias penilaian meski administrasinya lengkap.'
+      },
+      {
+        targetType: 'option',
+        letter: 'A',
+        title: '2. Hindari Jebakan "Diam-Diam Objektif"',
+        text: 'Dalam standar integritas ASN, potensi konflik kepentingan wajib dibuka secara resmi, bukan disimpan sendiri.'
+      },
+      {
+        targetType: 'option',
+        letter: 'C',
+        title: '3. Deklarasi + Recusal',
+        text: 'Kata kunci integritas: laporkan hubungan kekerabatan kepada atasan/pokja dan tarik diri dari penilaian.'
+      }
+    ]
   },
   {
     id: 'twk-bela-negara',
@@ -127,7 +189,27 @@ export const BEDAH_SOAL_DATA = [
       'Eliminasi jawaban yang mengandalkan tindakan ilegal (D meretas balik), mematikan layanan (C), atau melempar tanggung jawab hanya ke aparat pertahanan (E).'
     ],
     pembahasan:
-      'Opsi B menunjukkan pengabdian sesuai profesi yang proaktif, terukur, dan legal dalam menjaga ketahanan informasi negara sebagai bagian dari sistem pertahanan keamanan rakyat semesta (Sishankamrata).'
+      'Opsi B menunjukkan pengabdian sesuai profesi yang proaktif, terukur, dan legal dalam menjaga ketahanan informasi negara sebagai bagian dari sistem pertahanan keamanan rakyat semesta (Sishankamrata).',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: 'serangan siber terhadap situs layanan pemerintah dan penyebaran disinformasi',
+        title: '1. Identifikasi Ancaman Nirmiliter',
+        text: 'Hubungkan ancaman masa kini (serangan siber & disinformasi) dengan peran profesi tokoh dalam soal.'
+      },
+      {
+        targetType: 'option',
+        letter: 'D',
+        title: '2. Eliminasi Tindakan Ilegal & Pasif',
+        text: 'Meretas balik (D) melanggar hukum, mematikan situs (C) menghentikan layanan, dan opsi E melempar tanggung jawab.'
+      },
+      {
+        targetType: 'option',
+        letter: 'B',
+        title: '3. Bela Negara Sesuai Profesi',
+        text: 'Menjaga keamanan data, audit berkala, dan edukasi informasi terverifikasi adalah wujud bela negara ASN.'
+      }
+    ]
   },
   {
     id: 'twk-konsensus',
@@ -152,7 +234,27 @@ export const BEDAH_SOAL_DATA = [
       'Peta cepat sila Pancasila: Sila 1 = ketuhanan/toleransi ibadah; Sila 2 = martabat manusia/empati; Sila 3 = persatuan/cinta tanah air; Sila 4 = musyawarah/menerima hasil mufakat; Sila 5 = keadilan sosial/keseimbangan hak & kewajiban.'
     ],
     pembahasan:
-      'Opsi D paling tepat karena mekanisme musyawarah untuk mufakat serta tanggung jawab melaksanakan keputusan bersama secara ikhlas merupakan inti pengamalan sila ke-4 (Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan).'
+      'Opsi D paling tepat karena mekanisme musyawarah untuk mufakat serta tanggung jawab melaksanakan keputusan bersama secara ikhlas merupakan inti pengamalan sila ke-4 (Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan).',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: 'Setelah berdiskusi terbuka, disepakati lokasi alternatif',
+        title: '1. Fokus pada Kata Kerja Utama',
+        text: 'Jangan terkecoh objek ("embung air"). Fokus pada prosesnya: diskusi terbuka untuk mencapai kesepakatan bersama.'
+      },
+      {
+        targetType: 'prompt',
+        phrase: 'seluruh pihak berkomitmen mendukung pengerjaannya',
+        title: '2. Sikap Menerima Hasil Mufakat',
+        text: 'Menjalankan keputusan bersama dengan tanggung jawab meski usulan awal berubah adalah ciri khas sila ke-4.'
+      },
+      {
+        targetType: 'option',
+        letter: 'D',
+        title: '3. Kunci Sila Keempat',
+        text: 'Musyawarah mufakat dan komitmen menjalankan hasil keputusan bersama merujuk tepat pada sila ke-4.'
+      }
+    ]
   },
   {
     id: 'twk-bahasa',
@@ -179,7 +281,27 @@ export const BEDAH_SOAL_DATA = [
       '3) Kata baku KBBI: analisis (bukan analisa), kualitas (bukan kwalitas), mengubah (bukan merubah), ditandatangani (serangkai karena ada awalan + akhiran).'
     ],
     pembahasan:
-      'Opsi C memiliki subjek jelas ("Para peserta ujian"), predikat ("dimohon"), kata baku tepat, dan tanpa pemborosan kata. Opsi A cacat subjek akibat kata "Bagi"; B memakai "analisa", "guna untuk", dan "kwalitas"; D memiliki konjungsi ganda serta "merubah"; E memisah "di tanda tangani" padahal gabungan kata berawalan dan berakhiran harus ditulis serangkai ("ditandatangani").'
+      'Opsi C memiliki subjek jelas ("Para peserta ujian"), predikat ("dimohon"), kata baku tepat, dan tanpa pemborosan kata. Opsi A cacat subjek akibat kata "Bagi"; B memakai "analisa", "guna untuk", dan "kwalitas"; D memiliki konjungsi ganda serta "merubah"; E memisah "di tanda tangani" padahal gabungan kata berawalan dan berakhiran harus ditulis serangkai ("ditandatangani").',
+    guidedSteps: [
+      {
+        targetType: 'option',
+        letter: 'A',
+        title: '1. Cek Jebakan Preposisi Awal',
+        text: 'Kata "Bagi" di awal kalimat membuat subjek hilang. Opsi D punya konjungsi ganda ("Meskipun..., namun").'
+      },
+      {
+        targetType: 'option',
+        letter: 'B',
+        title: '2. Cek Kata Baku & Pleonasme',
+        text: '"analisa", "kwalitas", dan "guna untuk" tidak baku/boros. Pada opsi E, "di tanda tangani" seharusnya serangkai.'
+      },
+      {
+        targetType: 'option',
+        letter: 'C',
+        title: '3. Kalimat Efektif & Baku',
+        text: 'Subjek jelas ("Para peserta ujian"), predikat jelas ("dimohon"), ejaan baku, dan hemat kata.'
+      }
+    ]
   },
   {
     id: 'tiu-verbal',
@@ -205,7 +327,27 @@ export const BEDAH_SOAL_DATA = [
       'Waspada kata "Sebagian": hal yang berlaku pada "sebagian" tidak pernah bisa dipastikan berlaku pada Riko secara individu (menggugurkan A).'
     ],
     pembahasan:
-      'Berdasarkan premis pertama (Jika lolos seleksi administrasi, maka wajib mengikuti tes SKD) dan premis ketiga (Riko lolos seleksi administrasi), disimpulkan secara sah bahwa Riko wajib mengikuti tes SKD (opsi B). Opsi A keliru karena informasi sertifikat hanya berlaku untuk "sebagian" pendaftar analis.'
+      'Berdasarkan premis pertama (Jika lolos seleksi administrasi, maka wajib mengikuti tes SKD) dan premis ketiga (Riko lolos seleksi administrasi), disimpulkan secara sah bahwa Riko wajib mengikuti tes SKD (opsi B). Opsi A keliru karena informasi sertifikat hanya berlaku untuk "sebagian" pendaftar analis.',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: 'Sebagian pendaftar formasi analis tidak memiliki sertifikat bahasa asing.',
+        title: '1. Abaikan Premis Pengalih "Sebagian"',
+        text: 'Kalimat "Sebagian..." tidak bisa dipastikan berlaku pada Riko secara individu — ini jebakan untuk opsi A.'
+      },
+      {
+        targetType: 'prompt',
+        phrase: 'Semua pendaftar yang lolos seleksi administrasi wajib mengikuti tes SKD.',
+        title: '2. Hubungkan Premis Universal & Fakta',
+        text: 'Premis "Semua lolos administrasi -> wajib SKD" langsung terhubung dengan fakta bahwa Riko lolos seleksi administrasi.'
+      },
+      {
+        targetType: 'option',
+        letter: 'B',
+        title: '3. Kesimpulan Pasti (Modus Ponens)',
+        text: 'Karena Riko lolos seleksi administrasi, maka kesimpulan yang pasti sah adalah Riko wajib mengikuti tes SKD.'
+      }
+    ]
   },
   {
     id: 'tiu-numerik',
@@ -231,7 +373,27 @@ export const BEDAH_SOAL_DATA = [
       'Cara alternatif cepat: cek pola 2n − 1 -> (4×2)−1 = 7, (7×2)−1 = 13, (25×2)−1 = 49, maka (49×2)−1 = 97.'
     ],
     pembahasan:
-      'Selisih antar suku membentuk barisan geometri dengan rasio ×2 (+3, +6, +12, +24, +48). Suku keenam adalah 49 + 48 = 97 (opsi C).'
+      'Selisih antar suku membentuk barisan geometri dengan rasio ×2 (+3, +6, +12, +24, +48). Suku keenam adalah 49 + 48 = 97 (opsi C).',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: '4, 7, 13, 25, 49, ...',
+        title: '1. Catat Selisih Antar Suku',
+        text: 'Hitung selisih berurutan: 7-4 = +3, 13-7 = +6, 25-13 = +12, 49-25 = +24. Terlihat pola selisih selalu dikali 2.'
+      },
+      {
+        targetType: 'prompt',
+        phrase: '49, ...',
+        title: '2. Hitung Selisih Berikutnya',
+        text: 'Karena rasio selisih ×2, selisih berikutnya adalah +24 × 2 = +48, atau gunakan rumus cepat (49 × 2) - 1.'
+      },
+      {
+        targetType: 'option',
+        letter: 'C',
+        title: '3. Hasil Akhir',
+        text: '49 + 48 = 97. Jawaban tepat adalah opsi C (97).'
+      }
+    ]
   },
   {
     id: 'tiu-figural',
@@ -239,15 +401,36 @@ export const BEDAH_SOAL_DATA = [
     category: 'TIU',
     title: 'Figural',
     focusTag: 'Serial Rotasi & Perubahan Elemen',
+    isFiguralOptions: true,
     stimulusHtml: FIGURAL_BEDAH_SVG,
     prompt:
       'Perhatikan perubahan pola gambar dari langkah 1 ke langkah 3 pada diagram di atas. Gambar yang tepat untuk mengisi kotak ke-4 (?) adalah...',
     options: [
-      { letter: 'A', text: 'Panah mengarah ke kiri, titik berada di sudut kiri bawah berwarna putih (garis tepi biru).' },
-      { letter: 'B', text: 'Panah mengarah ke kiri, titik berada di sudut kiri bawah berwarna biru penuh.' },
-      { letter: 'C', text: 'Panah mengarah ke atas, titik berada di sudut kiri bawah berwarna putih (garis tepi biru).' },
-      { letter: 'D', text: 'Panah mengarah ke kanan, titik berada di sudut kanan atas berwarna putih (garis tepi biru).' },
-      { letter: 'E', text: 'Panah mengarah ke kiri, titik berada di sudut kiri atas berwarna biru penuh.' }
+      {
+        letter: 'A',
+        text: 'Panah mengarah ke kiri, titik berada di sudut kiri bawah berwarna putih (garis tepi biru).',
+        html: buildBedahFiguralOptionSvg('left', 'bl', false)
+      },
+      {
+        letter: 'B',
+        text: 'Panah mengarah ke kiri, titik berada di sudut kiri bawah berwarna biru penuh.',
+        html: buildBedahFiguralOptionSvg('left', 'bl', true)
+      },
+      {
+        letter: 'C',
+        text: 'Panah mengarah ke atas, titik berada di sudut kiri bawah berwarna putih (garis tepi biru).',
+        html: buildBedahFiguralOptionSvg('up', 'bl', false)
+      },
+      {
+        letter: 'D',
+        text: 'Panah mengarah ke kanan, titik berada di sudut kanan atas berwarna putih (garis tepi biru).',
+        html: buildBedahFiguralOptionSvg('right', 'tr', false)
+      },
+      {
+        letter: 'E',
+        text: 'Panah mengarah ke kiri, titik berada di sudut kiri atas berwarna biru penuh.',
+        html: buildBedahFiguralOptionSvg('left', 'tl', true)
+      }
     ],
     correctLetter: 'A',
     maksudSoal:
@@ -259,7 +442,25 @@ export const BEDAH_SOAL_DATA = [
       '3) Isi titik: Penuh -> Kosong -> Penuh -> berselang-seling, maka langkah 4 KOSONG/putih bertepi biru (eliminasi B).'
     ],
     pembahasan:
-      'Dengan memisahkan tiga aturan (rotasi panah +90° searah jarum jam -> Kiri, pergeseran titik sudut searah jarum jam -> Kiri Bawah, dan alternasi warna penuh-putih -> Putih bertepi biru), satu-satunya jawaban yang memenuhi ketiganya adalah opsi A.'
+      'Dengan memisahkan tiga aturan (rotasi panah +90° searah jarum jam -> Kiri, pergeseran titik sudut searah jarum jam -> Kiri Bawah, dan alternasi warna penuh-putih -> Putih bertepi biru), satu-satunya jawaban yang memenuhi ketiganya adalah opsi A.',
+    guidedSteps: [
+      {
+        targetType: 'stimulus',
+        title: '1. Lacak Rotasi Panah pada Gambar',
+        text: 'Amati panah tengah pada gambar 1 -> 2 -> 3: Atas -> Kanan -> Bawah (berputar 90° searah jarum jam), sehingga langkah 4 mengarah ke KIRI.'
+      },
+      {
+        targetType: 'stimulus',
+        title: '2. Lacak Posisi & Warna Titik Sudut',
+        text: 'Titik sudut bergeser searah jarum jam (Kiri Atas -> Kanan Atas -> Kanan Bawah -> Kiri Bawah) dan warnanya berselang-seling: Penuh -> Kosong -> Penuh -> KOSONG bertepi biru.'
+      },
+      {
+        targetType: 'option',
+        letter: 'A',
+        title: '3. Cocokkan Ketiga Syarat',
+        text: 'Hanya opsi A yang memenuhi ketiganya: panah ke kiri, titik di sudut kiri bawah, dan berwarna putih bertepi biru.'
+      }
+    ]
   },
   {
     id: 'tkp-pelayanan-sosial',
@@ -284,7 +485,27 @@ export const BEDAH_SOAL_DATA = [
       'Bandingkan poin 4 (E) vs poin 5 (B): opsi bernilai 5 selalu menawarkan solusi sistemik yang adil bagi KEDUA pihak—lansia terlayani dengan ramah dan antrean tetap berjalan lancar.'
     ],
     pembahasan:
-      'Pemeringkatan nilai TKP: Opsi B (5 poin) paling solutif karena melayani kelompok rentan sekaligus menjaga kelancaran antrean lewat bantuan terarah/petugas pendamping. Opsi E (4 poin) ramah namun belum memitigasi antrean; C (3 poin) menelantarkan antrean lain; A (2 poin) menunda layanan; D (1 poin) tidak empatik.'
+      'Pemeringkatan nilai TKP: Opsi B (5 poin) paling solutif karena melayani kelompok rentan sekaligus menjaga kelancaran antrean lewat bantuan terarah/petugas pendamping. Opsi E (4 poin) ramah namun belum memitigasi antrean; C (3 poin) menelantarkan antrean lain; A (2 poin) menunda layanan; D (1 poin) tidak empatik.',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: 'seorang lansia yang kurang fasih berbahasa Indonesia tampak kebingungan',
+        title: '1. Kenali Kelompok Rentan & Konteks',
+        text: 'Soal menguji kepekaan terhadap lansia dengan kendala bahasa sekaligus menjaga antrean di belakangnya tetap berjalan.'
+      },
+      {
+        targetType: 'option',
+        letter: 'E',
+        title: '2. Bandingkan Poin 4 vs Poin 5',
+        text: 'Opsi E (poin 4) ramah dan membantu, tetapi membuat antrean di belakang ikut melambat.'
+      },
+      {
+        targetType: 'option',
+        letter: 'B',
+        title: '3. Kunci Poin 5: Solusi Sistemik',
+        text: 'Opsi B (poin 5) adil bagi kedua pihak: lansia terlayani lewat bantuan/pojok prioritas dan antrean tetap lancar.'
+      }
+    ]
   },
   {
     id: 'tkp-profesional-jejaring',
@@ -309,7 +530,27 @@ export const BEDAH_SOAL_DATA = [
       'Opsi pasif ("menunggu", "menyalahkan keadaan", "lapor terlambat tanpa solusi") selalu bernilai 1–3. Opsi nilai 5 (B) mengambil inisiatif mencari sumber alternatif DAN berkoordinasi dengan tim/atasan.'
     ],
     pembahasan:
-      'Opsi B (5 poin) memadukan profesionalisme (menjaga tenggat laporan) dan jejaring kerja (koordinasi dengan unit sumber, tim, dan atasan). Opsi E (4 poin) proaktif namun kurang melibatkan koordinasi tim; D (3 poin) pasif; C (2 poin) menyerah pada tenggat; A (1 poin) menghentikan target kerja.'
+      'Opsi B (5 poin) memadukan profesionalisme (menjaga tenggat laporan) dan jejaring kerja (koordinasi dengan unit sumber, tim, dan atasan). Opsi E (4 poin) proaktif namun kurang melibatkan koordinasi tim; D (3 poin) pasif; C (2 poin) menyerah pada tenggat; A (1 poin) menghentikan target kerja.',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: 'rekan satu tim yang memegang data utama mendadak dirawat di rumah sakit',
+        title: '1. Tangkap Krisis & Tenggat Tim',
+        text: 'Dua hari menuju tenggat, pemilik data utama sakit. Opsi pasif (A/C/D) yang menunggu atau menyerah hanya bernilai 1–3.'
+      },
+      {
+        targetType: 'option',
+        letter: 'E',
+        title: '2. Opsi Proaktif Parsial (Poin 4)',
+        text: 'Opsi E sudah proaktif mencari data ke unit sumber, namun belum menggerakkan koordinasi tim dan atasan.'
+      },
+      {
+        targetType: 'option',
+        letter: 'B',
+        title: '3. Ownership + Kolaborasi Aktif (Poin 5)',
+        text: 'Opsi B mengambil inisiatif mengumpulkan data cadangan sekaligus berkoordinasi dengan tim dan atasan.'
+      }
+    ]
   },
   {
     id: 'tkp-tik-antiradikalisme',
@@ -334,7 +575,27 @@ export const BEDAH_SOAL_DATA = [
       'Jangan pernah memilih opsi mengklik tautan mencurigakan (A) atau bersikap pasif membiarkan grup terpapar risiko (B).'
     ],
     pembahasan:
-      'Opsi C (5 poin) tuntas mengamankan rekan kerja dari ancaman siber, meredam provokasi intoleransi secara edukatif, dan menjaga eskalasi prosedural ke admin/tim keamanan informasi. Opsi E (4 poin) baik namun belum menegaskan tindak lanjut pengawasan; D (3 poin) terlalu konfrontatif; B (2 poin) pasif; A (1 poin) berbahaya.'
+      'Opsi C (5 poin) tuntas mengamankan rekan kerja dari ancaman siber, meredam provokasi intoleransi secara edukatif, dan menjaga eskalasi prosedural ke admin/tim keamanan informasi. Opsi E (4 poin) baik namun belum menegaskan tindak lanjut pengawasan; D (3 poin) terlalu konfrontatif; B (2 poin) pasif; A (1 poin) berbahaya.',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: 'tautan aplikasi tidak resmi berformat APK sekaligus unggahan bernada kebencian',
+        title: '1. Dua Risiko Sekaligus',
+        text: 'Ada risiko keamanan siber (APK berbahaya) dan narasi kebencian. Jawaban poin 5 harus menangani keduanya.'
+      },
+      {
+        targetType: 'option',
+        letter: 'A',
+        title: '2. Hindari Tindakan Berbahaya & Pasif',
+        text: 'Mengunduh APK mencurigakan (A) berisiko malware; diam dan keluar grup (B) membiarkan rekan lain terpapar.'
+      },
+      {
+        targetType: 'option',
+        letter: 'C',
+        title: '3. Edukatif + Prosedural (Poin 5)',
+        text: 'Opsi C memperingatkan bahaya APK, meluruskan cek fakta dengan santun, serta melapor ke admin/keamanan informasi.'
+      }
+    ]
   },
   {
     id: 'tkp-tips-umum',
@@ -361,6 +622,26 @@ export const BEDAH_SOAL_DATA = [
       '3) Skala Dampak: Bantuan pasif menunggu diminta (D) hanya berdampak kecil (poin 4), sedangkan membuat panduan & pendampingan kolektif (A) memberdayakan seluruh tim (poin 5).'
     ],
     pembahasan:
-      'Opsi A (5 poin) mendorong adaptasi TIK secara berkelanjutan dan kolaboratif bagi seluruh pegawai. Opsi D (4 poin) membantu namun terbatas pada orang terdekat saat diminta; B (3 poin) menciptakan ketergantungan; E (2 poin) kurang berempati; C (1 poin) menolak inovasi sistem.'
+      'Opsi A (5 poin) mendorong adaptasi TIK secara berkelanjutan dan kolaboratif bagi seluruh pegawai. Opsi D (4 poin) membantu namun terbatas pada orang terdekat saat diminta; B (3 poin) menciptakan ketergantungan; E (2 poin) kurang berempati; C (1 poin) menolak inovasi sistem.',
+    guidedSteps: [
+      {
+        targetType: 'prompt',
+        phrase: 'Banyak pegawai senior kesulitan memakainya sehingga alur surat melambat.',
+        title: '1. Rumus "3P + Dampak Luas"',
+        text: 'Selisih 1 poin per soal di 45 soal TKP berarti 45 poin. Cari solusi yang memberdayakan semua orang secara luas.'
+      },
+      {
+        targetType: 'option',
+        letter: 'D',
+        title: '2. Bantuan Reaktif (Poin 4)',
+        text: 'Opsi D membantu bila diminta oleh rekan di sebelah meja, sehingga dampaknya masih terbatas (poin 4).'
+      },
+      {
+        targetType: 'option',
+        letter: 'A',
+        title: '3. Pemberdayaan Kolektif (Poin 5)',
+        text: 'Membuat panduan langkah demi langkah dan pendampingan praktis bersama tim memberdayakan seluruh kantor (poin 5).'
+      }
+    ]
   }
 ];
