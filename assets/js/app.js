@@ -2,7 +2,17 @@ import {
   TRACK_CONFIGS,
   generateExamPacket,
   generatePracticePacket,
+  generateSavedPracticePacket,
   evaluateExamResults,
+  analyzeTimePacing,
+  canSaveQuestion,
+  getSavedQuestionsCount,
+  isQuestionSaved,
+  toggleBookmarkQuestion,
+  recordMissedQuestions,
+  recordSavedDrillResult,
+  removeSavedQuestion,
+  clearSavedQuestions,
   markSessionActive,
   checkAndClearInterruptedSession
 } from './engine.js';
@@ -70,6 +80,14 @@ const practiceFeedback = document.getElementById('practice-feedback');
 const btnPracticePrev = document.getElementById('btn-practice-prev');
 const btnPracticeNext = document.getElementById('btn-practice-next');
 const practiceSummaryStats = document.getElementById('practice-summary-stats');
+const practiceSummaryNote = document.getElementById('practice-summary-note');
+const savedCountChip = document.getElementById('saved-count-chip');
+const btnPracticeCountAll = document.getElementById('btn-practice-count-all');
+const savedBankBar = document.getElementById('saved-bank-bar');
+const savedBankInfo = document.getElementById('saved-bank-info');
+const btnClearSavedBank = document.getElementById('btn-clear-saved-bank');
+const btnPracticeBookmark = document.getElementById('btn-practice-bookmark');
+const btnPracticeMaster = document.getElementById('btn-practice-master');
 
 // Modals
 const modalStart = document.getElementById('modal-start-rules');
@@ -122,9 +140,20 @@ const btnRetryTest = document.getElementById('btn-retry-test');
 const btnBackHome = document.getElementById('btn-back-home');
 const reviewFilters = document.querySelectorAll('[data-review-filter]');
 const reviewListEl = document.getElementById('review-list');
+const reviewSearchInput = document.getElementById('review-search-input');
+const btnSaveAllWrong = document.getElementById('btn-save-all-wrong');
+const reviewPaginationTop = document.getElementById('review-pagination-top');
+const reviewPaginationBottom = document.getElementById('review-pagination-bottom');
 const weaknessFilters = document.querySelectorAll('[data-weakness-filter]');
 const weaknessSummaryEl = document.getElementById('res-weakness-summary');
 const weaknessCardsEl = document.getElementById('res-weakness-cards');
+const resPacingSection = document.getElementById('res-pacing-section');
+const resPacingSubtitle = document.getElementById('res-pacing-subtitle');
+const resPacingOverallBadge = document.getElementById('res-pacing-overall-badge');
+const resPacingGrid = document.getElementById('res-pacing-grid');
+const resPacingFooter = document.getElementById('res-pacing-footer');
+const btnDrillSavedResult = document.getElementById('btn-drill-saved-result');
+const resSavedCountEl = document.getElementById('res-saved-count');
 
 // =========================================================================
 // APPLICATION STATE
@@ -137,6 +166,9 @@ const state = {
   currentIndex: 0,
   answers: new Map(),   // questionNumber -> 'A'|'B'|'C'|'D'|'E'
   raguSet: new Set(),   // Set<questionNumber>
+  questionTimeMs: new Map(), // questionNumber -> accumulated active ms
+  questionVisitStartTs: null,
+  timingPaused: false,
   remainingSeconds: 0,
   totalAllocatedSeconds: 0,
   timerIntervalId: null,
@@ -146,6 +178,8 @@ const state = {
   lastResult: null,
   lastCompletedMeta: null,
   activeReviewFilter: 'all',
+  reviewSearchQuery: '',
+  reviewPage: 1,
   activeWeaknessFilter: 'weak',
   bedahFilter: 'all',
   bedahSelectedId: BEDAH_SOAL_DATA[0]?.id || '',
@@ -407,7 +441,53 @@ function syncHamburgerButton(btn, isOpen) {
   btn.innerHTML = isOpen ? CLOSE_MENU_ICON_SVG : HAMBURGER_ICON_SVG;
 }
 
+function closeAllNavDropdowns(exceptDropdown = null) {
+  document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+    if (dd === exceptDropdown) return;
+    dd.classList.remove('is-open');
+    const trigger = dd.querySelector('.nav-dropdown-trigger');
+    const menu = dd.querySelector('.nav-dropdown-menu');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    if (menu) menu.hidden = true;
+  });
+}
+
+document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+  const trigger = dd.querySelector('.nav-dropdown-trigger');
+  const menu = dd.querySelector('.nav-dropdown-menu');
+  if (!trigger || !menu) return;
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = menu.hidden;
+    closeAllNavDropdowns(willOpen ? dd : null);
+    dd.classList.toggle('is-open', willOpen);
+    trigger.setAttribute('aria-expanded', String(willOpen));
+    menu.hidden = !willOpen;
+  });
+
+  menu.querySelectorAll('.nav-dropdown-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      closeAllNavDropdowns();
+      closeAllMobileNavs();
+    });
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.nav-dropdown')) {
+    closeAllNavDropdowns();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeAllNavDropdowns();
+  }
+});
+
 function closeAllMobileNavs() {
+  closeAllNavDropdowns();
   MOBILE_NAV_PAIRS.forEach(({ btn, nav }) => {
     if (nav) nav.classList.remove('is-open');
     syncHamburgerButton(btn, false);
@@ -584,10 +664,28 @@ function initNavbarScrollSpy() {
   }
 
   navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      const id = link.getAttribute('href').slice(1);
-      clickLockUntil = Date.now() + 700;
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('#')) return;
+      const id = href.slice(1);
+      const targetEl = document.getElementById(id);
+      if (!targetEl) return;
+
+      e.preventDefault();
+      closeAllMobileNavs();
+      clickLockUntil = Date.now() + 750;
       setActiveLink(id);
+
+      requestAnimationFrame(() => {
+        if (id === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (history.replaceState) {
+          history.replaceState(null, '', `#${id}`);
+        }
+      });
     });
   });
 
@@ -1346,23 +1444,77 @@ const practiceState = {
   startTimeMs: 0
 };
 
+function syncSavedBankUI() {
+  const count = getSavedQuestionsCount();
+  if (savedCountChip) savedCountChip.textContent = String(count);
+  if (resSavedCountEl) resSavedCountEl.textContent = String(count);
+  if (btnDrillSavedResult) btnDrillSavedResult.hidden = count === 0;
+
+  const isSavedSelected = practiceState.category === 'saved';
+  if (btnPracticeCountAll) {
+    btnPracticeCountAll.hidden = !isSavedSelected;
+    btnPracticeCountAll.textContent = count > 0 ? `Semua (${count})` : 'Semua';
+    if (!isSavedSelected && practiceState.count === 'all') {
+      practiceState.count = 10;
+      practiceCountBtns.forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.practiceCount === '10');
+      });
+    }
+  }
+  if (savedBankBar && savedBankInfo) {
+    if (isSavedSelected || count > 0) {
+      savedBankBar.hidden = false;
+      savedBankInfo.textContent = count > 0
+        ? `Tersimpan ${count} soal. Soal salah otomatis lulus setelah dijawab benar/poin 5 sebanyak 2x berturut-turut.`
+        : 'Belum ada soal salah atau tersimpan. Ikuti Try Out atau klik Simpan pada soal latihan untuk mengisinya.';
+    } else {
+      savedBankBar.hidden = true;
+    }
+  }
+  if (btnClearSavedBank) {
+    btnClearSavedBank.hidden = count === 0;
+  }
+  if (btnStartPractice) {
+    btnStartPractice.disabled = isSavedSelected && count === 0;
+  }
+}
+
 function resetPracticeToSetup() {
   practiceState.active = false;
   if (practiceSetup) practiceSetup.hidden = false;
   if (practiceWorkspace) practiceWorkspace.hidden = true;
   if (practiceSummary) practiceSummary.hidden = true;
+  syncSavedBankUI();
 }
 
 practiceCatBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     practiceState.category = btn.dataset.practiceCat || 'all';
     practiceCatBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+    syncSavedBankUI();
   });
 });
 
+if (btnClearSavedBank) {
+  btnClearSavedBank.addEventListener('click', () => {
+    clearSavedQuestions();
+    syncSavedBankUI();
+  });
+}
+
+if (btnDrillSavedResult) {
+  btnDrillSavedResult.addEventListener('click', () => {
+    practiceState.category = 'saved';
+    practiceCatBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.practiceCat === 'saved'));
+    resetPracticeToSetup();
+    switchView('practice');
+  });
+}
+
 practiceCountBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
-    practiceState.count = Number(btn.dataset.practiceCount) || 10;
+    const raw = btn.dataset.practiceCount;
+    practiceState.count = raw === 'all' ? 'all' : (Number(raw) || 10);
     practiceCountBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
   });
 });
@@ -1383,6 +1535,22 @@ function renderPracticeQuestion() {
   }
   if (practiceQSubtopic) practiceQSubtopic.textContent = q.subtopic || '';
   if (practiceQPrompt) practiceQPrompt.textContent = q.prompt;
+
+  // P1: Bookmark & Tandai Paham controls
+  if (btnPracticeBookmark) {
+    const saveable = canSaveQuestion(q);
+    btnPracticeBookmark.hidden = !saveable;
+    if (saveable) {
+      const saved = isQuestionSaved(q.id);
+      btnPracticeBookmark.classList.toggle('is-saved', saved);
+      btnPracticeBookmark.setAttribute('aria-pressed', String(saved));
+      btnPracticeBookmark.textContent = saved ? 'Tersimpan' : 'Simpan';
+    }
+  }
+  if (btnPracticeMaster) {
+    const inSavedDrill = practiceState.category === 'saved' && isQuestionSaved(q.id);
+    btnPracticeMaster.hidden = !inSavedDrill;
+  }
 
   if (practiceQStimulus) {
     if (q.stimulusHtml) {
@@ -1484,6 +1652,8 @@ function finishPracticeSession() {
   let maxScore = practiceState.questions.length * 5;
   let correctCount = 0;
   let answeredCount = 0;
+  const missedQuestions = [];
+  let graduatedCount = 0;
 
   practiceState.questions.forEach((q) => {
     const letter = practiceState.answers.get(q.number);
@@ -1491,14 +1661,47 @@ function finishPracticeSession() {
     answeredCount++;
     const opt = q.options.find((o) => o.letter === letter);
     if (!opt) return;
+
+    let isOptimal = false;
     if (q.category === 'TKP') {
       totalScore += opt.score || 0;
-      if (opt.score === 5) correctCount++;
+      if (opt.score === 5) {
+        correctCount++;
+        isOptimal = true;
+      }
     } else if (opt.isCorrect) {
       totalScore += 5;
       correctCount++;
+      isOptimal = true;
+    }
+
+    if (practiceState.category === 'saved') {
+      const res = recordSavedDrillResult(q.id, isOptimal);
+      if (res.graduated) graduatedCount++;
+    } else if (!isOptimal) {
+      missedQuestions.push(q);
     }
   });
+
+  let addedMissed = 0;
+  if (practiceState.category !== 'saved' && missedQuestions.length > 0) {
+    addedMissed = recordMissedQuestions(missedQuestions);
+  }
+  syncSavedBankUI();
+
+  if (practiceSummaryNote) {
+    if (practiceState.category === 'saved') {
+      practiceSummaryNote.textContent = graduatedCount > 0
+        ? `${graduatedCount} soal berhasil dikuasai (2x benar berturut-turut) dan otomatis dihapus dari daftar soal salah.`
+        : 'Jawab soal salah dengan benar/poin 5 sebanyak 2x berturut-turut agar otomatis lulus dari daftar.';
+      practiceSummaryNote.hidden = false;
+    } else if (addedMissed > 0) {
+      practiceSummaryNote.textContent = `${addedMissed} soal yang belum optimal otomatis dicatat ke daftar Soal Salah & Tersimpan untuk dilatih ulang.`;
+      practiceSummaryNote.hidden = false;
+    } else {
+      practiceSummaryNote.hidden = true;
+    }
+  }
 
   if (practiceSummaryStats) {
     const items = [
@@ -1525,7 +1728,16 @@ function finishPracticeSession() {
 if (btnStartPractice) {
   btnStartPractice.addEventListener('click', () => {
     practiceState.instantFeedback = Boolean(practiceInstantCheck?.checked);
-    practiceState.questions = generatePracticePacket(practiceState.category, practiceState.count);
+    if (practiceState.category === 'saved') {
+      const savedPacket = generateSavedPracticePacket(practiceState.count);
+      if (savedPacket.length === 0) {
+        syncSavedBankUI();
+        return;
+      }
+      practiceState.questions = savedPacket;
+    } else {
+      practiceState.questions = generatePracticePacket(practiceState.category, practiceState.count);
+    }
     practiceState.currentIndex = 0;
     practiceState.answers = new Map();
     practiceState.startTimeMs = Date.now();
@@ -1537,6 +1749,28 @@ if (btnStartPractice) {
     renderPracticeQuestion();
   });
 }
+
+if (btnPracticeBookmark) {
+  btnPracticeBookmark.addEventListener('click', () => {
+    const q = practiceState.questions[practiceState.currentIndex];
+    if (!q || !canSaveQuestion(q)) return;
+    toggleBookmarkQuestion(q);
+    syncSavedBankUI();
+    renderPracticeQuestion();
+  });
+}
+
+if (btnPracticeMaster) {
+  btnPracticeMaster.addEventListener('click', () => {
+    const q = practiceState.questions[practiceState.currentIndex];
+    if (!q) return;
+    removeSavedQuestion(q.id);
+    syncSavedBankUI();
+    renderPracticeQuestion();
+  });
+}
+
+syncSavedBankUI();
 
 if (btnPracticePrev) {
   btnPracticePrev.addEventListener('click', () => {
@@ -1687,6 +1921,9 @@ startExamForm.addEventListener('submit', async (e) => {
   state.currentIndex = 0;
   state.answers = new Map();
   state.raguSet = new Set();
+  state.questionTimeMs = new Map();
+  state.timingPaused = false;
+  state.questionVisitStartTs = Date.now();
   state.totalAllocatedSeconds = track.durationSeconds;
   state.remainingSeconds = track.durationSeconds;
   state.violations = 0;
@@ -1753,6 +1990,41 @@ function stopCountdown() {
 }
 
 // =========================================================================
+// P2: SILENT PER-QUESTION TIME TRACKING
+// =========================================================================
+const MAX_SINGLE_VISIT_MS = 10 * 60 * 1000; // Batasi lonjakan 10 menit bila perangkat sleep
+
+function flushCurrentQuestionTime() {
+  if (!state.examActive || state.timingPaused || state.questionVisitStartTs === null) return;
+  const q = state.questions[state.currentIndex];
+  if (!q) return;
+  const now = Date.now();
+  const delta = Math.min(Math.max(0, now - state.questionVisitStartTs), MAX_SINGLE_VISIT_MS);
+  state.questionTimeMs.set(q.number, (state.questionTimeMs.get(q.number) || 0) + delta);
+  state.questionVisitStartTs = now;
+}
+
+function pauseQuestionTiming() {
+  flushCurrentQuestionTime();
+  state.timingPaused = true;
+  state.questionVisitStartTs = null;
+}
+
+function resumeQuestionTiming() {
+  if (!state.examActive) return;
+  state.timingPaused = false;
+  state.questionVisitStartTs = Date.now();
+}
+
+function formatCompactSeconds(totalSec) {
+  const sec = Math.max(0, Math.round(Number(totalSec) || 0));
+  if (sec < 60) return `${sec} dtk`;
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return s > 0 ? `${m}m ${s}d` : `${m}m`;
+}
+
+// =========================================================================
 // QUESTION PALETTE (8 KOTAK KE KANAN) & RENDER SOAL 1-1
 // =========================================================================
 function getBoxStateClass(num) {
@@ -1804,6 +2076,7 @@ function refreshPaletteBox(num) {
 
 function goToQuestion(newIdx) {
   if (newIdx < 0 || newIdx >= state.questions.length) return;
+  flushCurrentQuestionTime();
   const prevNum = state.questions[state.currentIndex].number;
   state.currentIndex = newIdx;
   const nextNum = state.questions[state.currentIndex].number;
@@ -1950,6 +2223,7 @@ function registerTabViolation(sourceReason) {
   document.getElementById('v-step-3').classList.toggle('is-hit', state.violations >= 3);
 
   if (!modalViolation.open) {
+    pauseQuestionTiming();
     modalViolation.showModal();
   }
 }
@@ -1960,6 +2234,9 @@ async function disqualifyParticipant() {
   state.questions = [];
   state.answers.clear();
   state.raguSet.clear();
+  state.questionTimeMs.clear();
+  state.questionVisitStartTs = null;
+  state.timingPaused = false;
   state.violations = 0;
   markSessionActive(false);
 
@@ -1996,6 +2273,7 @@ document.addEventListener('fullscreenchange', () => {
         !modalFinish.open &&
         !modalFullscreenPrompt.open
       ) {
+        pauseQuestionTiming();
         modalFullscreenPrompt.showModal();
       }
     }, 280);
@@ -2005,6 +2283,7 @@ document.addEventListener('fullscreenchange', () => {
 btnAckViolation.addEventListener('click', async () => {
   state.graceUntilTs = Date.now() + 1200;
   modalViolation.close();
+  resumeQuestionTiming();
   if (!document.fullscreenElement) {
     await requestAppFullscreen();
   }
@@ -2013,6 +2292,7 @@ btnAckViolation.addEventListener('click', async () => {
 btnReenterFs.addEventListener('click', async () => {
   state.graceUntilTs = Date.now() + 1200;
   modalFullscreenPrompt.close();
+  resumeQuestionTiming();
   await requestAppFullscreen();
 });
 
@@ -2067,12 +2347,25 @@ btnConfirmFinish.addEventListener('click', () => {
 
 async function finalizeExam() {
   if (!state.examActive) return;
+  flushCurrentQuestionTime();
   stopCountdown();
   state.examActive = false;
+  state.questionVisitStartTs = null;
+  state.timingPaused = false;
   markSessionActive(false);
 
   const usedSeconds = Math.max(1, state.totalAllocatedSeconds - state.remainingSeconds);
   const evaluation = evaluateExamResults(state.questions, state.answers, state.trackId);
+  evaluation.timePacing = analyzeTimePacing(state.questions, state.questionTimeMs, state.trackId);
+
+  // P1: Catat otomatis soal salah/kosong (TWK/TIU) dan belum optimal (< 5 poin TKP)
+  const missedExamQuestions = evaluation.reviewItems
+    .filter((item) => item.status === 'wrong' || item.status === 'empty' || (item.question.category === 'TKP' && item.earned < 5))
+    .map((item) => item.question);
+  if (missedExamQuestions.length > 0) {
+    recordMissedQuestions(missedExamQuestions);
+  }
+  syncSavedBankUI();
 
   const now = new Date();
   const formattedDate = now.toLocaleString('id-ID', {
@@ -2142,12 +2435,31 @@ function renderResultView(res, meta) {
     passingBanner.textContent = `STATUS: BELUM MEMENUHI PASSING GRADE (${track.label}) — Total Skor ${totalScore} / 550`;
   }
 
+  // Helper: render ringkasan angka hanya untuk nilai > 0 dengan teks bold berwarna
+  function renderColoredStatLine(targetEl, prefixText, parts) {
+    if (!targetEl) return;
+    const frag = document.createDocumentFragment();
+    frag.appendChild(document.createTextNode(prefixText));
+    const visible = parts.filter((p) => p.show);
+    visible.forEach((part, idx) => {
+      if (idx > 0) frag.appendChild(document.createTextNode(', '));
+      const strong = document.createElement('strong');
+      strong.className = `stat-tone ${part.toneClass}`;
+      strong.textContent = part.text;
+      frag.appendChild(strong);
+    });
+    targetEl.replaceChildren(frag);
+  }
+
   // TWK Card
   document.getElementById('res-twk-score').textContent = String(stats.TWK.score);
   document.getElementById('res-twk-pg').textContent = track.twkMin ? String(track.twkMin) : 'Ikut Kumulatif';
   document.getElementById('res-twk-bar').style.inlineSize = `${Math.round((stats.TWK.score / 150) * 100)}%`;
-  document.getElementById('res-twk-stats').textContent =
-    `Benar: ${stats.TWK.correct} - Salah: ${stats.TWK.wrong} - Kosong: ${stats.TWK.empty} (dari 30 soal)`;
+  renderColoredStatLine(document.getElementById('res-twk-stats'), 'Dari 30 soal: ', [
+    { show: stats.TWK.correct > 0, text: `${stats.TWK.correct} benar`, toneClass: 'stat-tone-good' },
+    { show: stats.TWK.wrong > 0, text: `${stats.TWK.wrong} salah`, toneClass: 'stat-tone-bad' },
+    { show: stats.TWK.empty > 0, text: `${stats.TWK.empty} kosong`, toneClass: 'stat-tone-muted' }
+  ]);
   const twkBadge = document.getElementById('res-twk-badge');
   if (track.mode === 'per_subtest') {
     twkBadge.textContent = twkPassed ? 'LULUS PG' : 'BELUM LULUS';
@@ -2161,8 +2473,11 @@ function renderResultView(res, meta) {
   document.getElementById('res-tiu-score').textContent = String(stats.TIU.score);
   document.getElementById('res-tiu-pg').textContent = String(track.tiuMin);
   document.getElementById('res-tiu-bar').style.inlineSize = `${Math.round((stats.TIU.score / 175) * 100)}%`;
-  document.getElementById('res-tiu-stats').textContent =
-    `Benar: ${stats.TIU.correct} - Salah: ${stats.TIU.wrong} - Kosong: ${stats.TIU.empty} (dari 35 soal)`;
+  renderColoredStatLine(document.getElementById('res-tiu-stats'), 'Dari 35 soal: ', [
+    { show: stats.TIU.correct > 0, text: `${stats.TIU.correct} benar`, toneClass: 'stat-tone-good' },
+    { show: stats.TIU.wrong > 0, text: `${stats.TIU.wrong} salah`, toneClass: 'stat-tone-bad' },
+    { show: stats.TIU.empty > 0, text: `${stats.TIU.empty} kosong`, toneClass: 'stat-tone-muted' }
+  ]);
   const tiuBadge = document.getElementById('res-tiu-badge');
   tiuBadge.textContent = tiuPassed ? 'LULUS PG' : 'BELUM LULUS';
   tiuBadge.className = `status-badge ${tiuPassed ? 'is-pass' : 'is-fail'}`;
@@ -2172,8 +2487,11 @@ function renderResultView(res, meta) {
   document.getElementById('res-tkp-pg').textContent = track.tkpMin ? String(track.tkpMin) : `Kumulatif ≥ ${track.cumulativeMin}`;
   document.getElementById('res-tkp-bar').style.inlineSize = `${Math.round((stats.TKP.score / 225) * 100)}%`;
   const avgTkp = stats.TKP.answered > 0 ? (stats.TKP.score / 45).toFixed(2) : '0.00';
-  document.getElementById('res-tkp-stats').textContent =
-    `Dijawab: ${stats.TKP.answered} - Kosong: ${stats.TKP.empty} - Rata-rata: ${avgTkp} poin/soal`;
+  renderColoredStatLine(document.getElementById('res-tkp-stats'), 'Dari 45 soal: ', [
+    { show: stats.TKP.answered > 0, text: `${stats.TKP.answered} dijawab`, toneClass: 'stat-tone-good' },
+    { show: stats.TKP.empty > 0, text: `${stats.TKP.empty} kosong`, toneClass: 'stat-tone-muted' },
+    { show: true, text: `rata-rata ${avgTkp} poin/soal`, toneClass: 'stat-tone-neutral' }
+  ]);
   const tkpBadge = document.getElementById('res-tkp-badge');
   if (track.mode === 'per_subtest') {
     tkpBadge.textContent = tkpPassed ? 'LULUS PG' : 'BELUM LULUS';
@@ -2183,13 +2501,95 @@ function renderResultView(res, meta) {
     tkpBadge.className = `status-badge ${cumulativePassed ? 'is-pass' : 'is-fail'}`;
   }
 
+  renderTimePacing(res.timePacing);
+
   state.activeWeaknessFilter = 'weak';
   weaknessFilters.forEach((b) => b.classList.toggle('is-active', b.dataset.weaknessFilter === 'weak'));
   renderWeaknessAnalysis();
 
   state.activeReviewFilter = 'all';
+  state.reviewSearchQuery = '';
+  state.reviewPage = 1;
+  if (reviewSearchInput) reviewSearchInput.value = '';
   reviewFilters.forEach((b) => b.classList.toggle('is-active', b.dataset.reviewFilter === 'all'));
+  updateSaveAllWrongButton();
   renderReviewList();
+  syncSavedBankUI();
+}
+
+function renderTimePacing(pacing) {
+  if (!resPacingSection || !resPacingGrid || !resPacingFooter) return;
+  if (!pacing || pacing.totalSec <= 0) {
+    resPacingSection.hidden = true;
+    return;
+  }
+
+  resPacingSection.hidden = false;
+  if (resPacingSubtitle) {
+    resPacingSubtitle.textContent = `Target ritme ideal CAT: ~${pacing.targetSecPerQ} detik/soal agar seluruh 110 soal selesai tepat waktu.`;
+  }
+
+  if (resPacingOverallBadge) {
+    const badgeClass = pacing.overallStatus === 'slow' ? 'is-fail' : pacing.overallStatus === 'ideal' ? 'is-pass' : 'is-info';
+    resPacingOverallBadge.className = `status-badge ${badgeClass}`;
+    resPacingOverallBadge.textContent = pacing.overallStatusLabel;
+  }
+
+  const gridFrag = document.createDocumentFragment();
+
+  // Kartu 1: Rata-rata Keseluruhan (tanpa teks redundan Target/status)
+  const overallCard = document.createElement('article');
+  overallCard.className = `pacing-card is-${pacing.overallStatus}`;
+  const ovLabel = document.createElement('span');
+  ovLabel.className = 'pacing-card-label';
+  ovLabel.textContent = 'Rata-rata Total';
+  const ovVal = document.createElement('strong');
+  ovVal.className = 'pacing-card-value';
+  ovVal.textContent = `${pacing.overallAvgSec} dtk/soal`;
+  overallCard.append(ovLabel, ovVal);
+  gridFrag.appendChild(overallCard);
+
+  // Kartu 2-4: TWK, TIU, TKP (tampilkan total waktu saja, tanpa mengulang status keseluruhan)
+  pacing.byCategory.forEach((cat) => {
+    const card = document.createElement('article');
+    card.className = `pacing-card is-${cat.status}`;
+    const label = document.createElement('span');
+    label.className = 'pacing-card-label';
+    label.textContent = `${cat.category} (${cat.count} soal)`;
+    const val = document.createElement('strong');
+    val.className = 'pacing-card-value';
+    val.textContent = `${cat.avgSec} dtk/soal`;
+    const meta = document.createElement('small');
+    meta.className = 'pacing-card-meta';
+    meta.textContent = cat.status === 'slow'
+      ? `Total ${formatCompactSeconds(cat.totalSec)} - Perlu dipercepat`
+      : `Total ${formatCompactSeconds(cat.totalSec)}`;
+    card.append(label, val, meta);
+    gridFrag.appendChild(card);
+  });
+
+  resPacingGrid.replaceChildren(gridFrag);
+
+  const footFrag = document.createDocumentFragment();
+  if (pacing.slowestQuestions && pacing.slowestQuestions.length > 0) {
+    const slowRow = document.createElement('div');
+    slowRow.className = 'pacing-slow-list';
+    const slowLabel = document.createElement('strong');
+    slowLabel.textContent = 'Soal terlama: ';
+    slowRow.appendChild(slowLabel);
+    const slowSummary = pacing.slowestQuestions
+      .map((s) => `No. ${s.number} (${s.category} - ${s.subtopic}: ${formatCompactSeconds(s.seconds)})`)
+      .join(', ');
+    slowRow.appendChild(document.createTextNode(slowSummary));
+    footFrag.appendChild(slowRow);
+  }
+
+  const tipP = document.createElement('p');
+  tipP.className = 'pacing-tip';
+  tipP.textContent = pacing.summaryTip;
+  footFrag.appendChild(tipP);
+
+  resPacingFooter.replaceChildren(footFrag);
 }
 
 function renderWeaknessAnalysis() {
@@ -2290,11 +2690,27 @@ function renderWeaknessAnalysis() {
 
       const detail = document.createElement('div');
       detail.className = 'weakness-detail';
-      if (topic.category === 'TKP') {
-        detail.textContent = `Dari ${topic.totalQuestions} soal: ${topic.correctOrOptimalCount} poin maksimal (5), ${topic.partialCount} belum maksimal (1–4), ${topic.emptyCount} kosong.`;
-      } else {
-        detail.textContent = `Dari ${topic.totalQuestions} soal: ${topic.correctOrOptimalCount} benar, ${topic.wrongCount} salah, ${topic.emptyCount} kosong.`;
-      }
+      detail.appendChild(document.createTextNode(`Dari ${topic.totalQuestions} soal: `));
+      const detailParts = topic.category === 'TKP'
+        ? [
+            { count: topic.correctOrOptimalCount, label: `${topic.correctOrOptimalCount} poin maksimal (5)`, tone: 'stat-tone-good' },
+            { count: topic.partialCount, label: `${topic.partialCount} belum maksimal (1–4)`, tone: 'stat-tone-warn' },
+            { count: topic.emptyCount, label: `${topic.emptyCount} kosong`, tone: 'stat-tone-muted' }
+          ]
+        : [
+            { count: topic.correctOrOptimalCount, label: `${topic.correctOrOptimalCount} benar`, tone: 'stat-tone-good' },
+            { count: topic.wrongCount, label: `${topic.wrongCount} salah`, tone: 'stat-tone-bad' },
+            { count: topic.emptyCount, label: `${topic.emptyCount} kosong`, tone: 'stat-tone-muted' }
+          ];
+      detailParts
+        .filter((p) => p.count > 0)
+        .forEach((p, idx) => {
+          if (idx > 0) detail.appendChild(document.createTextNode(', '));
+          const st = document.createElement('strong');
+          st.className = `stat-tone ${p.tone}`;
+          st.textContent = p.label;
+          detail.appendChild(st);
+        });
 
       const tip = document.createElement('div');
       tip.className = 'weakness-tip';
@@ -2313,19 +2729,138 @@ function renderWeaknessAnalysis() {
   weaknessCardsEl.replaceChildren(groupsFrag);
 }
 
+const REVIEW_PAGE_SIZE = 10;
+
+function getLowScoreReviewQuestions() {
+  if (!state.lastResult) return [];
+  return state.lastResult.reviewItems
+    .filter((item) => item.status === 'wrong' || item.status === 'empty' || (item.question.category === 'TKP' && item.earned < 5))
+    .map((item) => item.question)
+    .filter((q) => canSaveQuestion(q));
+}
+
+function updateSaveAllWrongButton() {
+  if (!btnSaveAllWrong) return;
+  const lowQuestions = getLowScoreReviewQuestions();
+  if (lowQuestions.length === 0) {
+    btnSaveAllWrong.hidden = true;
+    return;
+  }
+  btnSaveAllWrong.hidden = false;
+  const unsavedCount = lowQuestions.filter((q) => !isQuestionSaved(q.id)).length;
+  if (unsavedCount === 0) {
+    btnSaveAllWrong.textContent = `Semua Salah Tersimpan (${lowQuestions.length})`;
+    btnSaveAllWrong.classList.add('is-saved');
+    btnSaveAllWrong.disabled = true;
+  } else {
+    btnSaveAllWrong.textContent = `Simpan Semua Salah / Skor Rendah (${unsavedCount})`;
+    btnSaveAllWrong.classList.remove('is-saved');
+    btnSaveAllWrong.disabled = false;
+  }
+}
+
+function renderReviewPaginationBar(container, totalItems, totalPages, startIdx, endIdx) {
+  if (!container) return;
+  if (totalItems === 0) {
+    container.replaceChildren();
+    container.hidden = true;
+    return;
+  }
+  container.hidden = false;
+
+  const info = document.createElement('span');
+  info.className = 'review-page-info';
+  info.textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} soal`;
+
+  const nav = document.createElement('div');
+  nav.className = 'review-page-controls';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'btn btn-outline btn-sm';
+  prevBtn.textContent = 'Sebelumnya';
+  prevBtn.disabled = state.reviewPage <= 1;
+  prevBtn.addEventListener('click', () => {
+    if (state.reviewPage > 1) {
+      state.reviewPage -= 1;
+      renderReviewList();
+      reviewPaginationTop?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+
+  const pageLabel = document.createElement('span');
+  pageLabel.className = 'review-page-num';
+  pageLabel.textContent = `Hal. ${state.reviewPage} / ${totalPages}`;
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'btn btn-outline btn-sm';
+  nextBtn.textContent = 'Selanjutnya';
+  nextBtn.disabled = state.reviewPage >= totalPages;
+  nextBtn.addEventListener('click', () => {
+    if (state.reviewPage < totalPages) {
+      state.reviewPage += 1;
+      renderReviewList();
+      reviewPaginationTop?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+
+  nav.append(prevBtn, pageLabel, nextBtn);
+  container.replaceChildren(info, nav);
+}
+
 function renderReviewList() {
   if (!state.lastResult) return;
   const filter = state.activeReviewFilter;
+  const query = (state.reviewSearchQuery || '').trim().toLowerCase();
+
   const items = state.lastResult.reviewItems.filter((item) => {
-    if (filter === 'all') return true;
+    const q = item.question;
     if (filter === 'wrong') {
-      return item.status === 'wrong' || item.status === 'empty' || (item.question.category === 'TKP' && item.earned < 5);
+      if (!(item.status === 'wrong' || item.status === 'empty' || (q.category === 'TKP' && item.earned < 5))) {
+        return false;
+      }
+    } else if (filter === 'saved') {
+      if (!isQuestionSaved(q.id)) return false;
+    } else if (filter !== 'all' && q.category !== filter) {
+      return false;
     }
-    return item.question.category === filter;
+
+    if (!query) return true;
+    const numStr = String(q.number);
+    if (numStr === query || `no. ${numStr}` === query || `no ${numStr}` === query) return true;
+    return (
+      numStr.includes(query) ||
+      (q.subtopic || '').toLowerCase().includes(query) ||
+      (q.prompt || '').toLowerCase().includes(query) ||
+      (q.explanation || '').toLowerCase().includes(query)
+    );
   });
 
+  const totalItems = items.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / REVIEW_PAGE_SIZE));
+  if (state.reviewPage > totalPages) state.reviewPage = totalPages;
+  if (state.reviewPage < 1) state.reviewPage = 1;
+
+  const startIdx = (state.reviewPage - 1) * REVIEW_PAGE_SIZE;
+  const endIdx = Math.min(totalItems, startIdx + REVIEW_PAGE_SIZE);
+  const pageItems = items.slice(startIdx, endIdx);
+
+  renderReviewPaginationBar(reviewPaginationTop, totalItems, totalPages, startIdx, endIdx);
+  renderReviewPaginationBar(reviewPaginationBottom, totalItems, totalPages, startIdx, endIdx);
+
+  if (pageItems.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'review-empty-state';
+    empty.textContent = query
+      ? `Tidak ditemukan soal yang cocok dengan "${state.reviewSearchQuery.trim()}".`
+      : 'Tidak ada soal pada kategori filter ini.';
+    reviewListEl.replaceChildren(empty);
+    return;
+  }
+
   const frag = document.createDocumentFragment();
-  items.forEach((item) => {
+  pageItems.forEach((item) => {
     const q = item.question;
     const card = document.createElement('article');
     card.className = 'review-item';
@@ -2339,6 +2874,9 @@ function renderReviewList() {
     leftMeta.style.flexWrap = 'wrap';
     leftMeta.innerHTML = `<span class="q-number-badge">No. ${q.number}</span><span class="tag tag-${q.category.toLowerCase()}">${q.category}</span><span class="q-subtopic-badge">${q.subtopic}</span>`;
 
+    const rightMeta = document.createElement('div');
+    rightMeta.className = 'review-item-actions';
+
     const badge = document.createElement('span');
     if (q.category === 'TKP') {
       badge.className = `status-badge ${item.earned >= 4 ? 'is-pass' : item.earned > 0 ? 'is-info' : 'is-fail'}`;
@@ -2347,8 +2885,30 @@ function renderReviewList() {
       badge.className = `status-badge ${item.status === 'correct' ? 'is-pass' : 'is-fail'}`;
       badge.textContent = item.status === 'correct' ? 'Benar (+5)' : item.status === 'wrong' ? 'Salah (0)' : 'Kosong (0)';
     }
+    rightMeta.appendChild(badge);
 
-    head.append(leftMeta, badge);
+    if (canSaveQuestion(q)) {
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      const savedNow = isQuestionSaved(q.id);
+      saveBtn.className = `btn btn-outline btn-sm btn-bookmark${savedNow ? ' is-saved' : ''}`;
+      saveBtn.setAttribute('aria-pressed', String(savedNow));
+      saveBtn.textContent = savedNow ? 'Tersimpan' : 'Simpan';
+      saveBtn.addEventListener('click', () => {
+        const nextSaved = toggleBookmarkQuestion(q);
+        saveBtn.classList.toggle('is-saved', nextSaved);
+        saveBtn.setAttribute('aria-pressed', String(nextSaved));
+        saveBtn.textContent = nextSaved ? 'Tersimpan' : 'Simpan';
+        syncSavedBankUI();
+        updateSaveAllWrongButton();
+        if (state.activeReviewFilter === 'saved' && !nextSaved) {
+          renderReviewList();
+        }
+      });
+      rightMeta.appendChild(saveBtn);
+    }
+
+    head.append(leftMeta, rightMeta);
 
     const promptP = document.createElement('p');
     promptP.className = 'review-question-text';
@@ -2409,10 +2969,30 @@ weaknessFilters.forEach((btn) => {
 reviewFilters.forEach((btn) => {
   btn.addEventListener('click', () => {
     state.activeReviewFilter = btn.dataset.reviewFilter;
+    state.reviewPage = 1;
     reviewFilters.forEach((b) => b.classList.toggle('is-active', b === btn));
     renderReviewList();
   });
 });
+
+if (reviewSearchInput) {
+  reviewSearchInput.addEventListener('input', () => {
+    state.reviewSearchQuery = reviewSearchInput.value;
+    state.reviewPage = 1;
+    renderReviewList();
+  });
+}
+
+if (btnSaveAllWrong) {
+  btnSaveAllWrong.addEventListener('click', () => {
+    const lowQuestions = getLowScoreReviewQuestions();
+    if (lowQuestions.length === 0) return;
+    recordMissedQuestions(lowQuestions);
+    syncSavedBankUI();
+    updateSaveAllWrongButton();
+    renderReviewList();
+  });
+}
 
 // =========================================================================
 // RESULT ACTIONS & DOWNLOAD PNG / PDF
@@ -2472,11 +3052,8 @@ function downloadScoreCardPNG(res, meta) {
   ctx.fill();
   ctx.stroke();
 
-  // Header bar biru
-  const grad = ctx.createLinearGradient(48, 44, 1152, 160);
-  grad.addColorStop(0, '#1d4ed8');
-  grad.addColorStop(1, '#2563eb');
-  ctx.fillStyle = grad;
+  // Header bar biru solid (tanpa gradasi)
+  ctx.fillStyle = '#1d4ed8';
   ctx.beginPath();
   ctx.roundRect(48, 44, 1104, 128, [20, 20, 0, 0]);
   ctx.fill();

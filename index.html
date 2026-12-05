@@ -35,10 +35,21 @@
           <ul>
             <li class="is-active"><a href="#top" aria-current="location">Beranda</a></li>
             <li><a href="#materi">Materi Ujian</a></li>
-            <li><a href="#bedah-soal" class="js-open-bedah">Bedah Soal</a></li>
+            <li><a href="#bedah-promo">Pola Soal</a></li>
             <li><a href="#sistem-cat">Aturan CAT</a></li>
             <li><a href="#ketentuan">Penilaian</a></li>
             <li><a href="#passing-grade">Passing Grade</a></li>
+            <li class="nav-dropdown">
+              <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                <span>Fitur</span>
+                <svg class="nav-dropdown-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="nav-dropdown-menu" hidden>
+                <button type="button" class="nav-dropdown-item js-open-start">Try Out SKD</button>
+                <button type="button" class="nav-dropdown-item js-open-practice">Latihan Soal</button>
+                <button type="button" class="nav-dropdown-item js-open-bedah">Bedah Soal</button>
+              </div>
+            </li>
           </ul>
           <div class="nav-mobile-extras">
             <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan"></button>
@@ -518,6 +529,9 @@
     <header class="site-header no-print">
       <div class="container header-inner">
         <span class="brand-wordmark">Belajar <span class="brand-accent">Dulu</span></span>
+        <div class="header-actions">
+          <button type="button" class="btn btn-outline btn-icon js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan" title="Ubah tema tampilan"></button>
+        </div>
       </div>
     </header>
 
@@ -599,6 +613,19 @@
         </article>
       </section>
 
+      <section id="res-pacing-section" class="pacing-section" aria-labelledby="pacing-heading" hidden>
+        <div class="pacing-header">
+          <div>
+            <h2 id="pacing-heading">Analisis Manajemen Waktu</h2>
+            <p id="res-pacing-subtitle">Evaluasi ritme pengerjaan per soal dibandingkan target ideal CAT.</p>
+          </div>
+          <span id="res-pacing-overall-badge" class="status-badge is-info">-</span>
+        </div>
+
+        <div id="res-pacing-grid" class="pacing-grid"></div>
+        <div id="res-pacing-footer" class="pacing-footer"></div>
+      </section>
+
       <section id="res-weakness-section" class="weakness-section" aria-labelledby="weakness-heading">
         <div class="weakness-header">
           <div>
@@ -627,20 +654,37 @@
             <button type="button" class="filter-pill" data-review-filter="TIU">TIU (35)</button>
             <button type="button" class="filter-pill" data-review-filter="TKP">TKP (45)</button>
             <button type="button" class="filter-pill" data-review-filter="wrong">Salah / Kosong</button>
+            <button type="button" class="filter-pill" data-review-filter="saved">Tersimpan</button>
           </div>
         </div>
+
+        <div class="review-toolbar">
+          <div class="review-search-wrap">
+            <label for="review-search-input" class="visually-hidden">Cari soal pembahasan</label>
+            <input type="search" id="review-search-input" class="review-search-input" placeholder="Cari nomor soal (mis. 42), subtopik, atau kata kunci..." autocomplete="off">
+          </div>
+          <button type="button" id="btn-save-all-wrong" class="btn btn-outline btn-sm">Simpan Semua Salah / Skor Rendah</button>
+        </div>
+
+        <div id="review-pagination-top" class="review-pagination" aria-label="Navigasi halaman pembahasan"></div>
+
         <div id="review-list" class="review-list">
           <!-- Rendered by JS -->
         </div>
-      </section>
 
-      <section class="result-bottom-actions no-print" aria-label="Aksi hasil try out">
-        <button type="button" id="btn-download-png" class="btn btn-outline">Unduh Hasil (PNG)</button>
-        <button type="button" id="btn-print-pdf" class="btn btn-primary">Unduh / Cetak PDF</button>
-        <button type="button" id="btn-retry-test" class="btn btn-dark">Ulangi Try Out</button>
-        <button type="button" id="btn-back-home" class="btn btn-ghost">Beranda</button>
+        <div id="review-pagination-bottom" class="review-pagination" aria-label="Navigasi halaman pembahasan bawah"></div>
       </section>
     </main>
+
+    <footer class="fixed-bottom-bar result-fixed-footer no-print" aria-label="Aksi hasil try out">
+      <div class="container fixed-bottom-inner result-bottom-actions">
+        <button type="button" id="btn-drill-saved-result" class="btn btn-primary btn-sm" hidden>Latih Soal Salah (<span id="res-saved-count">0</span>)</button>
+        <button type="button" id="btn-download-png" class="btn btn-outline btn-sm">Unduh PNG</button>
+        <button type="button" id="btn-print-pdf" class="btn btn-primary btn-sm">Cetak PDF</button>
+        <button type="button" id="btn-retry-test" class="btn btn-dark btn-sm">Ulangi Try Out</button>
+        <button type="button" id="btn-back-home" class="btn btn-ghost btn-sm">Beranda</button>
+      </div>
+    </footer>
   </div>
 
   <!-- =====================================================================
@@ -655,10 +699,21 @@
           <ul>
             <li><a href="#top" class="js-landing-jump" data-jump="#top">Beranda</a></li>
             <li><a href="#materi" class="js-landing-jump" data-jump="#materi">Materi Ujian</a></li>
-            <li class="is-active"><a href="#bedah-soal" aria-current="page">Bedah Soal</a></li>
+            <li><a href="#bedah-promo" class="js-landing-jump" data-jump="#bedah-promo">Pola Soal</a></li>
             <li><a href="#sistem-cat" class="js-landing-jump" data-jump="#sistem-cat">Aturan CAT</a></li>
             <li><a href="#ketentuan" class="js-landing-jump" data-jump="#ketentuan">Penilaian</a></li>
             <li><a href="#passing-grade" class="js-landing-jump" data-jump="#passing-grade">Passing Grade</a></li>
+            <li class="nav-dropdown is-active">
+              <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                <span>Fitur</span>
+                <svg class="nav-dropdown-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="nav-dropdown-menu" hidden>
+                <button type="button" class="nav-dropdown-item js-open-start">Try Out SKD</button>
+                <button type="button" class="nav-dropdown-item js-open-practice">Latihan Soal</button>
+                <button type="button" class="nav-dropdown-item is-current js-open-bedah" aria-current="page">Bedah Soal</button>
+              </div>
+            </li>
           </ul>
           <div class="nav-mobile-extras">
             <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-font" aria-label="Ubah ukuran teks"></button>
@@ -769,11 +824,30 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="#top" class="brand-wordmark js-back-home">Belajar <span class="brand-accent">Dulu</span></a>
-        <nav id="practice-main-nav" class="main-nav practice-mobile-nav" aria-label="Menu latihan">
+        <nav id="practice-main-nav" class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="#top" class="js-landing-jump" data-jump="#top">Beranda</a></li>
+            <li><a href="#materi" class="js-landing-jump" data-jump="#materi">Materi Ujian</a></li>
+            <li><a href="#bedah-promo" class="js-landing-jump" data-jump="#bedah-promo">Pola Soal</a></li>
+            <li><a href="#sistem-cat" class="js-landing-jump" data-jump="#sistem-cat">Aturan CAT</a></li>
+            <li><a href="#ketentuan" class="js-landing-jump" data-jump="#ketentuan">Penilaian</a></li>
+            <li><a href="#passing-grade" class="js-landing-jump" data-jump="#passing-grade">Passing Grade</a></li>
+            <li class="nav-dropdown is-active">
+              <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                <span>Fitur</span>
+                <svg class="nav-dropdown-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="nav-dropdown-menu" hidden>
+                <button type="button" class="nav-dropdown-item js-open-start">Try Out SKD</button>
+                <button type="button" class="nav-dropdown-item is-current js-open-practice" aria-current="page">Latihan Soal</button>
+                <button type="button" class="nav-dropdown-item js-open-bedah">Bedah Soal</button>
+              </div>
+            </li>
+          </ul>
           <div class="nav-mobile-extras">
             <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-font" aria-label="Ubah ukuran teks"></button>
             <button type="button" class="btn btn-outline nav-mobile-btn js-toggle-theme" aria-pressed="false" aria-label="Ubah tema tampilan"></button>
-            <button type="button" class="btn btn-outline nav-mobile-cta js-back-home">Kembali ke Beranda</button>
+            <button type="button" class="btn btn-primary nav-mobile-cta js-open-start">Mulai Try Out</button>
           </div>
         </nav>
         <div class="header-actions">
@@ -800,6 +874,11 @@
               <button type="button" class="filter-pill" data-practice-cat="TWK">TWK</button>
               <button type="button" class="filter-pill" data-practice-cat="TIU">TIU</button>
               <button type="button" class="filter-pill" data-practice-cat="TKP">TKP</button>
+              <button type="button" id="btn-practice-cat-saved" class="filter-pill" data-practice-cat="saved">Soal Salah &amp; Tersimpan (<span id="saved-count-chip">0</span>)</button>
+            </div>
+            <div id="saved-bank-bar" class="saved-bank-bar" hidden>
+              <p id="saved-bank-info" class="saved-bank-info"></p>
+              <button type="button" id="btn-clear-saved-bank" class="btn btn-soft-danger btn-sm">Kosongkan Daftar</button>
             </div>
           </div>
 
@@ -809,6 +888,7 @@
               <button type="button" class="filter-pill is-active" data-practice-count="10">10 Soal</button>
               <button type="button" class="filter-pill" data-practice-count="15">15 Soal</button>
               <button type="button" class="filter-pill" data-practice-count="25">25 Soal</button>
+              <button type="button" id="btn-practice-count-all" class="filter-pill" data-practice-count="all" hidden>Semua</button>
             </div>
           </div>
 
@@ -836,8 +916,14 @@
         <div class="question-card practice-question-card">
           <div class="question-body">
             <div class="practice-q-meta">
-              <span id="practice-q-tag" class="tag tag-twk">TWK</span>
-              <span id="practice-q-subtopic" class="practice-q-subtopic"></span>
+              <div class="practice-q-meta-left">
+                <span id="practice-q-tag" class="tag tag-twk">TWK</span>
+                <span id="practice-q-subtopic" class="practice-q-subtopic"></span>
+              </div>
+              <div class="practice-q-meta-actions">
+                <button type="button" id="btn-practice-master" class="btn btn-outline btn-sm" hidden>Tandai Paham</button>
+                <button type="button" id="btn-practice-bookmark" class="btn btn-outline btn-sm btn-bookmark" aria-pressed="false">Simpan</button>
+              </div>
             </div>
             <p id="practice-q-prompt" class="q-prompt"></p>
             <div id="practice-q-stimulus" class="q-stimulus" hidden></div>
@@ -866,6 +952,7 @@
         <span class="section-kicker">HASIL LATIHAN</span>
         <h2>Latihan Selesai</h2>
         <div id="practice-summary-stats" class="practice-summary-stats"></div>
+        <p id="practice-summary-note" class="practice-summary-note" hidden></p>
         <div class="practice-summary-actions">
           <button type="button" id="btn-practice-again" class="btn btn-primary">Latihan Lagi</button>
           <button type="button" class="btn btn-outline js-back-home">Kembali ke Beranda</button>

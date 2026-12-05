@@ -1,9 +1,16 @@
 import { TWK_BANK } from './bank-twk.js';
-import { buildTiuSessionQuestions } from './bank-tiu.js';
+import { TIU_VERBAL_BANK, buildTiuSessionQuestions } from './bank-tiu.js';
 import { TKP_BANK } from './bank-tkp.js';
 
 const STORAGE_RECENT_KEY = 'belajar_dulu_recent_ids_v1';
 const STORAGE_ACTIVE_SESSION_KEY = 'belajar_dulu_active_session_v1';
+const STORAGE_SAVED_QUESTIONS_KEY = 'belajar_dulu_saved_questions_v1';
+const MAX_SAVED_QUESTIONS = 100;
+
+const STATIC_QUESTION_MAP = new Map();
+for (const q of [...TWK_BANK, ...TIU_VERBAL_BANK, ...TKP_BANK]) {
+  STATIC_QUESTION_MAP.set(q.id, q);
+}
 
 export const TRACK_CONFIGS = {
   umum: {
@@ -632,5 +639,376 @@ function analyzeWeaknesses(reviewItems, stats, track, passInfo) {
     weakSubtopics,
     categoryBreakdown,
     diagnostics
+  };
+}
+
+// =========================================================================
+// P1: BANK SOAL SALAH & BOOKMARK ("KUASAI SOAL SALAH")
+// =========================================================================
+function isValidSnapshot(snap) {
+  if (!snap || typeof snap !== 'object') return false;
+  if (!['TWK', 'TIU', 'TKP'].includes(snap.category)) return false;
+  if (typeof snap.subtopic !== 'string' || !snap.subtopic.trim() || snap.subtopic.length > 100) return false;
+  if (typeof snap.prompt !== 'string' || !snap.prompt.trim() || snap.prompt.length > 1200) return false;
+  if (typeof snap.explanation !== 'string' || snap.explanation.length > 1500) return false;
+  if (!Array.isArray(snap.options) || snap.options.length !== 5) return false;
+
+  if (snap.category === 'TKP') {
+    const scores = new Set();
+    for (const opt of snap.options) {
+      if (!opt || typeof opt.text !== 'string' || !opt.text.trim() || opt.text.length > 400) return false;
+      if (typeof opt.score !== 'number' || opt.score < 1 || opt.score > 5) return false;
+      scores.add(opt.score);
+    }
+    return scores.size === 5;
+  }
+
+  for (const opt of snap.options) {
+    if (typeof opt !== 'string' || !opt.trim() || opt.length > 400) return false;
+  }
+  return typeof snap.answer === 'string' && snap.options.includes(snap.answer);
+}
+
+/**
+ * Menentukan apakah soal aman disimpan ke bank soal lokal.
+ * Soal statis (TWK, TIU Verbal, TKP) dan TIU Numerik berbasis teks aman disimpan
+ * tanpa pernah menyimpan atau merender raw HTML dari localStorage.
+ */
+export function canSaveQuestion(question) {
+  if (!question || typeof question.id !== 'string' || !question.id) return false;
+  if (STATIC_QUESTION_MAP.has(question.id)) return true;
+  if (question.isFiguralOptions || question.stimulusHtml) return false;
+  return ['TWK', 'TIU', 'TKP'].includes(question.category) && Array.isArray(question.options) && question.options.length === 5;
+}
+
+function buildQuestionSnapshot(question) {
+  if (STATIC_QUESTION_MAP.has(question.id)) return null;
+  if (!canSaveQuestion(question)) return null;
+
+  if (question.category === 'TKP') {
+    return {
+      category: 'TKP',
+      subtopic: String(question.subtopic || ''),
+      prompt: String(question.prompt || ''),
+      options: question.options.map((o) => ({ text: String(o.text || ''), score: Number(o.score) || 1 })),
+      explanation: String(question.explanation || '')
+    };
+  }
+
+  const rawOptions = question.options.map((o) => (typeof o === 'string' ? o : String(o.text || '')));
+  let answerText = typeof question.answer === 'string' ? question.answer : '';
+  if (!answerText || !rawOptions.includes(answerText)) {
+    const correctObj = question.options.find((o) => o && o.isCorrect);
+    answerText = correctObj ? String(correctObj.text || '') : rawOptions[0];
+  }
+
+  return {
+    category: question.category,
+    subtopic: String(question.subtopic || ''),
+    prompt: String(question.prompt || ''),
+    options: rawOptions,
+    answer: answerText,
+    explanation: String(question.explanation || '')
+  };
+}
+
+function readRawSavedEntries() {
+  try {
+    const raw = localStorage.getItem(STORAGE_SAVED_QUESTIONS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((entry) => {
+        if (!entry || typeof entry.id !== 'string' || !entry.id || entry.id.length > 80) return false;
+        if (STATIC_QUESTION_MAP.has(entry.id)) return true;
+        return isValidSnapshot(entry.snapshot);
+      })
+      .map((entry) => ({
+        id: entry.id,
+        reason: entry.reason === 'bookmark' ? 'bookmark' : 'wrong',
+        streak: Math.max(0, Math.min(5, Number(entry.streak) || 0)),
+        savedAt: Number(entry.savedAt) || Date.now(),
+        snapshot: STATIC_QUESTION_MAP.has(entry.id) ? null : entry.snapshot
+      }))
+      .slice(0, MAX_SAVED_QUESTIONS);
+  } catch {
+    return [];
+  }
+}
+
+function writeRawSavedEntries(entries) {
+  try {
+    const trimmed = entries.slice(0, MAX_SAVED_QUESTIONS);
+    localStorage.setItem(STORAGE_SAVED_QUESTIONS_KEY, JSON.stringify(trimmed));
+  } catch {
+    // Abaikan jika storage penuh atau dibatasi
+  }
+}
+
+export function getSavedQuestions() {
+  const entries = readRawSavedEntries();
+  const resolved = [];
+  for (const entry of entries) {
+    const staticQ = STATIC_QUESTION_MAP.get(entry.id);
+    const question = staticQ || (entry.snapshot ? { id: entry.id, ...entry.snapshot } : null);
+    if (!question) continue;
+    resolved.push({
+      id: entry.id,
+      reason: entry.reason,
+      streak: entry.streak,
+      savedAt: entry.savedAt,
+      category: question.category,
+      subtopic: question.subtopic,
+      question
+    });
+  }
+  return resolved;
+}
+
+export function getSavedQuestionsCount() {
+  return readRawSavedEntries().length;
+}
+
+export function isQuestionSaved(questionId) {
+  if (!questionId) return false;
+  return readRawSavedEntries().some((e) => e.id === questionId);
+}
+
+export function toggleBookmarkQuestion(question) {
+  if (!canSaveQuestion(question)) return false;
+  const entries = readRawSavedEntries();
+  const idx = entries.findIndex((e) => e.id === question.id);
+
+  if (idx !== -1) {
+    entries.splice(idx, 1);
+    writeRawSavedEntries(entries);
+    return false;
+  }
+
+  const snapshot = buildQuestionSnapshot(question);
+  if (!STATIC_QUESTION_MAP.has(question.id) && !isValidSnapshot(snapshot)) return false;
+
+  entries.unshift({
+    id: question.id,
+    reason: 'bookmark',
+    streak: 0,
+    savedAt: Date.now(),
+    snapshot
+  });
+  writeRawSavedEntries(entries);
+  return true;
+}
+
+export function recordMissedQuestions(questionsList) {
+  if (!Array.isArray(questionsList) || questionsList.length === 0) return 0;
+  const entries = readRawSavedEntries();
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  let addedCount = 0;
+
+  for (const q of questionsList) {
+    if (!canSaveQuestion(q)) continue;
+    const existing = byId.get(q.id);
+    if (existing) {
+      existing.streak = 0;
+      existing.savedAt = Date.now();
+    } else {
+      const snapshot = buildQuestionSnapshot(q);
+      if (!STATIC_QUESTION_MAP.has(q.id) && !isValidSnapshot(snapshot)) continue;
+      const entry = {
+        id: q.id,
+        reason: 'wrong',
+        streak: 0,
+        savedAt: Date.now(),
+        snapshot
+      };
+      byId.set(q.id, entry);
+      addedCount++;
+    }
+  }
+
+  const sorted = Array.from(byId.values()).sort((a, b) => b.savedAt - a.savedAt);
+  writeRawSavedEntries(sorted);
+  return addedCount;
+}
+
+export function recordSavedDrillResult(questionId, isOptimal) {
+  const entries = readRawSavedEntries();
+  const idx = entries.findIndex((e) => e.id === questionId);
+  if (idx === -1) return { graduated: false, streak: 0 };
+
+  const entry = entries[idx];
+  if (isOptimal) {
+    entry.streak = (entry.streak || 0) + 1;
+    if (entry.streak >= 2 && entry.reason === 'wrong') {
+      entries.splice(idx, 1);
+      writeRawSavedEntries(entries);
+      return { graduated: true, streak: entry.streak };
+    }
+  } else {
+    entry.streak = 0;
+  }
+
+  writeRawSavedEntries(entries);
+  return { graduated: false, streak: entry.streak };
+}
+
+export function removeSavedQuestion(questionId) {
+  const entries = readRawSavedEntries();
+  const filtered = entries.filter((e) => e.id !== questionId);
+  if (filtered.length !== entries.length) {
+    writeRawSavedEntries(filtered);
+    return true;
+  }
+  return false;
+}
+
+export function clearSavedQuestions() {
+  try {
+    localStorage.removeItem(STORAGE_SAVED_QUESTIONS_KEY);
+  } catch {
+    // Abaikan
+  }
+}
+
+export function generateSavedPracticePacket(count = 15) {
+  const saved = getSavedQuestions();
+  if (saved.length === 0) return [];
+  const safeCount = count === 'all'
+    ? saved.length
+    : Math.max(1, Math.min(saved.length, Number(count) || 15));
+
+  // Prioritaskan soal dengan streak terendah lalu yang paling baru disimpan
+  const prioritized = [...saved].sort((a, b) => {
+    if (a.streak !== b.streak) return a.streak - b.streak;
+    return b.savedAt - a.savedAt;
+  });
+
+  const picked = secureShuffle(prioritized.slice(0, safeCount));
+  return picked.map((entry, index) => ({
+    ...shuffleQuestionOptions(entry.question),
+    number: index + 1,
+    savedMeta: {
+      reason: entry.reason,
+      streak: entry.streak
+    }
+  }));
+}
+
+// =========================================================================
+// P2: ANALISIS MANAJEMEN WAKTU (TIME PACING)
+// =========================================================================
+export function analyzeTimePacing(questions, questionTimeMsMap, trackId) {
+  const track = TRACK_CONFIGS[trackId] || TRACK_CONFIGS.umum;
+  const totalQuestions = Math.max(1, questions.length);
+  const targetSecPerQ = Math.round(track.durationSeconds / totalQuestions);
+
+  const catBuckets = {
+    TWK: { category: 'TWK', totalMs: 0, count: 0, visited: 0 },
+    TIU: { category: 'TIU', totalMs: 0, count: 0, visited: 0 },
+    TKP: { category: 'TKP', totalMs: 0, count: 0, visited: 0 }
+  };
+  const subtopicBuckets = new Map();
+  const perQuestion = [];
+
+  let totalMs = 0;
+  let visitedTotal = 0;
+
+  for (const q of questions) {
+    const ms = Math.max(0, Number(questionTimeMsMap?.get(q.number)) || 0);
+    const sec = Math.round(ms / 1000);
+    totalMs += ms;
+    if (ms > 0) visitedTotal++;
+
+    const bucket = catBuckets[q.category];
+    if (bucket) {
+      bucket.totalMs += ms;
+      bucket.count++;
+      if (ms > 0) bucket.visited++;
+    }
+
+    const stKey = `${q.category}::${q.subtopic}`;
+    if (!subtopicBuckets.has(stKey)) {
+      subtopicBuckets.set(stKey, { category: q.category, subtopic: q.subtopic, totalMs: 0, count: 0 });
+    }
+    const st = subtopicBuckets.get(stKey);
+    st.totalMs += ms;
+    st.count++;
+
+    perQuestion.push({
+      number: q.number,
+      category: q.category,
+      subtopic: q.subtopic,
+      seconds: sec
+    });
+  }
+
+  function classifyPace(avgSec) {
+    if (avgSec <= Math.round(targetSecPerQ * 0.85)) {
+      return { status: 'fast', label: 'Cepat' };
+    }
+    if (avgSec <= Math.round(targetSecPerQ * 1.1)) {
+      return { status: 'ideal', label: 'Ideal' };
+    }
+    return { status: 'slow', label: 'Perlu Dipercepat' };
+  }
+
+  const totalSec = Math.round(totalMs / 1000);
+  const overallAvgSec = visitedTotal > 0 ? Math.round(totalSec / visitedTotal) : 0;
+  const overallPace = classifyPace(overallAvgSec);
+
+  const byCategory = ['TWK', 'TIU', 'TKP'].map((cat) => {
+    const b = catBuckets[cat];
+    const catSec = Math.round(b.totalMs / 1000);
+    const avgSec = b.visited > 0 ? Math.round(catSec / b.visited) : 0;
+    const pace = classifyPace(avgSec);
+    return {
+      category: cat,
+      totalSec: catSec,
+      avgSec,
+      count: b.count,
+      visited: b.visited,
+      status: pace.status,
+      statusLabel: pace.label
+    };
+  });
+
+  const slowestQuestions = [...perQuestion]
+    .filter((item) => item.seconds > 0)
+    .sort((a, b) => b.seconds - a.seconds)
+    .slice(0, 3);
+
+  const slowestSubtopic = Array.from(subtopicBuckets.values())
+    .filter((s) => s.totalMs > 0)
+    .map((s) => ({
+      category: s.category,
+      subtopic: s.subtopic,
+      avgSec: Math.round(s.totalMs / 1000 / Math.max(1, s.count))
+    }))
+    .sort((a, b) => b.avgSec - a.avgSec)[0] || null;
+
+  const slowestCat = [...byCategory].sort((a, b) => b.avgSec - a.avgSec)[0];
+
+  let summaryTip = '';
+  if (overallPace.status === 'slow') {
+    summaryTip = `Rata-rata ${overallAvgSec} detik/soal melampaui ritme ideal ${targetSecPerQ} detik/soal. Latih teknik skip soal sulit (tandai Ragu) agar tidak kehabisan waktu di akhir.`;
+  } else if (slowestCat && slowestCat.status === 'slow') {
+    summaryTip = `Ritme keseluruhan sudah terkendali, namun ${slowestCat.category} rata-rata ${slowestCat.avgSec} detik/soal. Biasakan membatasi waktu di ${slowestCat.category} agar sisa waktu lebih lega.`;
+  } else if (overallPace.status === 'fast' && overallAvgSec < 20) {
+    summaryTip = `Pengerjaan sangat cepat (${overallAvgSec} detik/soal). Pastikan tetap membaca soal secara teliti agar tidak terjebak pengecoh.`;
+  } else {
+    summaryTip = `Ritme pengerjaan sudah sesuai standar CAT (~${overallAvgSec} detik/soal dari target ${targetSecPerQ} detik/soal). Pertahankan konsistensi di tiap subtes.`;
+  }
+
+  return {
+    targetSecPerQ,
+    totalSec,
+    overallAvgSec,
+    overallStatus: overallPace.status,
+    overallStatusLabel: overallPace.label,
+    byCategory,
+    slowestQuestions,
+    slowestSubtopic,
+    summaryTip
   };
 }
